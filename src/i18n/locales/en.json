@@ -987,5 +987,44 @@
       "storm": "Storm",
       "wind": "Wind"
     }
+  },
+  "pitch": {
+    "profile": {
+      "places": "Places",
+      "reviews": "Reviews on this browser",
+      "avg": "Average you gave",
+      "recent": "Your reviews",
+      "empty": "No review from this browser yet."
+    },
+    "dock": {
+      "title": "Ask Sayro",
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening",
+      "sub": "What are we doing?",
+      "s1": "Weekend at Charvak with 2 kids, not crowded, under 1.5 M",
+      "s2": "Compare Charvak and Shoreline",
+      "s3": "Which pool is actually open?",
+      "placeholder": "Ask about a place",
+      "send": "Send",
+      "close": "Close",
+      "fail": "Could not answer."
+    },
+    "qr": {
+      "stars": "How many stars?",
+      "text": "What should we know?",
+      "photoAsk": "A photo, if you want.",
+      "photo": "Add photo",
+      "skip": "Skip",
+      "confirm": "Finished?",
+      "yes": "Finished",
+      "no": "Not yet",
+      "swear": "Take the swearing out.",
+      "far": "You are not at this place, so it was not published.",
+      "loc": "Checking you are actually there.",
+      "published": "Published.",
+      "missing": "This QR does not match a place.",
+      "placeholder": "A few words"
+    }
   }
 }

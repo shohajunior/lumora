@@ -1,6 +1,7 @@
-import { askClaude, askGemini, cleanTurns } from './chat'
+import { askClaude, askGemini, askReview, cleanTurns } from './chat'
 import { transcribe } from './voice'
 import { handleAuth, type AuthEnv } from './auth'
+import { swears } from './words'
 
 type VenueRow = {
   slug: string
@@ -197,6 +198,7 @@ async function postReview(db: D1Database, row: VenueRow, body: unknown) {
   if (typeof rating !== 'number' || !Number.isInteger(rating) || rating < 1 || rating > 5) return json({ error: 'bad_rating' }, 400)
   if (typeof category !== 'string' || category.length < 1 || category.length > 32) return json({ error: 'bad_category' }, 400)
   if (typeof summary !== 'string' || summary.trim().length < 1 || summary.length > 500) return json({ error: 'bad_summary' }, 400)
+  if (swears(summary)) return json({ error: 'language' }, 400)
   const photo = typeof rec.photo === 'string' && rec.photo.startsWith('data:image/') && rec.photo.length < 180000 ? rec.photo : ''
   const count = row.review_count + 1
   const nextRating = Math.round(((row.rating * row.review_count + rating) / count) * 10) / 10
@@ -282,6 +284,25 @@ async function assist(env: Env, body: unknown) {
   })
 }
 
+async function reviewChat(env: Env, body: unknown) {
+  const rec = asRecord(body)
+  const venue = rec?.venue
+  const message = rec?.message
+  if (typeof venue !== 'string' || venue.length < 1 || venue.length > 80) return json({ error: 'bad_message' }, 400)
+  if (typeof message !== 'string' || message.trim().length < 1 || message.length > 500) return json({ error: 'bad_message' }, 400)
+  if (swears(message)) return json({ error: 'language' }, 400)
+  const rating = typeof rec?.rating === 'number' && rec.rating >= 1 && rec.rating <= 5 ? rec.rating : 0
+  const text = typeof rec?.text === 'string' ? rec.text.slice(0, 500) : ''
+  const photo = rec?.photo === true
+  const turns = cleanTurns(rec?.messages)
+  const history = turns.length ? turns : [{ role: 'user' as const, content: message }]
+  const answer = await askReview(env.ANTHROPIC_API_KEY, env.ANTHROPIC_MODEL, venue, history, { rating, text, photo })
+  if (answer) return json(answer)
+  const ask = rating < 1 ? 'stars' : !text.trim() ? 'text' : !photo && !/skip/i.test(message) ? 'photo' : 'confirm'
+  const publish = /finish|done|yes|tayyor|готово|ha\b/i.test(message) && rating >= 1 && text.trim().length > 0
+  return json({ say: '', ask: publish ? null : ask, publish, fallback: true })
+}
+
 async function handle(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url)
   const path = url.pathname
@@ -292,11 +313,12 @@ async function handle(request: Request, env: Env): Promise<Response> {
     const row = await env.DB.prepare('SELECT COUNT(*) AS n FROM venues').first<{ n: number }>()
     return json({ ok: true, venues: row?.n ?? 0, db: 'sayro-venues' })
   }
-  if (request.method === 'GET' && (path === '/api/venues' || path === '/api/public/hospitals')) {
+  if (request.method === 'GET' && (path === '/api/venues' || path === '/api/places' || path === '/api/public/hospitals')) {
     const rows = await env.DB.prepare(`${venueSql} ORDER BY review_count DESC`).all<VenueRow>()
     return json(rows.results.map(listItem))
   }
   if (request.method === 'POST' && path === '/api/assistant') return assist(env, await readJson(request, 20000))
+  if (request.method === 'POST' && path === '/api/review-chat') return reviewChat(env, await readJson(request, 20000))
   if (request.method === 'POST' && path === '/api/stt') return transcribe(env.VOICELAB_API_KEY, request)
 
   const booking = /^\/api\/bookings\/([^/]+)$/.exec(path)

@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { useEffect, useState } from 'react'
 import { Building2, UserRound } from 'lucide-react'
 import { Link, Outlet, useLocation } from 'react-router'
+import { AskDock } from '@/components/AskDock'
 import { LogoLockup } from '@/components/LogoLockup'
 import { CONTACT_EMAIL } from '@/legal/config'
 import { AdminLang } from '@/pages/admin/AdminShell'
@@ -12,7 +13,7 @@ const navLink = { height: 40, padding: '0 14px', borderRadius: 999, display: 'in
 export function PublicLayout() {
   const { t } = useTranslation()
   const { pathname, hash } = useLocation()
-  const [who, setWho] = useState('')
+  const [user, setUser] = useState<{ name: string; email: string } | null>(null)
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
@@ -28,8 +29,7 @@ export function PublicLayout() {
       .then(async (res) => {
         if (!res.ok) return
         const body = (await res.json()) as { name?: string; email?: string }
-        const label = (body.name || body.email || '').split(' ')[0]
-        if (!dead) setWho(label)
+        if (!dead) setUser({ name: body.name || '', email: body.email || '' })
       })
       .catch(() => {})
     return () => {
@@ -91,17 +91,17 @@ export function PublicLayout() {
             <Link to="/#how" style={navLink} className="site-nav-opt">{t('w.nav.how')}</Link>
             <Link to="/#protection" style={navLink} className="site-nav-opt">{t('w.nav.protection')}</Link>
             <Link to="/#pricing" style={navLink}>{t('w.nav.pricing')}</Link>
-            <Link to="/hospitals" style={navLink}>{t('w.nav.find')}</Link>
+            <Link to="/places" style={navLink}>{t('w.nav.find')}</Link>
           </nav>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, flex: 'none', marginLeft: 'auto' }}>
             <AdminLang />
             <Link
-              to="/login"
+              to={user ? '/profile' : '/login'}
               aria-label={t('w.nav.signIn')}
               style={{ flex: 'none', height: 40, padding: '0 16px', borderRadius: 999, border: `1px solid ${C.line}`, background: C.white, color: C.ink, fontSize: 15, fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 8, whiteSpace: 'nowrap', textDecoration: 'none' }}
             >
               <UserRound size={18} strokeWidth={1.75} aria-hidden />
-              <span className="admin-hide-sm">{who || t('w.nav.signIn')}</span>
+              <span className="admin-hide-sm">{(user?.name || user?.email || '').split(' ')[0] || t('w.nav.signIn')}</span>
             </Link>
             <Link
               to="/#request"
@@ -130,7 +130,7 @@ export function PublicLayout() {
             <Link to="/#how" style={{ color: C.ink, textDecoration: 'none' }}>{t('w.nav.how')}</Link>
             <Link to="/#protection" style={{ color: C.ink, textDecoration: 'none' }}>{t('w.nav.protection')}</Link>
             <Link to="/#pricing" style={{ color: C.ink, textDecoration: 'none' }}>{t('w.nav.pricing')}</Link>
-            <Link to="/hospitals" style={{ color: C.ink, textDecoration: 'none' }}>{t('w.nav.find')}</Link>
+            <Link to="/places" style={{ color: C.ink, textDecoration: 'none' }}>{t('w.nav.find')}</Link>
           </nav>
           <nav style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 15 }}>
             <span style={{ fontSize: 13, fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', color: C.muted }}>{t('w.nav.connect')}</span>
@@ -151,6 +151,7 @@ export function PublicLayout() {
           <span>{t('w.list.lead')}</span>
         </div>
       </footer>
+      {user && <AskDock name={(user.name || user.email).split(' ')[0]} />}
     </div>
   )
 }

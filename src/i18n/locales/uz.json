@@ -987,5 +987,44 @@
       "storm": "Boʻron",
       "wind": "Shamol"
     }
+  },
+  "pitch": {
+    "profile": {
+      "places": "Joylar",
+      "reviews": "Shu brauzerdagi sharhlar",
+      "avg": "Sizning oʻrtacha bahongiz",
+      "recent": "Sharhlaringiz",
+      "empty": "Shu brauzerdan hali sharh yoʻq."
+    },
+    "dock": {
+      "title": "Sayrodan soʻra",
+      "morning": "Xayrli tong",
+      "afternoon": "Xayrli kun",
+      "evening": "Xayrli kech",
+      "sub": "Nima qilamiz?",
+      "s1": "Charvakda 2 bola bilan, gavjum emas, 1.5 mln gacha",
+      "s2": "Charvak va Shoreline ni solishtir",
+      "s3": "Qaysi hovuz ochiq?",
+      "placeholder": "Joy haqida soʻrang",
+      "send": "Yuborish",
+      "close": "Yopish",
+      "fail": "Javob kelmadi."
+    },
+    "qr": {
+      "stars": "Nechta yulduz?",
+      "text": "Nima muhim?",
+      "photoAsk": "Xohlasangiz surat.",
+      "photo": "Surat qoʻshish",
+      "skip": "Oʻtkazish",
+      "confirm": "Tugadingizmi?",
+      "yes": "Tugadi",
+      "no": "Hali yoʻq",
+      "swear": "Soʻkinishni olib tashlang.",
+      "far": "Siz joyda emassiz, sharh chiqmadi.",
+      "loc": "Joyda ekaningiz tekshirilmoqda.",
+      "published": "Joylandi.",
+      "missing": "Bu QR joyga tegishli emas.",
+      "placeholder": "Bir necha soʻz"
+    }
   }
 }

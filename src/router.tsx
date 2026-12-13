@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, type ReactNode } from 'react'
-import { createBrowserRouter } from 'react-router'
+import { createBrowserRouter, Navigate, useSearchParams } from 'react-router'
 import { PublicLayout } from '@/components/layout/PublicLayout'
 import { RouteError } from '@/components/RouteError'
 const Compare = lazy(() => import('@/pages/Compare'))
@@ -11,6 +11,8 @@ const Legal = lazy(() => import('@/pages/Legal'))
 const Login = lazy(() => import('@/pages/Login'))
 const NotFound = lazy(() => import('@/pages/NotFound'))
 const PatientQr = lazy(() => import('@/pages/PatientQr'))
+const Profile = lazy(() => import('@/pages/Profile'))
+const QrReview = lazy(() => import('@/pages/QrReview'))
 const AdminApp = lazy(() => import('@/pages/admin/AdminApp'))
 const AdminPreview = lazy(() => import('@/pages/admin/Preview'))
 
@@ -19,6 +21,12 @@ const Lazy = ({ children }: { children: ReactNode }) => (
     <WhenReady>{children}</WhenReady>
   </Suspense>
 )
+
+function ToPlaces() {
+  const [params] = useSearchParams()
+  const q = params.toString()
+  return <Navigate to={q ? `/places?${q}` : '/places'} replace />
+}
 
 function WhenReady({ children }: { children: ReactNode }) {
   useEffect(() => {
@@ -33,7 +41,9 @@ export const router = createBrowserRouter([
     errorElement: <RouteError />,
     children: [
       { path: '/', element: <Lazy><Landing /></Lazy> },
-      { path: '/hospitals', element: <Lazy><Hospitals /></Lazy> },
+      { path: '/places', element: <Lazy><Hospitals /></Lazy> },
+      { path: '/hospitals', element: <ToPlaces /> },
+      { path: '/profile', element: <Lazy><Profile /></Lazy> },
       { path: '/h/:slug', element: <Lazy><Hospital /></Lazy> },
       { path: '/compare', element: <Lazy><Compare /></Lazy> },
       { path: '/chat', element: <Lazy><Chat /></Lazy> },
@@ -42,7 +52,7 @@ export const router = createBrowserRouter([
     ],
   },
   { path: '/login', element: <Lazy><Login /></Lazy>, errorElement: <RouteError /> },
-  { path: '/q/:token', element: <Lazy><PatientQr /></Lazy>, errorElement: <RouteError /> },
+  { path: '/q/:token', element: <Lazy><QrReview /></Lazy>, errorElement: <RouteError /> },
   { path: '/r/:slug/:kind/:id', element: <Lazy><PatientQr /></Lazy>, errorElement: <RouteError /> },
   {
     path: '/admin/*',

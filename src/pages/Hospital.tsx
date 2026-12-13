@@ -171,11 +171,21 @@ export default function Hospital() {
   }, [slug, lang])
 
   const back = (
-    <Link to="/hospitals" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 15, fontWeight: 600, color: C.ink, textDecoration: 'none', alignSelf: 'flex-start' }}>
+    <Link to="/places" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 15, fontWeight: 600, color: C.ink, textDecoration: 'none', alignSelf: 'flex-start' }}>
       <ChevronLeft size={18} strokeWidth={2} aria-hidden />
       {t('w.page.back')}
     </Link>
   )
+
+  if (!data && !missing)
+    return (
+      <section style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+        {back}
+        <div className="skeleton" style={{ height: 36, width: '46%', borderRadius: 10, background: '#F4F6FA' }} />
+        <div className="skeleton" style={{ height: 220, borderRadius: 20, background: '#F4F6FA' }} />
+        <div className="skeleton" style={{ height: 120, borderRadius: 20, background: '#F4F6FA' }} />
+      </section>
+    )
 
   if (missing)
     return (

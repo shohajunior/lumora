@@ -348,7 +348,7 @@ export default function Landing() {
           <h1 className="rise" style={{ margin: 0, fontFamily: '"Inter Display", Inter, sans-serif', fontWeight: 560, fontSize: 'clamp(40px, 5.4vw, 68px)', lineHeight: 0.95, letterSpacing: '-0.032em' }}>{t('w.hero.title')}</h1>
           <p className="rise" style={{ margin: 0, fontFamily: 'Inter, sans-serif', fontWeight: 440, fontSize: 18, lineHeight: 1.45, letterSpacing: '-0.011em', maxWidth: 520, color: C.muted, textWrap: 'pretty', ['--d' as string]: '80ms' }}>{t('w.hero.lead')}</p>
           <div className="rise" style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center', ['--d' as string]: '160ms' }}>
-            <Link to="/hospitals" style={bigGreen}><Search size={18} strokeWidth={2} aria-hidden />{t('w.nav.find')}</Link>
+            <Link to="/places" style={bigGreen}><Search size={18} strokeWidth={2} aria-hidden />{t('w.nav.find')}</Link>
             <a href="#request" style={bigWhite}><Building2 size={18} strokeWidth={2} aria-hidden />{t('w.nav.connect')}</a>
           </div>
         </div>
@@ -367,7 +367,7 @@ export default function Landing() {
       <section className="reveal" aria-label={t('w.list.title')} style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 16, flexWrap: 'wrap' }}>
           <h2 style={{ margin: 0, fontSize: 28, fontWeight: 600 }}>{t('w.list.title')}</h2>
-          <Link to="/hospitals" style={{ fontSize: 15, fontWeight: 600, color: C.ink }}>{t('w.nav.find')}</Link>
+          <Link to="/places" style={{ fontSize: 15, fontWeight: 600, color: C.ink }}>{t('w.nav.find')}</Link>
         </div>
         <div className="place-rail">
           {demoPlaces.map((p) => (
@@ -422,7 +422,7 @@ export default function Landing() {
       <section id="pricing" className="reveal" style={{ display: 'flex', flexDirection: 'column', gap: 40, scrollMarginTop: 96 }}>
         <Head title={t('w.price.title')} text={t('w.price.lead')} />
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: 20, alignItems: 'stretch' }}>
-          <Plan name={t('w.price.trial')} price={t('w.price.free')} unit={t('w.price.days')} items={[t('w.price.t1'), t('w.price.t2'), t('w.price.t3')]} cta={t('w.nav.find')} href="/hospitals" />
+          <Plan name={t('w.price.trial')} price={t('w.price.free')} unit={t('w.price.days')} items={[t('w.price.t1'), t('w.price.t2'), t('w.price.t3')]} cta={t('w.nav.find')} href="/places" />
           <Plan featured from={t('w.price.from')} badge={t('w.price.recommended')} name={t('w.price.hospital')} price="350 000" unit={t('w.price.perMonth')} items={[t('w.price.h1'), t('w.price.h2'), t('w.price.h3'), t('w.price.h4')]} cta={t('w.nav.connect')} href="#request" />
           <Plan name={t('w.price.pro')} price={t('w.price.onRequest')} items={[t('w.price.p1'), t('w.price.p2'), t('w.price.p3'), t('w.price.p4')]} cta={t('w.price.contact')} href="#request" />
         </div>
@@ -482,7 +482,7 @@ export default function Landing() {
           onSubmit={(e) => {
             e.preventDefault()
             const q = String(new FormData(e.currentTarget).get('q') ?? '').trim()
-            navigate(q ? `/hospitals?q=${encodeURIComponent(q)}` : '/hospitals')
+            navigate(q ? `/places?q=${encodeURIComponent(q)}` : '/places')
           }}
           style={{ flex: '1 1 280px', minWidth: 0, height: 52, borderRadius: 999, border: `1px solid ${C.line}`, background: C.white, display: 'flex', alignItems: 'center', gap: 8, padding: '0 6px 0 20px', boxSizing: 'border-box' }}
         >

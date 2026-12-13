@@ -1067,7 +1067,7 @@ export function MenuScreen({
         </section>
         <div style={{ display: 'flex', flexDirection: 'column', borderTop: `1px solid ${C.line}` }}>
           {row(HeartPulse, t('p.nav.mine'), onMine)}
-          {row(Hospital, t('p.nav.hospitals'), () => {}, '/hospitals')}
+          {row(Hospital, t('p.nav.hospitals'), () => {}, '/places')}
           {row(ShieldCheck, t('p.nav.whyAnon'), onWhy)}
           {row(FileText, t('p.nav.terms'), onTerms)}
           {row(LifeBuoy, t('p.nav.help'), onTerms)}

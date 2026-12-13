@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { C } from '@/features/admin/ui'
-import { WINDOW_SECONDS, demoCode, secondsLeft, windowOf } from '@/lib/liveQr'
+import { WINDOW_SECONDS, secondsLeft, windowOf } from '@/lib/liveQr'
 
 const PAPER = '#E8E7DF' 
 
@@ -31,14 +31,14 @@ export function LiveQrPlate() {
   useEffect(() => {
     if (!visible) return
     let active = true
-    const url = `${window.location.origin}/?k=${demoCode(win)}#live-qr`
+    const url = `${window.location.origin}/q/charvak-lakeview`
     void import('qrcode').then(({ default: QR }) =>
       QR.toDataURL(url, { margin: 0, width: 480, errorCorrectionLevel: 'M', color: { dark: '#051F44', light: '#00000000' } }).then((d) => active && setSrc(d)),
     )
     return () => {
       active = false
     }
-  }, [win, visible])
+  }, [visible])
 
   return (
     <figure ref={root} role="img" aria-label={t('w.live.alt')} style={{ margin: 0, width: '100%', maxWidth: 336, display: 'flex', flexDirection: 'column', gap: 16 }}>

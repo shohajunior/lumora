@@ -209,7 +209,7 @@ html { scroll-padding-top: 84px; }
 .place-card img { display: block; width: 100%; height: 148px; object-fit: cover; }
 .place-card:hover { filter: none; box-shadow: 0 16px 40px rgba(5, 31, 68, 0.1); }
 .reveal { opacity: 0; }
-.reveal.is-in { animation: fade-in 0.55s ease both; }
+.reveal.is-in { animation: rise-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
 /* Between the mobile header (<980px) and a wide desktop the four nav links plus the
    two buttons no longer fit; drop the two optional links instead of pushing the CTA out. */
 @media (max-width: 1140px) {
@@ -227,7 +227,7 @@ html { scroll-padding-top: 84px; }
   .contrast-grid, .contrast-pair { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .reveal, .hero-stage { opacity: 1; animation: none; }
+  .reveal, .hero-stage, .ask-panel { opacity: 1; animation: none; }
 }
 
 :root, [data-theme='light'] {
@@ -347,6 +347,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 16px; }
 @keyframes pop-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes rise { from { opacity: 0; } to { opacity: 1; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+.ask-panel { animation: rise-in 0.22s ease; }
 @keyframes slide-in-right { from { opacity: 0; } to { opacity: 1; } }
 @keyframes sheet-up { from { opacity: 0; } to { opacity: 1; } }
 @keyframes grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }

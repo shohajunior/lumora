@@ -87,3 +87,58 @@ export async function askGemini(key: string | undefined, model: string | undefin
     return null
   }
 }
+
+export type ReviewStep = { say: string; ask: 'stars' | 'text' | 'photo' | 'confirm' | null; publish: boolean }
+
+function parseReview(raw: string): ReviewStep | null {
+  try {
+    const cleaned = raw.trim().replace(/^```json\s*/i, '').replace(/```$/, '').trim()
+    const out = JSON.parse(cleaned) as { say?: unknown; ask?: unknown; publish?: unknown }
+    const ask = out.ask === 'stars' || out.ask === 'text' || out.ask === 'photo' || out.ask === 'confirm' ? out.ask : null
+    const say = typeof out.say === 'string' ? out.say.trim().slice(0, 280) : ''
+    const publish = out.publish === true && ask === null
+    if (!say && !ask && !publish) return null
+    return { say, ask: publish ? null : ask, publish }
+  } catch {
+    return null
+  }
+}
+
+/** Short on-site review conductor. Null means the caller should fall back. */
+export async function askReview(
+  key: string | undefined,
+  model: string | undefined,
+  venue: string,
+  turns: ChatTurn[],
+  state: { rating: number; text: string; photo: boolean },
+): Promise<ReviewStep | null> {
+  if (!key) return null
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
+      signal: AbortSignal.timeout(20000),
+      body: JSON.stringify({
+        model: model || 'claude-haiku-4-5',
+        max_tokens: 220,
+        system: `You collect one on-site review for ${venue}. This is demo venue data.
+Reply with JSON only: {"say":"...","ask":"stars"|"text"|"photo"|"confirm"|null,"publish":false}
+At most 12 words in say. Use the user's language.
+Until state.rating is 1-5, ask must be "stars".
+Then ask "text" until state.text is non-empty.
+Then ask "photo" once. A skip is fine.
+Then ask "confirm".
+Set publish true only when the user clearly says they are finished AND rating and text exist. Then ask is null.
+If they are not finished, publish false.
+Do not say the review is saved.
+State: ${JSON.stringify(state)}`,
+        messages: turns.map((t) => ({ role: t.role === 'ai' ? 'assistant' : 'user', content: t.content })),
+      }),
+    })
+    if (!res.ok) return null
+    const data = (await res.json()) as { content?: { text?: string }[] }
+    return parseReview(data.content?.map((part) => part.text ?? '').join('') ?? '')
+  } catch {
+    return null
+  }
+}

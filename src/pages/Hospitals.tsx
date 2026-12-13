@@ -67,7 +67,7 @@ export default function Hospitals() {
   const q = params.get('q') ?? ''
 
   useEffect(() => {
-    fetch('/api/public/hospitals')
+    fetch('/api/places')
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((d: HospitalItem[]) => setItems(d.length ? d : demoPlaces))
       .catch(() => setItems(demoPlaces))
@@ -140,7 +140,16 @@ export default function Hospitals() {
 
       <section aria-label={t('w.list.title')} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(360px, 100%), 1fr))', gap: 16, marginTop: -48 }}>
         {error && <Empty title={t('w.list.error')} />}
-        {!items && !error && [0, 1, 2].map((i) => <div key={i} className="skeleton" style={{ ...glass, height: 180 }} />)}
+        {!items && !error && [0, 1, 2].map((i) => (
+          <article key={i} style={{ ...glass, overflow: 'hidden' }}>
+            <div className="skeleton" style={{ height: 150, background: '#F4F6FA' }} />
+            <div style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <div className="skeleton" style={{ height: 18, width: '62%', borderRadius: 8, background: '#EEF1F6' }} />
+              <div className="skeleton" style={{ height: 14, width: '38%', borderRadius: 8, background: '#EEF1F6' }} />
+              <div className="skeleton" style={{ height: 36, width: 72, borderRadius: 8, background: '#EEF1F6' }} />
+            </div>
+          </article>
+        ))}
         {items && list.length === 0 && <Empty title={t('w.list.empty')} />}
         {list.map((h) => (
           <HospitalCard key={h.slug} h={h} />
