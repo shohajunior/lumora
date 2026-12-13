@@ -11,7 +11,7 @@ const Login = lazy(() => import('@/pages/Login'))
 const NotFound = lazy(() => import('@/pages/NotFound'))
 const PatientQr = lazy(() => import('@/pages/PatientQr'))
 const AdminApp = lazy(() => import('@/pages/admin/AdminApp'))
-const AdminPreview = import.meta.env.DEV ? lazy(() => import('@/pages/admin/Preview')) : null
+const AdminPreview = lazy(() => import('@/pages/admin/Preview'))
 
 const Lazy = ({ children }: { children: ReactNode }) => (
   <Suspense fallback={null}>
@@ -48,7 +48,7 @@ export const router = createBrowserRouter([
     element: (
       <Suspense fallback={null}>
         <WhenReady>
-          {AdminPreview && !import.meta.env.VITE_SUPABASE_URL ? <AdminPreview /> : <AdminApp />}
+          {!import.meta.env.VITE_SUPABASE_URL ? <AdminPreview /> : <AdminApp />}
         </WhenReady>
       </Suspense>
     ),
