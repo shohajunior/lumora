@@ -97,7 +97,7 @@ Charts: `deck/charts/` (regenerate with `python deck/make_charts.py`). Draft dec
 
 **Visual:** 6 phone screenshots in a row, numbered 1–6 (placeholders until real screens arrive). Corner label "Demo data". Then switch to live demo (backup: `deck/backup_video_script.md`).
 **Demo venue:** "Charvak Lakeview Resort", illustrative demo entry, not a real business; reviews and photos are seeded sample data.
-**Numbers shown in demo (demo data, not stats):** Reality Gap 12 vs 48; "Crowd: Low, 12 min ago, 14 visitors"; budget under UZS 1.5 M.
+**Numbers shown in demo (demo data, not stats):** Reality Gap 12 vs 62 (as in the app); "Crowd: Low, 12 min ago, 14 visitors"; budget under UZS 1.5 M.
 **Say (0:40):** "Watch. Nodira asks…" (§13).
 
 ## 8. Reality Gap AI + AI trip assistant · Task 6
@@ -107,7 +107,7 @@ Charts: `deck/charts/` (regenerate with `python deck/make_charts.py`). Draft dec
 > 0 = matches, 100 = totally different.
 > Major gap triggers the refund review.
 
-**Visual:** left: ad photo vs this week's visitor photo side by side, gap badge "12 · Matches" (green) and "48 · Major gap" (red); AI note "Pool: closed in 3 of 3 recent visits". Right: assistant chat bubble "quiet place near Charvak this Saturday, kids, pool must work".
+**Visual:** left: ad photo vs this week's visitor photo side by side, gap badge "12 · Matches" (green) and "62 · Major gap" (red); AI note "Pool: closed in 3 of 3 recent visits". Right: assistant chat bubble "quiet place near Charvak this Saturday, kids, pool must work".
 **Numbers:**
 - Bands 0–15 Matches, 16–35 Some differences, 36+ Major gap.
 - Category weights room 30%, pool/water 25%, facilities 20%, view 15%, food 10% (**ASSUMPTION**, tuned on pilot data).
@@ -125,7 +125,7 @@ Charts: `deck/charts/` (regenerate with `python deck/make_charts.py`). Draft dec
 **Numbers:**
 - QR rotates every 30 s; GPS radius ~300 m (**ASSUMPTION**); Android Play Integrity against mock-location.
 - 2 reviews/day per phone; one review per visit; burst quarantine.
-- Trust Score 0–100 from verified visits only + AI credibility score 0–100 per review.
+- Trust Score 0–10 (as in the app) from verified visits only + AI credibility score 0–100 per review.
 
 ## 10. Business model · Task 3
 
@@ -202,10 +202,10 @@ Charts: `deck/charts/` (regenerate with `python deck/make_charts.py`). Draft dec
 | KPIs | §10 / ROADMAP | targets (150/week ASSUMPTION) |
 | 30 s QR, ~300 m GPS, 2 reviews/day | §4 | design (300 m ASSUMPTION) |
 | Reality Gap bands, weights, 48 h / 3 visits / 24 h | §6 | design (weights ASSUMPTION) |
-| Reality Gap 12 vs 48, "12 min ago, 14 visitors" | §8 | demo data |
+| Reality Gap 12 vs 62; Trust Score 0–10 | app seed data (PRODUCT.md §8 / §6 still say 48 and 0–100) | demo data |
 
 Arithmetic re-checked: revenue lines sum to 111 / 882 / 2,838; costs to 260 / 1,020 / 2,170; profit −149 / −138 / +668; peak cumulative loss 287 M; SAM 10 M × 0.6 ÷ 3.5 = 1.71 M; SOM 150 k ÷ 3.5 = 42.9 k. (`make_charts.py` asserts the model sums.)
 
 ## Open flags for Otabek
-- PRODUCT.md §6 notes the organizers' mock card used "Trust score 8.7/10, Reality gap 6%"; our deck uses 0–100 for both. Keep one scale on all slides and screens.
+- PRODUCT.md §6 notes the organizers' mock card used "Trust score 8.7/10, Reality gap 6%"; the app and the deck now use Trust Score 0–10 and Reality Gap 0–100%. PRODUCT.md still says Trust 0–100.
 - Roadmap puts the AI trip assistant in Month 10–18, but it is the hero of today's demo. If asked: "built in the prototype today, rolled out to users with booking."

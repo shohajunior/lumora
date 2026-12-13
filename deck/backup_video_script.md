@@ -17,7 +17,7 @@ Owner: Azizbek records (ROADMAP.md, 14:30–15:00 block). Store the file on the 
 |---|---|---|---|
 | 0:00–0:06 | Home → assistant | Tap **Ask Sayro Assistant**, type: *"Weekend at Charvak with 2 kids, not crowded, under 1.5 M"*, send | 1 · Search |
 | 0:06–0:12 | Results | 3 result cards appear (today's photo, Trust Score, Reality Gap, crowd dot, price). Hold 2 s on the sponsored row label | Only verified visits count |
-| 0:12–0:22 | Compare | Tap **Compare**: Reality Gap **12** (green) vs **48** (red). Scroll to "Advertised vs Today" row: ad photo left, visitor photo right, AI note "Pool reported closed by 3 visitors" | 2 · Compare trust · Reality Gap |
+| 0:12–0:22 | Compare | Tap **Compare**: Reality Gap **12** (green) vs **62** (red). Scroll to "Advertised vs Today" row: ad photo left, visitor photo right, AI note "Pool reported closed by 3 visitors" | 2 · Compare trust · Reality Gap |
 | 0:22–0:29 | Venue page (green venue) | Crowd meter **"Low · 12 min ago, 14 visitors"**, chips *Pool open · Road OK*, weather strip | 3 · Live crowd, today |
 | 0:29–0:38 | Booking | Tap **Book with guarantee**. Hold on the guarantee line ("money held until check-in day ends… refund if materially different"). Confirm (demo mode) | 4 · Book with guarantee |
 | 0:38–0:50 | After the visit | Tap **I'm here / Leave a review** → scan QR → **"Location confirmed ✓"** → in-app camera photo → rate 4 items → post. Badge **"Verified visit"** | 5 · Verified review: QR + location + photo |
@@ -25,7 +25,7 @@ Owner: Azizbek records (ROADMAP.md, 14:30–15:00 block). Store the file on the 
 | 0:57–1:00 | End card | Sayro logo | Sayro: know before you go |
 
 ## Rules
-- Every number on screen is **demo data** (12 / 48 / "12 min ago, 14 visitors"), never present it as a real stat. Keep the "Demo data" footer visible.
+- Every number on screen is **demo data** (12 / 62 / "12 min ago, 14 visitors"), never present it as a real stat. Keep the "Demo data" footer visible.
 - The assistant never books or pays without a tap: show the user's tap on confirm.
 - If a step is slow, cut it in the edit, but keep the order: search → compare → crowd → book → review → next family.
 - Export MP4, H.264, < 60 s, muted. File name: `sayro_backup_flow.mp4`.

@@ -13,6 +13,7 @@ from pptx.util import Inches, Pt
 
 HERE = Path(__file__).parent
 CH = HERE / "charts"
+SC = HERE / "screens"  # real app screenshots (local build, demo data)
 
 DARK = RGBColor(0x0B, 0x4F, 0x5C)
 MID = RGBColor(0x2C, 0x8C, 0x99)
@@ -159,7 +160,7 @@ text(s, 0.6, 3.4, 7.0, 3.0, [
     [("Vision  ", {"bold": True, "color": LIGHT}),
      ("The trust layer for recreation across Central Asia.", {})],
 ], size=22, color=WHITE)
-placeholder(s, 8.9, 0.7, 3.4, 6.0, "SCREENSHOT:\nweb app on a phone\nhome screen")
+picture(s, SC / "home.png", 9.2, 0.6, h=6.2)
 footnote(s, "Sayro: from Uzbek “sayr”, a trip or outing. Mobile-first web app: opens from any link, no install.", dark=True)
 notes(s, "Mission and vision, one breath. Logo + tagline. Name from 'sayr', same style as MedOvoz.")
 
@@ -275,7 +276,11 @@ steps = ["1 Search", "2 Compare trust", "3 Live crowd", "4 Book with\nguarantee"
 pw, gap = 1.85, 0.2
 for i, st in enumerate(steps):
     x = 0.6 + i * (pw + gap)
-    placeholder(s, x, 1.55, pw, 3.9, f"SCREENSHOT\n{st.split(' ', 1)[1]}")
+    shot = {0: "search.png", 2: "venue.png"}.get(i)  # others: screen not built yet
+    if shot:
+        picture(s, SC / shot, x + 0.02, 1.55, h=3.9)
+    else:
+        placeholder(s, x, 1.55, pw, 3.9, f"SCREENSHOT\n{st.split(' ', 1)[1]}")
     text(s, x, 5.6, pw, 0.8, st, size=15, bold=True, color=DARK, align=PP_ALIGN.CENTER)
 box(s, 11.25, 0.48, 1.45, 0.4, CRIT, radius=0.3, name="Live badge")
 text(s, 11.25, 0.48, 1.45, 0.4, "LIVE DEMO", size=13, bold=True, color=WHITE, align=PP_ALIGN.CENTER,
@@ -283,7 +288,7 @@ text(s, 11.25, 0.48, 1.45, 0.4, "LIVE DEMO", size=13, bold=True, color=WHITE, al
 footnote(s, "Demo data: “Charvak Lakeview Resort” is an illustrative demo entry, not a real business; "
             "reviews and photos are seeded samples. Backup: 60-s video (deck/backup_video_script.md).")
 notes(s, "0:40. Watch. Nodira asks: 'Weekend at Charvak, two kids, no crowds, under 1.5 million.' Two places: "
-         "one has a Reality Gap of 12, one 48, with yesterday's photos. She books with a guarantee: if the place "
+         "one has a Reality Gap of 12, one 62, with yesterday's photos. She books with a guarantee: if the place "
          "isn't what it promised, she gets a refund. After the visit she scans the QR at the venue, location "
          "confirmed, review posted, and the next family sees it instantly.")
 
@@ -291,14 +296,13 @@ notes(s, "0:40. Watch. Nodira asks: 'Weekend at Charvak, two kids, no crowds, un
 s = new()
 task_tag(s, "Task 6 · New feature")
 title(s, "Reality Gap: the ad vs this week")
-placeholder(s, 0.6, 1.55, 2.9, 2.6, "AD PHOTO\n(venue listing)")
-placeholder(s, 3.7, 1.55, 2.9, 2.6, "VISITOR PHOTO\nthis week, verified")
-for i, (score, lbl, col) in enumerate([("12", "Matches", GOOD), ("48", "Major gap", CRIT)]):
-    x = 0.6 + i * 3.1
-    box(s, x, 4.35, 2.9, 0.95, col, name=f"Gap {score}")
-    text(s, x + 0.2, 4.35, 2.6, 0.95, [[(score, {"bold": True, "size": 32}), (f"  {lbl}", {"size": 16})]],
+picture(s, SC / "ad_vs_today.png", 0.6, 1.5, h=5.1)
+for i, (score, lbl, col) in enumerate([("12", "Matches", GOOD), ("62", "Major gap", CRIT)]):
+    y = 1.6 + i * 1.15
+    box(s, 4.25, y, 2.55, 0.95, col, name=f"Gap {score}")
+    text(s, 4.45, y, 2.3, 0.95, [[(score, {"bold": True, "size": 32}), (f"  {lbl}", {"size": 16})]],
          color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
-text(s, 0.6, 5.5, 6.0, 1.1, "“Pool: closed in 3 of 3 recent visits. Room photos: 2 of 3 match.”",
+text(s, 4.25, 4.1, 2.55, 2.2, "“The Instagram pool is not what visitors found this week.”",
      size=15, color=MUTED)
 text(s, 7.1, 1.55, 5.6, 1.9, [
     "0 = matches, 100 = totally different.",
@@ -307,7 +311,7 @@ text(s, 7.1, 1.55, 5.6, 1.9, [
 placeholder(s, 7.1, 3.5, 5.6, 2.9, "SCREENSHOT: AI trip assistant\n“quiet place near Charvak this Saturday,\nkids, pool must work”")
 footnote(s, "Bands 0–15 Matches · 16–35 Some differences · 36+ Major gap. Weights room 30%, pool 25%, "
             "facilities 20%, view 15%, food 10% (ASSUMPTION). Refund: major gap + ≥ 3 verified visits in 48 h "
-            "+ guest claim → human review. 12 / 48 = demo data.")
+            "+ guest claim → human review. 12 / 62 = demo data (app screen).")
 notes(s, "Our new feature: the Reality Gap, an AI that compares a venue's ads with what visitors photographed "
          "this week. Explainable: the user sees both photos. Assistant uses our own tools: search_venues, "
          "get_venue_status, get_reviews, book_venue; never books or pays without a tap.")
@@ -331,7 +335,7 @@ text(s, 0.85, 5.15, 8.3, 1.35, [[("Trust firewall: ", {"bold": True}),
                                   ("venues can't pay to change their Trust Score.", {})]],
      size=19, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
 placeholder(s, 9.75, 1.6, 2.95, 4.9, "SCREENSHOT\n“Verified visit ✓”")
-footnote(s, "Trust Score 0–100 from verified visits only + AI credibility score per review. "
+footnote(s, "Trust Score 0–10 from verified visits only + AI credibility score per review. "
             "2 reviews/day per phone, burst quarantine. GPS radius ~300 m is an ASSUMPTION.")
 notes(s, "Q&A: a fake visitor has to physically be there; then anomaly checks (bursts, same devices, links to "
          "owners). Caught = public badge loss. Goal: fraud costs more than honesty.")
