@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sayro",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-13",
+  "account_id": "f6fb1b2c385739633ae846e5599e2f29",
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "head_sampling_rate": 0.01 }
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sayro-venues",
+      "database_id": "54ad9265-dab9-4e9d-932f-69b0d58bf571"
+    }
+  ]
+}

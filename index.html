@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#051F44" />
+    <title>Sayro - Know before you go</title>
+    <meta name="description" content="Verified visits, today's photos, and a Trust Score for Charvak, Chimgan and Bostanliq. Not another Instagram ad." />
+    <meta property="og:title" content="Sayro - Know before you go" />
+    <meta property="og:description" content="Verified visits, today's photos, and a Trust Score for Charvak, Chimgan and Bostanliq." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&display=swap"
+    />
+    <style>
+      html.land-booting { overflow: hidden; scrollbar-gutter: stable; }
+      #land-boot {
+        position: fixed;
+        inset: 0;
+        z-index: 999999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        background: #ffffff;
+        transition: opacity 0.4s ease, visibility 0.4s ease;
+      }
+      #land-boot.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+      #land-boot .land-boot-spin {
+        width: 22px;
+        height: 22px;
+        color: #051F44;
+        animation: landBootSpin 1s linear infinite;
+        flex-shrink: 0;
+      }
+      #land-boot .land-boot-spin svg { display: block; width: 100%; height: 100%; }
+      @keyframes landBootSpin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) {
+        #land-boot { transition: opacity 0.2s ease, visibility 0.2s ease; }
+        #land-boot .land-boot-spin { animation: none; opacity: 0.45; }
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add('land-booting')
+      window.__landBootStarted = Date.now()
+      window.__finishSayroBoot = function () {
+        var el = document.getElementById('land-boot')
+        if (!el || el.classList.contains('is-done')) return
+        var wait = Math.max(0, 280 - (Date.now() - window.__landBootStarted))
+        setTimeout(function () {
+          el.classList.add('is-done')
+          document.documentElement.classList.remove('land-booting')
+          setTimeout(function () {
+            el.remove()
+          }, 420)
+        }, wait)
+      }
+      setTimeout(function () {
+        if (window.__finishSayroBoot) window.__finishSayroBoot()
+      }, 8000)
+    </script>
+  </head>
+  <body>
+    <div id="land-boot" role="status" aria-live="polite" aria-label="Loading">
+      <div class="land-boot-spin" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">
+          <path d="M232,128a104,104,0,0,1-208,0c0-41,23.81-78.36,60.66-95.27a8,8,0,0,1,6.68,14.54C60.15,61.59,40,93.27,40,128a88,88,0,0,0,176,0c0-34.73-20.15-66.41-51.34-80.73a8,8,0,0,1,6.68-14.54C208.19,49.64,232,87,232,128Z" />
+        </svg>
+      </div>
+    </div>
+    <div id="root"></div>
+    <div id="print-root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

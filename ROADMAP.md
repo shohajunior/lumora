@@ -64,3 +64,14 @@ QR at venue receptions; Telegram communities; "verified spot of the week" posts;
 | 3 | **Venue pushback (bad scores)** | Right of reply on every review; Reality Gap framed as a "fix list"; dashboard shows how to improve; honest venues get a competitive edge; no pay-to-hide, ever |
 | 4 | **Privacy (photos, location)** | Location used only at check-in, not stored after verification (precise coordinates deleted after check); faces auto-blurred in photos; consent screen in Uzbek/Russian; data minimisation; review the national personal-data law with a lawyer before launch (not yet done) |
 | 5 | **AI errors (wrong Reality Gap, false fake flag)** | AI never decides alone on money or bans: refunds and bans get human review; show confidence level and the photo evidence; users can appeal; log every decision; start by showing AI as "advisory" in Month 4–9 |
+
+## Mid thinking (13 Dec, during the hackathon)
+
+Not in today's demo. Parked so we don't invent a second design.
+
+- The live app is MedOvoz with the same screens, type, and green/honey palette. Sayro is a reskin of the copy, not a new UI.
+- Hospital words still sit inside the review chat, admin labels, and legal pages. Swap those to venue / visit after the pitch, without touching layout.
+- The Sayro API is a Worker plus D1 database `sayro-venues`. It does not port the old hospital chat. Supabase stays for the MedOvoz review flow until that is moved on purpose.
+- Reality Gap, GPS check, live camera, and the trip assistant are new lines on the venue page and the chat we already have. They are not a new site.
+- `GET /api/venues`, venue status (Open-Meteo), reviews, bookings, and `POST /api/assistant` read D1. The existing list still calls `/api/public/hospitals`, which is the same table. If the worker is down, the page falls back to `shared/places.ts`. Rows are labelled demo.
+- Do not commit `.env`. The old MedOvoz repo has one in git. This repo must not.
