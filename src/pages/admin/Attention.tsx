@@ -48,14 +48,14 @@ export function AttentionBlock({
   const { t } = useTranslation()
   if (!items.length) return null
   return (
-    <section aria-label={t('a.feed.attention')} style={{ borderRadius: 24, background: C.green, color: C.onGreen, padding: 20, display: 'flex', flexDirection: 'column', gap: 14 }}>
+    <section aria-label={t('a.feed.attention')} style={{ borderRadius: 24, background: C.white, color: C.ink, border: '2px solid #FDCC0D', padding: 20, display: 'flex', flexDirection: 'column', gap: 14 }}>
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 12 }}>
           <h2 style={{ margin: 0, fontSize: 20, fontWeight: 600 }}>{t('a.feed.attention')}</h2>
           <span style={{ fontSize: 32, fontWeight: 300, lineHeight: 1, fontVariantNumeric: 'tabular-nums' }}>{items.length}</span>
         </div>
         {onAll && (
-          <button type="button" onClick={onAll} style={{ border: 'none', background: 'transparent', color: C.onGreen, fontFamily: 'inherit', fontSize: 15, fontWeight: 600, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}>
+          <button type="button" onClick={onAll} style={{ border: 'none', background: 'transparent', color: C.ink, fontFamily: 'inherit', fontSize: 15, fontWeight: 600, textDecoration: 'underline', cursor: 'pointer', padding: 0 }}>
             {t('a.feed.all')}
           </button>
         )}
@@ -67,16 +67,16 @@ export function AttentionBlock({
             type="button"
             className="admin-focus"
             onClick={() => onItem(a)}
-            style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 14, borderRadius: 16, background: 'rgba(255,255,255,0.12)', minWidth: 0, border: 'none', color: C.onGreen, fontFamily: 'inherit', textAlign: 'left', cursor: 'pointer' }}
+            style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 14, borderRadius: 16, background: 'transparent', minWidth: 0, border: '1px solid #FDCC0D', color: C.ink, fontFamily: 'inherit', textAlign: 'left', cursor: 'pointer' }}
           >
-            <span style={{ flex: 'none', width: 40, height: 40, borderRadius: 999, background: '#FFFFFF', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+            <span style={{ flex: 'none', width: 40, height: 40, borderRadius: 999, background: '#FFF4C4', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
               {a.kind === 'feedback' ? <AlertTriangle size={18} color="#D64541" strokeWidth={2} aria-hidden /> : <TrendingDown size={18} color="#D64541" strokeWidth={2} aria-hidden />}
             </span>
             <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
               <span style={{ fontSize: 15, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{a.title}</span>
               <span style={{ fontSize: 13, opacity: 0.75, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{a.meta}</span>
             </span>
-            <span aria-hidden style={{ flex: 'none', width: 40, height: 40, borderRadius: 999, background: 'rgba(255,255,255,0.16)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+            <span aria-hidden style={{ flex: 'none', width: 40, height: 40, borderRadius: 999, background: '#FDCC0D', color: '#051F44', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
               <ArrowRight size={18} strokeWidth={2} />
             </span>
           </button>

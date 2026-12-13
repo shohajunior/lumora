@@ -147,17 +147,17 @@ export function Overview({ stats, rows, dir, director }: { stats: StatsState; ro
           </ol>
         </Card>
 
-        <section style={{ borderRadius: 24, background: C.green, color: C.onGreen, padding: 20, display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <section style={{ borderRadius: 24, background: C.white, color: C.ink, border: '2px solid #FDCC0D', padding: 20, display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 12 }}>
             <h2 style={{ margin: 0, fontSize: 20, fontWeight: 600 }}>{t('a.ov.escalations')} · 15+</h2>
             <span style={{ fontSize: 32, fontWeight: 300, lineHeight: 1, ...num }}>{escalations.length}</span>
           </div>
           {escalations.length === 0 && <span style={{ fontSize: 15 }}>{t('a.ov.noEscalations')}</span>}
           {escalations.slice(0, 4).map((a) => (
-            <div key={a.id} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 14, borderRadius: 16, background: 'rgba(255,255,255,0.12)', flexWrap: 'wrap' }}>
+            <div key={a.id} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 14, borderRadius: 16, border: '1px solid #FDCC0D', flexWrap: 'wrap' }}>
               <span style={{ flex: '1 1 260px', fontSize: 15, fontWeight: 600 }}>{t('a.al.directorText', { name: dir.staff.get(a.staff_id ?? '')?.full_name ?? '', n: a.payload.negative30d ?? 0 })}</span>
               {a.staff_id && (
-                <Link to={`/admin/doctors/${a.staff_id}`} style={{ height: 40, padding: '0 16px', borderRadius: 999, background: 'rgba(255,255,255,0.16)', color: C.onGreen, fontWeight: 600, fontSize: 15, display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }}>
+                <Link to={`/admin/doctors/${a.staff_id}`} style={{ height: 40, padding: '0 16px', borderRadius: 999, background: '#FDCC0D', color: '#051F44', fontWeight: 600, fontSize: 15, display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }}>
                   {t('a.ov.details')}
                 </Link>
               )}
