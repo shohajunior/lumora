@@ -855,7 +855,33 @@
       "contents": "Mundarija"
     },
     "trust": "Ishonch",
-    "gap": "Farq"
+    "gap": "Farq",
+    "flow": {
+      "ask": "Sayrodan soʻrang",
+      "placeholder": "Charvakda dam olish, tinch, basseyn ochiq",
+      "send": "Yuborish",
+      "fail": "Boʻlmadi. Qayta urinib koʻring.",
+      "compare": "Solishtirish",
+      "compareTitle": "Charvak Lakeview va Shoreline",
+      "compareLead": "Bitta dam olish, ikkita haqiqat farqi. Demo maʼlumot.",
+      "ad": "Reklama",
+      "today": "Bugun",
+      "book": "Kafolat bilan band qilish",
+      "name": "Ismingiz",
+      "day": "Kun",
+      "party": "Odamlar",
+      "hold": "Band qilish",
+      "here": "Men shu yerdaman",
+      "loc": "Joylashuvni tekshirish",
+      "locOk": "Joylashuv tasdiqlandi",
+      "locDemo": "Demo tashrif. GPS joyda emas, shuning uchun fikr demo deb yoziladi.",
+      "photo": "Jonli surat oling",
+      "rate": "Baho",
+      "note": "Aslida qanday edi?",
+      "post": "Tasdiqlangan fikrni yuborish",
+      "posted": "Tasdiqlangan tashrif yuborildi. Keyingi oila koʻradi.",
+      "working": "Ishlamoqda…"
+    }
   },
   "v": {
     "demo": "Demo ma'lumotlar",

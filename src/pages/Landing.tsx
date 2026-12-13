@@ -6,6 +6,7 @@ import { localizeLabel } from '@/lib/localize'
 import { CONTACT_EMAIL } from '@/legal/config'
 import { recentVisits } from '@/lib/visits'
 import { LiveQrPlate } from '@/components/LiveQrPlate'
+import { AskSayro } from '@/features/sayro/flow'
 import { C } from '@/features/admin/ui'
 import { getTurnstileToken } from '@/lib/turnstile'
 import { demoPlaces } from '@/features/sayro/demo'
@@ -360,6 +361,8 @@ export default function Landing() {
           </div>
         </div>
       </section>
+
+      <AskSayro />
 
       <section className="reveal" aria-label={t('w.list.title')} style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 16, flexWrap: 'wrap' }}>

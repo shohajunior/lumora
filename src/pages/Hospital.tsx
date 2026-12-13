@@ -7,6 +7,7 @@ import { CoverPhoto, PartnerBadge, ProActions, type ProProfile } from '@/compone
 import { SkeletonText } from '@/components/SkeletonText'
 import { C, Empty, glass } from '@/features/admin/ui'
 import { demoPlace } from '@/features/sayro/demo'
+import { BookBox, VisitBox } from '@/features/sayro/flow'
 import { AdVsToday, Amenities, CrowdPill, DemoBadge, PriceLine, ReviewBadges, StatusChips, TrustGap } from '@/features/sayro/live'
 import { WeatherChip } from '@/features/sayro/WeatherChip'
 import type { Crowd, Photo, StatusChipData } from '../../shared/places'
@@ -250,6 +251,13 @@ export default function Hospital() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
             {data.crowd && <CrowdPill crowd={data.crowd} />}
             {data.status && <StatusChips chips={data.status} />}
+          </div>
+          {(data.hospital.slug === 'charvak-lakeview' || data.hospital.slug === 'shoreline-house') && (
+            <Link to="/compare" style={{ fontWeight: 700, color: C.ink }}>{t('w.flow.compare')}</Link>
+          )}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: 16 }}>
+            <BookBox slug={data.hospital.slug} />
+            <VisitBox slug={data.hospital.slug} />
           </div>
         </section>
       )}

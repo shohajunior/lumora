@@ -855,7 +855,33 @@
       "contents": "Contents"
     },
     "trust": "Trust",
-    "gap": "Gap"
+    "gap": "Gap",
+    "flow": {
+      "ask": "Ask Sayro",
+      "placeholder": "Weekend at Charvak, quiet, pool open",
+      "send": "Send",
+      "fail": "That did not go through. Try again.",
+      "compare": "Compare",
+      "compareTitle": "Charvak Lakeview vs Shoreline",
+      "compareLead": "Same weekend, two Reality Gaps. Demo data.",
+      "ad": "Advertised",
+      "today": "Today",
+      "book": "Book with guarantee",
+      "name": "Your name",
+      "day": "Day",
+      "party": "People",
+      "hold": "Hold the booking",
+      "here": "I'm here",
+      "loc": "Check location",
+      "locOk": "Location confirmed",
+      "locDemo": "Demo visit. GPS is not at the venue, so this review is labelled demo.",
+      "photo": "Take a live photo",
+      "rate": "Rating",
+      "note": "What was it actually like?",
+      "post": "Post verified review",
+      "posted": "Verified visit posted. The next family can see it.",
+      "working": "Working…"
+    }
   },
   "v": {
     "demo": "Demo data",

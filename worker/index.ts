@@ -115,11 +115,11 @@ async function detail(db: D1Database, row: VenueRow) {
   }
 }
 
-async function readJson(request: Request): Promise<unknown> {
+async function readJson(request: Request, max = 8000): Promise<unknown> {
   const claimed = Number(request.headers.get('content-length') ?? 0)
-  if (claimed > 8000) return null
+  if (claimed > max) return null
   const text = await request.text()
-  if (text.length > 8000) return null
+  if (text.length > max) return null
   try {
     return JSON.parse(text) as unknown
   } catch {
@@ -158,14 +158,39 @@ function asRecord(value: unknown): Record<string, unknown> | null {
   return value as Record<string, unknown>
 }
 
+function metres(aLat: number, aLon: number, bLat: number, bLon: number) {
+  const rad = Math.PI / 180
+  const dLat = (bLat - aLat) * rad
+  const dLon = (bLon - aLon) * rad
+  const s = Math.sin(dLat / 2) ** 2 + Math.cos(aLat * rad) * Math.cos(bLat * rad) * Math.sin(dLon / 2) ** 2
+  return 2 * 6371000 * Math.asin(Math.min(1, Math.sqrt(s)))
+}
+
+async function postVisit(db: D1Database, row: VenueRow, body: unknown) {
+  const rec = asRecord(body)
+  const demo = rec?.demo === true
+  const lat = rec?.lat
+  const lng = rec?.lng
+  const close = typeof lat === 'number' && typeof lng === 'number' && metres(row.lat, row.lon, lat, lng) <= 2000
+  if (!demo && !close) return json({ error: 'too_far' }, 400)
+  const id = crypto.randomUUID()
+  await db.prepare('INSERT INTO visits (id, venue_slug, demo, used, created_at) VALUES (?, ?, ?, 0, ?)').bind(id, row.slug, demo || !close ? 1 : 0, new Date().toISOString()).run()
+  return json({ token: id, demo: demo || !close }, 201)
+}
+
 async function postReview(db: D1Database, row: VenueRow, body: unknown) {
   const rec = asRecord(body)
+  const token = rec?.visitToken
+  if (typeof token !== 'string' || token.length < 8 || token.length > 80) return json({ error: 'visit_required' }, 401)
+  const visit = await db.prepare('SELECT id, demo, used FROM visits WHERE id = ? AND venue_slug = ?').bind(token, row.slug).first<{ id: string; demo: number; used: number }>()
+  if (!visit || visit.used) return json({ error: 'visit_required' }, 403)
   const rating = rec?.rating
   const category = rec?.category
   const summary = rec?.summary
   if (typeof rating !== 'number' || !Number.isInteger(rating) || rating < 1 || rating > 5) return json({ error: 'bad_rating' }, 400)
   if (typeof category !== 'string' || category.length < 1 || category.length > 32) return json({ error: 'bad_category' }, 400)
   if (typeof summary !== 'string' || summary.trim().length < 1 || summary.length > 500) return json({ error: 'bad_summary' }, 400)
+  const photo = typeof rec.photo === 'string' && rec.photo.startsWith('data:image/') && rec.photo.length < 180000 ? rec.photo : ''
   const count = row.review_count + 1
   const nextRating = Math.round(((row.rating * row.review_count + rating) / count) * 10) / 10
   const trust = rating >= 4 ? Math.min(99, row.trust + 1) : rating <= 2 ? Math.max(1, row.trust - 2) : row.trust
@@ -173,10 +198,11 @@ async function postReview(db: D1Database, row: VenueRow, body: unknown) {
   const id = crypto.randomUUID()
   const day = new Date().toISOString().slice(0, 10)
   await db.batch([
-    db.prepare('INSERT INTO reviews (id, venue_slug, rating, category, summary, day, credibility) VALUES (?, ?, ?, ?, ?, ?, ?)').bind(id, row.slug, rating, category, summary.trim(), day, 70),
+    db.prepare('UPDATE visits SET used = 1 WHERE id = ? AND used = 0').bind(token),
+    db.prepare('INSERT INTO reviews (id, venue_slug, rating, category, summary, day, credibility, photo, visit_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)').bind(id, row.slug, rating, category, summary.trim(), day, visit.demo ? 70 : 92, photo, token),
     db.prepare('UPDATE venues SET rating = ?, review_count = ?, trust = ?, reality_gap = ? WHERE slug = ?').bind(nextRating, count, trust, gap, row.slug),
   ])
-  return json({ id, rating: nextRating, count, trust, realityGap: gap }, 201)
+  return json({ id, rating: nextRating, count, trust, realityGap: gap, verified: true, demo: Boolean(visit.demo) }, 201)
 }
 
 async function postBook(db: D1Database, row: VenueRow, body: unknown) {
@@ -247,7 +273,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
     return row ? json(row) : json({ error: 'not_found' }, 404)
   }
 
-  const venuePath = /^\/api\/venues\/([^/]+)(\/status|\/reviews|\/book)?$/.exec(path)
+  const venuePath = /^\/api\/venues\/([^/]+)(\/status|\/reviews|\/book|\/visit)?$/.exec(path)
   const publicPath = /^\/api\/public\/hospital\/([^/]+)$/.exec(path)
   const slug = decodeURIComponent(venuePath?.[1] ?? publicPath?.[1] ?? '')
   if (!slug) return json({ error: 'not_implemented' }, 404)
@@ -273,8 +299,9 @@ async function handle(request: Request, env: Env): Promise<Response> {
       weather: await weather(row),
     })
   }
-  if (request.method === 'POST' && tail === '/reviews') return postReview(env.DB, row, await readJson(request))
+  if (request.method === 'POST' && tail === '/reviews') return postReview(env.DB, row, await readJson(request, 200000))
   if (request.method === 'POST' && tail === '/book') return postBook(env.DB, row, await readJson(request))
+  if (request.method === 'POST' && tail === '/visit') return postVisit(env.DB, row, await readJson(request))
   return json({ error: 'not_implemented' }, 404)
 }
 

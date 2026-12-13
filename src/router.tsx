@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, type ReactNode } from 'react'
 import { createBrowserRouter } from 'react-router'
 import { PublicLayout } from '@/components/layout/PublicLayout'
 import { RouteError } from '@/components/RouteError'
+const Compare = lazy(() => import('@/pages/Compare'))
 const Hospital = lazy(() => import('@/pages/Hospital'))
 const Hospitals = lazy(() => import('@/pages/Hospitals'))
 const Landing = lazy(() => import('@/pages/Landing'))
@@ -33,6 +34,7 @@ export const router = createBrowserRouter([
       { path: '/', element: <Lazy><Landing /></Lazy> },
       { path: '/hospitals', element: <Lazy><Hospitals /></Lazy> },
       { path: '/h/:slug', element: <Lazy><Hospital /></Lazy> },
+      { path: '/compare', element: <Lazy><Compare /></Lazy> },
       { path: '/legal/:doc', element: <Lazy><Legal /></Lazy> },
       { path: '*', element: <Lazy><NotFound /></Lazy> },
     ],
