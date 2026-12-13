@@ -459,11 +459,8 @@ textarea.composer-field:focus-visible { box-shadow: none; border-color: transpar
 }
 
 .login-sky {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 18px;
-  height: 150px;
+  position: fixed;
+  inset: 0;
   z-index: 0;
   overflow: visible;
   pointer-events: none;
@@ -482,10 +479,6 @@ textarea.composer-field:focus-visible { box-shadow: none; border-color: transpar
   left: 0;
   will-change: transform;
 }
-@media (max-width: 860px), (max-height: 680px) {
-  .login-sky { display: none; }
-}
-
 /* Horizontal photo strips: keep the swipe, hide the scrollbar chrome. */
 .hscroll { scrollbar-width: none; -ms-overflow-style: none; }
 .hscroll::-webkit-scrollbar { display: none; }

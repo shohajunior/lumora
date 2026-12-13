@@ -67,8 +67,12 @@ function Stack({ children, onSubmit }: { children: ReactNode; onSubmit?: (e: For
   )
 }
 
-const trail =
-  'M -20 78 C 70 46, 140 108, 250 72 C 360 36, 430 112, 560 70 C 690 28, 760 116, 900 74 C 1040 32, 1120 108, 1260 68 C 1360 40, 1420 96, 1460 74'
+function diagonal(w: number, h: number) {
+  const y0 = h - 40
+  const y1 = 150
+  const at = (t: number, bump: number) => y0 + (y1 - y0) * t + bump
+  return `M 0 ${y0} C ${w * 0.22} ${at(0.18, 22)}, ${w * 0.4} ${at(0.36, -24)}, ${w * 0.58} ${at(0.52, 16)} S ${w * 0.8} ${at(0.76, -18)}, ${w} ${y1}`
+}
 
 function BeeTrail() {
   const pathRef = useRef<SVGPathElement>(null)
@@ -78,15 +82,23 @@ function BeeTrail() {
     const path = pathRef.current
     const bee = beeRef.current
     if (!path || !bee) return
+    const svg = path.ownerSVGElement
+    if (!svg) return
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const dur = 9000
+    const dur = 11000
     const start = performance.now()
     let frame = 0
 
+    const draw = () => {
+      const w = window.innerWidth
+      const h = window.innerHeight
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`)
+      path.setAttribute('d', diagonal(w, h))
+    }
+
     const place = (t: number) => {
-      const svg = path.ownerSVGElement
       const sky = bee.parentElement
-      if (!svg || !sky) return
+      if (!sky) return
       const point = path.getPointAtLength(path.getTotalLength() * t)
       const local = svg.createSVGPoint()
       local.x = point.x
@@ -98,8 +110,9 @@ function BeeTrail() {
       bee.style.transform = `translate(${screen.x - origin.left}px, ${screen.y - origin.top}px) translate(-50%, -50%)`
     }
 
+    draw()
     if (mq.matches) {
-      place(0.12)
+      place(0.35)
       return
     }
     const tick = (now: number) => {
@@ -107,13 +120,17 @@ function BeeTrail() {
       frame = requestAnimationFrame(tick)
     }
     frame = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(frame)
+    window.addEventListener('resize', draw)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('resize', draw)
+    }
   }, [])
 
   return (
     <div className="login-sky" aria-hidden="true">
-      <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
-        <path ref={pathRef} className="login-dash" d={trail} vectorEffect="non-scaling-stroke" />
+      <svg preserveAspectRatio="none">
+        <path ref={pathRef} className="login-dash" d="M 0 800 L 1440 150" vectorEffect="non-scaling-stroke" />
       </svg>
       <div ref={beeRef} className="login-bee">
         <NurseBee pose="salom" size={108} />
@@ -194,15 +211,15 @@ export default function Login() {
 
   return (
     <div style={{ minHeight: '100dvh', background: '#fff', color: ink, fontFamily: FONT, lineHeight: 1.5, fontSize: 15, display: 'flex', flexDirection: 'column', ['--a-ink' as string]: ink, ['--a-muted' as string]: muted, ['--a-line' as string]: line, ['--a-surface' as string]: '#fff' }}>
-      <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '18px 24px' }}>
+      <header style={{ position: 'relative', zIndex: 2, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '18px 24px' }}>
         <a href="/" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
           <LogoLockup mark={40} />
         </a>
         <AdminLang />
       </header>
-      <main style={{ position: 'relative', flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px 20px 72px' }}>
+      <main style={{ position: 'relative', zIndex: 1, flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px 20px 72px' }}>
         <BeeTrail />
-        <div style={{ position: 'relative', zIndex: 1, width: '100%', maxWidth: 380, display: 'flex', justifyContent: 'center' }}>
+        <div style={{ position: 'relative', zIndex: 1, width: '100%', maxWidth: 380, display: 'flex', justifyContent: 'center', background: '#fff' }}>
         {!staff ? (
           <Stack>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
