@@ -177,7 +177,18 @@ export default function Login() {
                 {error}
               </span>
             )}
-            <span style={{ fontSize: 14, color: muted, lineHeight: 1.45 }}>{t('a.login.userNote')}</span>
+            {!me && (
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <button
+                  type="button"
+                  disabled
+                  style={{ flex: 1, minWidth: 0, height: 48, borderRadius: 12, border: `1px solid ${line}`, background: '#F4F6FA', color: muted, fontFamily: 'inherit', fontSize: 16, fontWeight: 600, cursor: 'not-allowed' }}
+                >
+                  {t('a.login.myid')}
+                </button>
+                <span style={{ flex: 'none', height: 28, padding: '0 12px', borderRadius: 999, background: '#FFF4C4', color: ink, fontSize: 13, fontWeight: 600, display: 'inline-flex', alignItems: 'center', whiteSpace: 'nowrap' }}>{t('a.login.soon')}</span>
+              </div>
+            )}
             <Divider text={t('a.login.or')} />
             <button
               type="button"
