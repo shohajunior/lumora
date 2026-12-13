@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Check, Lock, MapPin, Mic, Send, UserRound } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { Link, useParams } from 'react-router'
+import { Link, useParams, useSearchParams } from 'react-router'
 import { LogoLockup } from '@/components/LogoLockup'
 import { C, FONT } from '@/features/admin/ui'
 import { formatTimer } from '@/features/patient/voice'
 import { useVoiceRecorder } from '@/features/patient/useVoiceRecorder'
+import { codeIsLive } from '@/lib/liveQr'
 import { swears } from '@/lib/swear'
 
 type Step = 'stars' | 'text' | 'confirm' | null
@@ -17,6 +18,11 @@ const opened = new Set<string>()
 export default function QrReview() {
   const { t, i18n } = useTranslation()
   const { token = '' } = useParams()
+  const [params] = useSearchParams()
+  const [expired] = useState(() => {
+    const stamp = params.get('k') || ''
+    return stamp !== '' && !codeIsLive(stamp)
+  })
   const [name, setName] = useState('')
   const [where, setWhere] = useState('')
   const [missing, setMissing] = useState(false)
@@ -36,6 +42,7 @@ export default function QrReview() {
   const voice = useVoiceRecorder()
 
   useEffect(() => {
+    if (expired) return
     let dead = false
     fetch(`/api/venues/${encodeURIComponent(token)}`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
@@ -50,14 +57,14 @@ export default function QrReview() {
     return () => {
       dead = true
     }
-  }, [token])
+  }, [token, expired])
 
   useEffect(() => {
     box.current?.scrollTo({ top: box.current.scrollHeight, behavior: 'smooth' })
   }, [lines, ask, loc, voice.state])
 
   useEffect(() => {
-    if (!name || started.current || opened.has(token)) return
+    if (expired || !name || started.current || opened.has(token)) return
     started.current = true
     opened.add(token)
     void talk('start', { rating: 0, text: '' }, false)
@@ -219,6 +226,16 @@ export default function QrReview() {
     setDone(true)
     setNote('')
   }
+
+  if (expired)
+    return (
+      <main style={{ minHeight: '100dvh', display: 'grid', placeItems: 'center', fontFamily: FONT, background: '#fff', padding: 24, textAlign: 'center' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 320 }}>
+          <strong style={{ fontSize: 22 }}>{t('pitch.qr.expired')}</strong>
+          <Link to="/" style={{ color: C.ink, fontWeight: 700 }}>{t('w.page.back')}</Link>
+        </div>
+      </main>
+    )
 
   if (missing)
     return (

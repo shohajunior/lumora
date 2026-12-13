@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { C } from '@/features/admin/ui'
-import { WINDOW_SECONDS, secondsLeft, windowOf } from '@/lib/liveQr'
+import { WINDOW_SECONDS, liveUrl, secondsLeft, windowOf } from '@/lib/liveQr'
 
 const PAPER = '#E8E7DF' 
 
@@ -31,14 +31,14 @@ export function LiveQrPlate() {
   useEffect(() => {
     if (!visible) return
     let active = true
-    const url = `${window.location.origin}/q/charvak-lakeview`
+    const url = liveUrl(window.location.origin, win)
     void import('qrcode').then(({ default: QR }) =>
       QR.toDataURL(url, { margin: 0, width: 480, errorCorrectionLevel: 'M', color: { dark: '#051F44', light: '#00000000' } }).then((d) => active && setSrc(d)),
     )
     return () => {
       active = false
     }
-  }, [visible])
+  }, [visible, win])
 
   return (
     <figure ref={root} role="img" aria-label={t('w.live.alt')} style={{ margin: 0, width: '100%', maxWidth: 336, display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -71,6 +71,7 @@ export function LiveQrPlate() {
             <span aria-hidden="true" style={{ height: 3, borderRadius: 2, background: 'rgba(30,42,34,0.14)', overflow: 'hidden' }}>
               <span className="live-qr-bar" style={{ display: 'block', height: '100%', width: `${(left / WINDOW_SECONDS) * 100}%`, background: C.ink }} />
             </span>
+            <span style={{ fontSize: 12, fontWeight: 650, letterSpacing: '0.04em', color: C.ink, fontVariantNumeric: 'tabular-nums' }}>{t('w.live.left', { n: left })}</span>
           </div>
         </div>
       </div>

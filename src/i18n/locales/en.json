@@ -1044,6 +1044,7 @@
       "placeholder": "A few words",
       "record": "Hold to record",
       "slide": "Slide to confirm",
+      "expired": "This code expired. Scan the one on the screen.",
       "follow": "What else, the pool, the room, or the price?"
     }
   }
