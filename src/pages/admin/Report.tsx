@@ -8,7 +8,7 @@ import { C, Empty, glass, greenButton, pillButton } from '@/features/admin/ui'
 
 const num: CSSProperties = { fontVariantNumeric: 'tabular-nums' }
 
-export function Report({ hospitalId }: { hospitalId: string }) {
+export function Report({ hospitalId, demo }: { hospitalId: string; demo?: WeeklyReport }) {
   const { t, i18n } = useTranslation()
   const lang = i18n.language as Lang
   const [report, setReport] = useState<WeeklyReport | null>(null)
@@ -33,7 +33,7 @@ export function Report({ hospitalId }: { hospitalId: string }) {
     setBusy(true)
     setError(null)
     try {
-      setReport(await requestReport(lang))
+      setReport(demo ?? (await requestReport(lang)))
       setDone(new Set())
     } catch (e) {
       setError(e instanceof AdminApiError && e.status === 429 ? t('a.rep.limit') : t('a.rep.failed'))

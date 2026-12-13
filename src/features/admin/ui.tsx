@@ -180,12 +180,13 @@ export function timeAgo(t: TFunction, iso: string, now = Date.now()): string {
   return d === 1 ? t('a.ago.yesterday') : t('a.ago.day', { n: d })
 }
 
-export function Empty({ title, body, children }: { title: string; body?: string; children?: ReactNode }) {
+export function Empty({ title, body, children, action }: { title: string; body?: string; children?: ReactNode; action?: ReactNode }) {
   return (
     <div style={{ ...glass, padding: 32, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, textAlign: 'center' }}>
       {children}
       <span style={{ fontSize: 20, fontWeight: 600 }}>{title}</span>
       {body && <span style={{ fontSize: 15, color: C.muted, maxWidth: 440 }}>{body}</span>}
+      {action}
     </div>
   )
 }

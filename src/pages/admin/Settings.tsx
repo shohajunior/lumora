@@ -24,7 +24,7 @@ const input: CSSProperties = {
   fontVariantNumeric: 'tabular-nums',
 }
 
-export function SettingsPage({ hospitalId }: { hospitalId: string }) {
+export function SettingsPage({ hospitalId, demo }: { hospitalId: string; demo?: boolean }) {
   const { t } = useTranslation()
   const [saved, setSaved] = useState<{ chief: number; director: number } | null>(null)
   const [chief, setChief] = useState('')
@@ -32,6 +32,12 @@ export function SettingsPage({ hospitalId }: { hospitalId: string }) {
   const [state, setState] = useState<'idle' | 'saving' | 'saved' | 'failed'>('idle')
 
   useEffect(() => {
+    if (demo) {
+      setSaved({ chief: DEFAULTS.chief_threshold, director: DEFAULTS.director_threshold })
+      setChief(String(DEFAULTS.chief_threshold))
+      setDirector(String(DEFAULTS.director_threshold))
+      return
+    }
     void getSupabase()
       .from('hospital_settings')
       .select('chief_threshold, director_threshold')
@@ -43,7 +49,7 @@ export function SettingsPage({ hospitalId }: { hospitalId: string }) {
         setChief(String(s.chief_threshold))
         setDirector(String(s.director_threshold))
       })
-  }, [hospitalId])
+  }, [hospitalId, demo])
 
   const c = Number(chief)
   const d = Number(director)

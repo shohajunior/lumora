@@ -138,7 +138,8 @@ function Distribution({ d }: { d: DoctorStat }) {
 }
 
 export function DoctorPage({ stats, dir, rows }: { stats: StatsState; dir: Directory; rows: FeedRow[] }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const lang = i18n.language
   const { id = '' } = useParams()
   const now = Date.now()
   const s = dir.staff.get(id)
@@ -182,7 +183,7 @@ export function DoctorPage({ stats, dir, rows }: { stats: StatsState; dir: Direc
           {alerts.length === 0 && <span style={{ color: C.muted }}>{t('a.doc.noAlerts')}</span>}
           {alerts.map((a) => (
             <div key={a.id} style={{ display: 'flex', flexDirection: 'column', gap: 2, padding: '10px 0', borderTop: `1px solid ${C.line}` }}>
-              <span style={{ fontSize: 13, color: C.muted }}>{new Date(a.created_at).toLocaleDateString()}</span>
+              <span style={{ fontSize: 13, color: C.muted }}>{new Date(a.created_at).toLocaleDateString(lang === 'ru' ? 'ru-RU' : lang === 'en' ? 'en-GB' : 'uz-UZ')}</span>
               <span style={{ fontSize: 15, fontWeight: 600 }}>{t('a.doc.alertText', { n: a.payload.negative30d ?? 0 })}</span>
               <span style={{ fontSize: 14, color: C.muted }}>{a.kind === 'negative_threshold_director' ? t('a.doc.sentDirector') : t('a.doc.sentChief')}</span>
             </div>

@@ -48,7 +48,7 @@ export const router = createBrowserRouter([
     element: (
       <Suspense fallback={null}>
         <WhenReady>
-          <AdminApp />
+          {AdminPreview && !import.meta.env.VITE_SUPABASE_URL ? <AdminPreview /> : <AdminApp />}
         </WhenReady>
       </Suspense>
     ),

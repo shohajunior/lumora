@@ -59,11 +59,11 @@ export const demoDir: Directory = {
     ['d2', { id: 'd2', name: 'Xonalar' }],
     ['d3', { id: 'd3', name: 'Qabulxona' }],
   ]),
-  places: new Map([['p1', { id: 'p1', name: 'Qabulxona', template: 'ward', department_id: 'd1' }]]),
+  places: new Map([['p1', { id: 'p1', name: 'Ochiq basseyn', template: 'ward', department_id: 'd1' }]]),
   staff: new Map([
     ['s1', { id: 's1', full_name: 'Jasur Rahimov', position: 'Menejer', department_id: 'd1' }],
-    ['s2', { id: 's2', full_name: 'Aziza Karimova', position: 'Resepsiya', department_id: 'd2' }],
-    ['s3', { id: 's3', full_name: 'Dilnoza Tursunova', position: 'Basseyn', department_id: 'd3' }],
+    ['s2', { id: 's2', full_name: 'Aziza Karimova', position: 'Xona xizmati', department_id: 'd2' }],
+    ['s3', { id: 's3', full_name: 'Dilnoza Tursunova', position: 'Resepsiya', department_id: 'd3' }],
   ]),
   ratings: new Map(),
   alerts: [
@@ -85,7 +85,7 @@ export function demoStats(): StatsState {
       status: (['resolved', 'in_progress', 'new', 'resolved'] as const)[i % 4]!,
       staff_id: people[i % 5] ?? null,
       place_id: i % 5 >= 3 ? 'p1' : null,
-      created_at: ago(i * 11 + (i % 7) * 30),
+      created_at: ago(i * 300 + (i % 7) * 30),
       counted: true,
       quarantined: i % 29 === 0,
       quarantine_reason: i % 29 === 0 ? 'burst_volume' : null,

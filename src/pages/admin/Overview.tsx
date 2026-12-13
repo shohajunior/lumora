@@ -252,19 +252,19 @@ export function Overview({ stats, rows, dir, director }: { stats: StatsState; ro
       <Card title={t('a.ov.daily')}>
         <div style={{ display: 'flex', alignItems: 'flex-end', gap: 3, height: 140 }} role="img" aria-label={t('a.ov.daily')}>
           {o.days30.map((d, i) => (
-            <div key={i} title={`${d.date.toLocaleDateString()}: ${d.count}`} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', gap: 4, height: '100%' }}>
+            <div key={i} title={`${d.date.toLocaleDateString(i18n.language === 'ru' ? 'ru-RU' : i18n.language === 'en' ? 'en-GB' : 'uz-UZ')}: ${d.count}`} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', gap: 4, height: '100%' }}>
               {d.critical > 0 && <span style={{ width: 8, height: 8, borderRadius: 999, background: C.crit }} />}
               <span className="grow-y" style={{ width: '100%', height: `${Math.max(3, (d.count / max30) * 100)}px`, borderRadius: 4, background: C.greenMid, opacity: 0.8, ['--d' as string]: `${i * 12}ms` }} />
             </div>
           ))}
         </div>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 12, color: C.muted }}>
-          <span>{o.days30[0]?.date.toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</span>
+          <span>{o.days30[0]?.date.toLocaleDateString(i18n.language === 'ru' ? 'ru-RU' : i18n.language === 'en' ? 'en-GB' : 'uz-UZ', { day: 'numeric', month: 'short' })}</span>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
             <span style={{ width: 8, height: 8, borderRadius: 999, background: C.crit }} />
             {t('a.ov.criticalDay')}
           </span>
-          <span>{o.days30[29]?.date.toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</span>
+          <span>{o.days30[29]?.date.toLocaleDateString(i18n.language === 'ru' ? 'ru-RU' : i18n.language === 'en' ? 'en-GB' : 'uz-UZ', { day: 'numeric', month: 'short' })}</span>
         </div>
       </Card>
 

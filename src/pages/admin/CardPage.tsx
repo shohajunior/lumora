@@ -42,7 +42,7 @@ function Field({ label, hint, error, children }: { label: string; hint?: string;
   )
 }
 
-export function CardPage({ profile: staff }: { profile: Profile }) {
+export function CardPage({ profile: staff, demo }: { profile: Profile; demo?: CardProfile }) {
   const { t, i18n } = useTranslation()
   const [pro, setPro] = useState<{ active: boolean; until: string | null } | null>(null)
   const [form, setForm] = useState<CardProfile | null>(null)
@@ -50,6 +50,12 @@ export function CardPage({ profile: staff }: { profile: Profile }) {
   const [state, setState] = useState<'idle' | 'saving' | 'saved' | 'failed' | 'loadFailed'>('idle')
 
   useEffect(() => {
+    if (demo) {
+      setPro({ active: true, until: new Date(Date.now() + 30 * 86400_000).toISOString() })
+      setForm(demo)
+      setSaved(JSON.stringify(demo))
+      return
+    }
     fetchProfile()
       .then((r) => {
         setPro({ active: r.pro, until: r.proUntil })
@@ -57,7 +63,7 @@ export function CardPage({ profile: staff }: { profile: Profile }) {
         setSaved(JSON.stringify(r.profile))
       })
       .catch(() => setState('loadFailed'))
-  }, [])
+  }, [demo])
 
   const set = (patch: Partial<CardProfile>) => {
     setForm((f) => (f ? { ...f, ...patch } : f))

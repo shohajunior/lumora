@@ -202,11 +202,16 @@ export function Feed({
           {status === 'loading' && rows.length === 0 && [0, 1, 2].map((i) => <div key={i} className="skeleton" style={{ ...glass, height: 88 }} />)}
           {status !== 'loading' && status !== 'error' && list.length === 0 && scoped.length > 0 && <Empty title={t('a.feed.nothingFound')} />}
           {status !== 'loading' && status !== 'error' && scoped.length === 0 && mode === 'feed' && (
-            <Empty title={t('a.empty.feedTitle')} body={t('a.empty.feedBody')}>
-              <NurseBee pose="korsatmoqda" />
+            <Empty
+              title={t('a.empty.feedTitle')}
+              body={t('a.empty.feedBody')}
+              action={
               <Link to="/admin/qr" style={{ ...greenButton, height: 48, display: 'inline-flex', alignItems: 'center', textDecoration: 'none', marginTop: 8 }}>
                 {t('a.empty.feedAction')}
               </Link>
+              }
+            >
+              <NurseBee pose="korsatmoqda" />
             </Empty>
           )}
 

@@ -12,9 +12,9 @@ import { C, glass, greenButton, pillButton } from '@/features/admin/ui'
 
 type QrRow = { token: string; kind: 'place' | 'staff'; place_id: string | null; staff_id: string | null; active: boolean }
 
-export function Posters({ hospitalId, dir }: { hospitalId: string; dir: Directory }) {
+export function Posters({ hospitalId, dir, demoCodes }: { hospitalId: string; dir: Directory; demoCodes?: QrRow[] }) {
   const { t, i18n } = useTranslation()
-  const [codes, setCodes] = useState<QrRow[]>([])
+  const [codes, setCodes] = useState<QrRow[]>(demoCodes ?? [])
   const [lang, setLang] = useState<PosterLang>(i18n.language as PosterLang)
   const [template, setTemplate] = useState<PosterTemplate>('ward')
   const [dept, setDept] = useState('')
@@ -43,7 +43,7 @@ export function Posters({ hospitalId, dir }: { hospitalId: string; dir: Director
       .from('qr_codes')
       .select('token, kind, place_id, staff_id, active')
       .eq('active', true)
-      .then(({ data }) => setCodes((data ?? []) as QrRow[]))
+      .then(({ data }) => data && setCodes(data as QrRow[]))
   }, [hospitalId])
 
   const depts = useMemo(() => [...dir.departments.values()].sort((a, b) => a.name.localeCompare(b.name)), [dir.departments])
