@@ -1,8 +1,9 @@
-import { useEffect, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react'
 import { ArrowLeft, Eye, EyeOff, Loader2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router'
 import { LogoLockup } from '@/components/LogoLockup'
+import { NurseBee } from '@/components/mascot/NurseBee'
 import { getSupabase } from '@/lib/supabase'
 import { FONT } from '@/features/admin/ui'
 import { AdminLang } from '@/pages/admin/AdminShell'
@@ -67,37 +68,56 @@ function Stack({ children, onSubmit }: { children: ReactNode; onSubmit?: (e: For
 }
 
 const trail =
-  'M 210 260 C 140 150 400 78 720 78 C 1040 78 1300 150 1230 260 C 1320 400 1320 520 1230 660 C 1300 770 1040 822 720 822 C 400 822 140 770 210 660 C 120 520 120 400 210 260 Z'
+  'M -20 78 C 70 46, 140 108, 250 72 C 360 36, 430 112, 560 70 C 690 28, 760 116, 900 74 C 1040 32, 1120 108, 1260 68 C 1360 40, 1420 96, 1460 74'
 
 function BeeTrail() {
-  const [still, setStill] = useState(false)
+  const pathRef = useRef<SVGPathElement>(null)
+  const beeRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    const path = pathRef.current
+    const bee = beeRef.current
+    if (!path || !bee) return
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const sync = () => setStill(mq.matches)
-    sync()
-    mq.addEventListener('change', sync)
-    return () => mq.removeEventListener('change', sync)
+    const dur = 9000
+    const start = performance.now()
+    let frame = 0
+
+    const place = (t: number) => {
+      const svg = path.ownerSVGElement
+      const sky = bee.parentElement
+      if (!svg || !sky) return
+      const point = path.getPointAtLength(path.getTotalLength() * t)
+      const local = svg.createSVGPoint()
+      local.x = point.x
+      local.y = point.y
+      const ctm = svg.getScreenCTM()
+      if (!ctm) return
+      const screen = local.matrixTransform(ctm)
+      const origin = sky.getBoundingClientRect()
+      bee.style.transform = `translate(${screen.x - origin.left}px, ${screen.y - origin.top}px) translate(-50%, -50%)`
+    }
+
+    if (mq.matches) {
+      place(0.12)
+      return
+    }
+    const tick = (now: number) => {
+      place(((now - start) % dur) / dur)
+      frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
   }, [])
 
   return (
     <div className="login-sky" aria-hidden="true">
-      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-        <path className="login-dash" d={trail} />
-        <path id="login-trail" d={trail} fill="none" />
-        {still ? (
-          <image href="/logo-mark.png" x="692" y="46" width="56" height="60" />
-        ) : (
-          <g>
-            <animateMotion dur="22s" repeatCount="indefinite" rotate="0" calcMode="linear">
-              <mpath href="#login-trail" />
-            </animateMotion>
-            <g className="login-bee-rock">
-              <image href="/logo-mark.png" x="-28" y="-34" width="56" height="60" />
-            </g>
-          </g>
-        )}
+      <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+        <path ref={pathRef} className="login-dash" d={trail} vectorEffect="non-scaling-stroke" />
       </svg>
+      <div ref={beeRef} className="login-bee">
+        <NurseBee pose="salom" size={108} />
+      </div>
     </div>
   )
 }
