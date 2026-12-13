@@ -76,7 +76,7 @@ function Laptop() {
       <div inert style={{ position: 'relative', width: '93%', boxSizing: 'border-box', padding: 'clamp(6px, 1.4vw, 14px)', borderRadius: '22px 22px 6px 6px', background: '#111111', boxShadow: '0 0 0 1px #051F44' }}>
         <span style={{ position: 'absolute', top: 5, left: '50%', transform: 'translateX(-50%)', width: 5, height: 5, borderRadius: 999, background: '#333333' }} />
         <div style={{ borderRadius: 8, overflow: 'hidden', background: '#FFFFFF' }}>
-          <img src="/places/chimgan-pine.jpg" alt="" style={{ display: 'block', width: '100%', height: 200, objectFit: 'cover' }} />
+          <img src="/places/charvak-lakeview.jpg" alt="" style={{ display: 'block', width: '100%', height: 200, objectFit: 'cover' }} />
           <div style={{ padding: '22px 24px 26px', display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <img src="/logo-mark.png" alt="" width={22} height={22} />
@@ -87,7 +87,7 @@ function Laptop() {
                 <span style={{ fontSize: 28, fontWeight: 600, letterSpacing: '-0.02em' }}>{t('w.hero.venue')}</span>
                 <span style={{ fontSize: 14, color: C.muted, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                   <MapPin size={14} aria-hidden />
-                  Chimgan
+                  Charvak
                 </span>
               </div>
               <span style={{ fontSize: 56, fontWeight: 300, lineHeight: 0.9, fontVariantNumeric: 'tabular-nums' }}>{t('w.hero.trustValue')}</span>
@@ -397,18 +397,6 @@ export default function Landing() {
           </div>
         </div>
       </section>
-
-      <div className="place-marquee" aria-label={t('w.list.title')}>
-        <div className="place-track">
-          {[...demoPlaces, ...demoPlaces].map((p, i) => (
-            <Link key={`${p.slug}-${i}`} to={`/h/${p.slug}`} className="place-chip">
-              <img src={p.photo} alt="" />
-              <span>{p.name}</span>
-              <span style={{ fontWeight: 500, color: C.muted }}>{(p.trust / 10).toFixed(1)}</span>
-            </Link>
-          ))}
-        </div>
-      </div>
 
       <section className="reveal" aria-label={t('w.list.title')} style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 16, flexWrap: 'wrap' }}>

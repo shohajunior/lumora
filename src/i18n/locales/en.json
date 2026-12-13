@@ -6,15 +6,15 @@
     "back": "Back to home"
   },
   "nav": {
-    "hospitals": "Hospitals",
-    "forHospitals": "For hospitals"
+    "hospitals": "Places",
+    "forHospitals": "For venues"
   },
   "landing": {
     "title": "Had a problem? Leave your voice!",
-    "subtitle": "Scan the QR code at the hospital and share your experience anonymously."
+    "subtitle": "Scan the QR code at the venue and share your visit."
   },
   "hospitals": {
-    "title": "Hospitals"
+    "title": "Places"
   },
   "login": {
     "title": "Staff sign in"
@@ -44,7 +44,7 @@
       "transcribing": "Transcribing your voice…"
     },
     "analyzing": "Sayro is preparing a summary…",
-    "confirmTitle": "This is what we will pass to the hospital",
+    "confirmTitle": "This is what we will pass to the venue",
     "edit": "Edit",
     "oath": "I confirm that what I wrote is true and I accept the terms of use",
     "submit": "Send anonymously",
@@ -56,7 +56,7 @@
       "resolved": "Resolved"
     },
     "myReviews": "My reviews",
-    "hospitalReply": "Hospital reply",
+    "hospitalReply": "Venue reply",
     "change": "Change",
     "delete": "Delete",
     "deleteConfirm": "Delete this review?",
@@ -84,14 +84,14 @@
       "emptyTitle": "Speak or type — I am listening",
       "emptyHint": "Pick a ready phrase or write your own",
       "topics": {
-        "1": "The doctor was rude",
-        "2": "Waited a long time in the queue",
-        "3": "The nurse did not come when called",
+        "1": "The staff were rude",
+        "2": "Check-in took too long",
+        "3": "The pool was closed",
         "4": "The room was dirty",
-        "5": "The treatment was not explained well",
+        "5": "The room did not match the photos",
         "6": "I was asked for money",
         "7": "The food was cold or bad",
-        "8": "Medicine was missing"
+        "8": "Promised amenities were missing"
       },
       "firstProblem": "Thank you! You chose “{{rating}}”. What happened? Speak or type.",
       "firstPraise": "Thank you! You chose “{{rating}}”. What did you like? A few words are enough.",
@@ -113,7 +113,7 @@
     },
     "confirm": {
       "title": "Check it",
-      "label": "This is what we will pass to the hospital",
+      "label": "This is what we will pass to the venue",
       "rating": "Rating",
       "place": "Place",
       "edit": "Edit",
@@ -134,7 +134,7 @@
     },
     "mine": {
       "title": "My reviews",
-      "reply": "Hospital reply",
+      "reply": "Venue reply",
       "noReply": "No reply yet",
       "change": "Change",
       "delete": "Delete",
@@ -146,13 +146,13 @@
     },
     "del": {
       "title": "Delete this review?",
-      "body": "A deleted review cannot be restored. The hospital will no longer see it.",
+      "body": "A deleted review cannot be restored. The venue will no longer see it.",
       "confirm": "Delete",
       "cancel": "Cancel"
     },
     "anonSheet": {
       "title": "Why is this anonymous?",
-      "body": "We do not know who you are. The hospital sees only the text of the problem.",
+      "body": "We do not know who you are. The venue sees only the text of your review.",
       "keep": "We keep",
       "keepItems": {
         "1": "Your review text",
@@ -172,15 +172,15 @@
     "terms": {
       "title": "Terms of use",
       "emergencyTitle": "This is not emergency help",
-      "emergencyBody": "If a life is in danger, call a nurse or dial 103.",
+      "emergencyBody": "If a life is in danger, call the venue staff or dial 112.",
       "s": {
         "1": {
           "h": "What is this?",
-          "p": "Sayro is a service for anonymous feedback about hospital care. Your feedback reaches the hospital management."
+          "p": "Sayro collects reviews from verified visits to recreation places. Your review reaches the venue."
         },
         "2": {
           "h": "Who reads my review?",
-          "p": "The head doctor, director and moderator see it at once, the doctor after 24 hours. Nobody sees your name."
+          "p": "The venue manager and the moderator see it at once. Nobody at the venue sees your phone number."
         },
         "3": {
           "h": "What should I not write?",
@@ -203,7 +203,7 @@
     "nav": {
       "lang": "Language",
       "mine": "My reviews",
-      "hospitals": "Hospitals",
+      "hospitals": "Places",
       "whyAnon": "Why is this anonymous?",
       "terms": "Terms of use",
       "help": "Help",
@@ -221,7 +221,7 @@
       "limitBody": "Please write again tomorrow. You can view and change what you wrote.",
       "limitBtn": "My reviews",
       "qrTitle": "This QR code is outdated",
-      "qrBody": "Scan another QR code. It usually hangs on the ward door, next to the doctor’s room or at reception.",
+      "qrBody": "Scan another QR code. It is usually shown at the venue reception.",
       "qrBtn": "Scan again",
       "serverTitle": "Something went wrong",
       "serverBody": "This is our error, not yours. Try again in a minute. What you wrote is saved.",
@@ -240,43 +240,43 @@
     },
     "praise": {
       "title": "What did you like?",
-      "titleDoctor": "Say thank you to the doctor!",
+      "titleDoctor": "Say thank you to the team!",
       "hint": "Pick a couple — it takes 10 seconds. You can add a few words below.",
       "send": "Send thanks",
-      "sendDoctor": "Send thanks to the doctor",
+      "sendDoctor": "Send thanks to the team",
       "chips": {
-        "1": "Attentive doctor",
+        "1": "Attentive staff",
         "2": "Clear explanations",
         "3": "Clean",
         "4": "Seen quickly",
-        "5": "Kind nurses",
-        "6": "Good treatment"
+        "5": "Kind hosts",
+        "6": "Matches the photos"
       }
     }
   },
   "a": {
     "login": {
       "title": "Sign in",
-      "subtitle": "For hospital staff",
+      "subtitle": "For venue staff",
       "email": "Email",
       "password": "Password",
       "show": "Show password",
       "hide": "Hide password",
       "forgot": "Forgot password?",
-      "forgotHint": "To reset your password, contact the hospital administrator.",
+      "forgotHint": "To reset your password, contact the venue administrator.",
       "submit": "Sign in",
-      "note": "There is no sign-up. The hospital administrator gives you your login.",
+      "note": "There is no sign-up. The venue administrator gives you your login.",
       "error": "Wrong email or password.",
-      "noProfile": "This account is not linked to any hospital.",
+      "noProfile": "This account is not linked to any venue.",
       "soon": "Soon",
       "dmed": "Sign in with DMED",
       "myid": "Sign in with MyID",
       "userTitle": "Sign in",
-      "userSubtitle": "For patients",
+      "userSubtitle": "For travellers",
       "userNote": "Google is how you sign in. We keep your email so you can come back. Your name is not shown on a review. MyID comes later.",
       "or": "or",
       "asStaff": "Sign in as staff",
-      "asUser": "I am a patient",
+      "asUser": "I am a traveller",
       "orPassword": "or with login and password",
       "google": "Continue with Google",
       "googleMissing": "Google sign-in is not set up on this server yet.",
@@ -288,7 +288,7 @@
       "main": "Main",
       "feed": "Feed",
       "overview": "Overview",
-      "doctors": "Doctors",
+      "doctors": "Staff",
       "report": "AI report",
       "qr": "QR posters",
       "quarantine": "Quarantine",
@@ -309,7 +309,7 @@
       "days": "{{n}} days",
       "allTime": "all time",
       "department": "Department",
-      "doctor": "Doctor",
+      "doctor": "Staff member",
       "urgency": "Urgency",
       "status": "Status",
       "any": "all",
@@ -321,7 +321,7 @@
       "trust": "Trust",
       "trustFull": "Credibility",
       "empty": "No feedback yet",
-      "emptyBody": "When patients scan a QR code and leave feedback, it appears here instantly.",
+      "emptyBody": "When guests scan a QR code and leave a review, it appears here instantly.",
       "nothingFound": "Nothing found",
       "loadError": "Could not load data. Refresh the page.",
       "live": "Live",
@@ -352,9 +352,9 @@
       "cleanliness": "Cleanliness",
       "waiting": "Waiting",
       "food": "Food",
-      "medicine": "Medicine",
+      "medicine": "Amenities",
       "informal_payment": "Informal payment",
-      "treatment": "Treatment",
+      "treatment": "Facilities",
       "facilities": "Facilities",
       "other": "Other"
     },
@@ -372,8 +372,8 @@
       "day": "{{n}} days ago"
     },
     "card": {
-      "title": "Clinic profile",
-      "body": "What patients see in the list and on the clinic page: a photo, a description, services and prices, a phone number and a booking link.",
+      "title": "Venue profile",
+      "body": "What travellers see in the list and on the venue page: a photo, a description, services and prices, a phone number and a booking link.",
       "loadFailed": "Could not load the profile. Refresh the page.",
       "active": "Pro active until {{date}}",
       "inactive": "Pro subscription is not active",
@@ -382,7 +382,7 @@
       "photo": "Photo link",
       "photoHint": "An image link starting with https://, at least 1200 px wide.",
       "badLink": "The link must start with https://.",
-      "about": "About the clinic",
+      "about": "About the venue",
       "phone": "Phone",
       "badPhone": "Check the number, for example +998 71 200 00 00.",
       "hours": "Opening hours",
@@ -397,7 +397,7 @@
       "emptyService": "Enter the service name or remove the row.",
       "addService": "Add service",
       "preview": "How the card looks in the list",
-      "ratingNote": "The rating and review count come from patient reviews."
+      "ratingNote": "The rating and review count come from guest reviews."
     },
     "soon": {
       "title": "Coming soon",
@@ -405,7 +405,7 @@
     },
     "q": {
       "title": "Quarantine",
-      "lead": "These reviews stay out of the rating and the feed until you decide. The patient does not see this.",
+      "lead": "These reviews stay out of the rating and the feed until you decide. The guest does not see this.",
       "suspicious": "Suspicious activity",
       "why": "Why it is quarantined",
       "restore": "Count it",
@@ -426,7 +426,7 @@
       "emptyTitle": "Quarantine is empty",
       "emptyBody": "No suspicious or low-trust reviews. If any appear, they land here and stay out of the rating until you decide.",
       "modTitle": "Review check",
-      "modLead": "Suspicious reviews stay out of the rating and the feed until you decide. The patient does not see this. Approve a review or reject it.",
+      "modLead": "Suspicious reviews stay out of the rating and the feed until you decide. The guest does not see this. Approve a review or reject it.",
       "modBadge": "Moderator",
       "modEmptyTitle": "Nothing to check",
       "modEmptyBody": "If a suspicious review comes in, it will show up here.",
@@ -436,7 +436,7 @@
       "hello": "Good afternoon",
       "helloDirector": "Good afternoon, director",
       "sub": "{{date}} · feedback status, 30 days",
-      "subDirector": "Hospital at a glance, 30 days",
+      "subDirector": "Venue at a glance, 30 days",
       "avg": "Average rating",
       "reviews30": "Reviews, 30 days",
       "openCritical": "Open critical",
@@ -448,14 +448,14 @@
       "week": "Reviews, 7 days",
       "thisWeek": "this week",
       "today": "Today",
-      "bestDoctor": "Best doctor this month",
+      "bestDoctor": "Best staff member this month",
       "daily": "Reviews per day",
       "criticalDay": "Day with a critical review",
       "departments": "Departments",
       "openCriticalN": "{{n}} open critical",
       "reviewsN": "{{n}} reviews",
       "aboutN": "{{n}} about {{cat}}",
-      "hospitalRating": "Hospital rating",
+      "hospitalRating": "Venue rating",
       "resolved": "Resolved",
       "problems": "Main problems",
       "escalations": "Escalations",
@@ -478,14 +478,14 @@
       ]
     },
     "doc": {
-      "title": "Doctors",
-      "sub": "{{n}} doctors · rating for the last 30 days",
+      "title": "Staff",
+      "sub": "{{n}} staff · rating for the last 30 days",
       "deptAll": "Department: all",
       "deptLabel": "Department",
       "sortRating": "Sort: rating",
       "sortReviews": "Sort: reviews",
-      "search": "Find a doctor",
-      "colDoctor": "Doctor",
+      "search": "Find a staff member",
+      "colDoctor": "Staff member",
       "colDept": "Department",
       "colRating": "Rating",
       "colTrend": "Trend",
@@ -495,18 +495,18 @@
       "few": "few reviews",
       "fewNote": "“few reviews”: fewer than {{n}} reviews in 30 days. The rating is hidden because it is not reliable yet.",
       "complaintsN": "{{n}}",
-      "back": "Doctors",
+      "back": "Staff",
       "ratingTitle": "Rating, 30 days",
       "basedOn": "based on {{n}} reviews",
       "distribution": "Rating distribution",
       "alertHistory": "Alert history",
       "alertText": "{{n}} complaints in 30 days",
-      "sentChief": "Sent to the head doctor",
+      "sentChief": "Sent to the manager",
       "sentDirector": "Sent to the director",
       "noAlerts": "No alerts so far",
       "reviews": "Reviews",
-      "notFound": "Doctor not found",
-      "empty": "No doctors found"
+      "notFound": "Staff member not found",
+      "empty": "No staff found"
     },
     "al": {
       "title": "Notifications",
@@ -516,11 +516,11 @@
       "escalations": "Escalations",
       "system": "System",
       "forDirector": "For the director",
-      "forChief": "For the head doctor",
+      "forChief": "For the manager",
       "urgent": "Critical",
       "chiefText": "{{name}}: {{n}} complaints in 30 days",
       "directorText": "{{name}}: {{n}} complaints in 30 days — urgent",
-      "viewDoctor": "Doctor page",
+      "viewDoctor": "Staff page",
       "viewFeed": "View reviews",
       "newCritical": "New critical review",
       "quarantinePending": "{{n}} reviews waiting in quarantine",
@@ -555,13 +555,13 @@
       "step2": "2. Language",
       "step3": "3. Place",
       "dept": "Department",
-      "place": "Ward",
+      "place": "Zone",
       "allPlaces": "For all places",
       "size": "A5 · 148×210 mm",
       "print": "Download PDF",
       "live": "Live preview",
-      "doctor": "Doctor",
-      "doctorPick": "Pick a doctor",
+      "doctor": "Staff member",
+      "doctorPick": "Pick a staff member",
       "empty": "This department has no places",
       "hint": "In the print dialog choose “Save as PDF”.",
       "loadingQr": "Preparing the QR code…"
@@ -575,15 +575,15 @@
       "negative": "Concerns",
       "critical": "Critical",
       "about": "Feedback about me",
-      "aboutHint": "This is how patients saw their visit. A review is not a verdict on you as a professional: it shows what was unclear or uncomfortable for the patient. You can reply to any review.",
+      "aboutHint": "This is how guests saw their visit. A review is not a verdict on you: it shows what was unclear or uncomfortable for the guest. You can reply to any review.",
       "thisWeek": "This week",
       "earlier": "Earlier",
       "few": "The rating is not shown yet: fewer than 5 reviews in 30 days.",
       "empty": "No feedback yet",
-      "noProfile": "This account is not linked to a doctor profile.",
+      "noProfile": "This account is not linked to a staff profile.",
       "reply": "Reply",
-      "replyPlaceholder": "Your reply to the patient…",
-      "replyHint": "The patient sees the reply when they scan the QR code again. Answer calmly and to the point, without arguing or making excuses, and do not write personal data.",
+      "replyPlaceholder": "Your reply to the guest…",
+      "replyHint": "The guest sees the reply when they scan the QR code again. Answer calmly and to the point, without arguing or making excuses, and do not write personal data.",
       "replySend": "Send reply",
       "replyCancel": "Cancel",
       "replied": "Reply sent",
@@ -591,32 +591,32 @@
       "digestTitle": "Daily summary",
       "digestText": "{{total}} new reviews: {{positive}} with thanks, {{negative}} with concerns",
       "digestTopic": "Main topic: {{topic}}",
-      "delayNote": "New feedback appears after 24 hours: this protects patient anonymity."
+      "delayNote": "New reviews appear after 24 hours: this protects guest anonymity."
     },
     "empty": {
       "feedTitle": "No feedback yet",
-      "feedBody": "Print a QR poster and hang it by a ward, reception or doctor’s office. The first feedback will appear here.",
+      "feedBody": "Print a QR poster and hang it at reception. The first review will appear here.",
       "feedAction": "Go to QR posters"
     },
     "settings": {
       "title": "Settings",
-      "body": "How many counted negative reviews about a doctor within 30 days it takes to notify the head doctor and the director. Changes apply to new reviews.",
+      "body": "How many counted negative reviews about a staff member within 30 days it takes to notify the manager and the owner. Changes apply to new reviews.",
       "unit": "reviews in 30 days",
       "save": "Save",
       "saved": "Saved",
       "failed": "Could not save. Please try again.",
-      "invalid": "The director threshold must be higher than the head doctor threshold."
+      "invalid": "The owner threshold must be higher than the manager threshold."
     },
     "panel": {
       "label": "Feedback details",
       "close": "Close",
       "when": "happened: {{when}}",
-      "patientRating": "Patient rating: {{r}}",
+      "patientRating": "Guest rating: {{r}}",
       "summary": "Summary",
       "todo": "What to do",
       "status": "Status",
-      "reply": "Reply to patient",
-      "replyHint": "AI draft. Edit before sending. The patient will not see your name.",
+      "reply": "Reply to guest",
+      "replyHint": "AI draft. Edit before sending. The guest will not see your name.",
       "send": "Send",
       "sent": "Reply sent",
       "sentAt": "Sent replies",
@@ -641,23 +641,23 @@
     "hero": {
       "title": "Know before you go",
       "lead": "Verified visits, today's photos, and a Trust Score for Charvak, Chimgan and Bostanliq. Not another Instagram ad.",
-      "laptop": "Chimgan Resort on a laptop: Trust 8.7, Reality Gap 6%",
+      "laptop": "Charvak Lakeview Resort on a laptop: Trust 8.6, Reality Gap 12%",
       "phone": "A traveller confirms a review on a phone",
-      "venue": "Chimgan Resort",
+      "venue": "Charvak Lakeview",
       "trustLabel": "Trust",
-      "trustValue": "8.7",
+      "trustValue": "8.6",
       "gapLabel": "Reality Gap",
-      "gapValue": "6%",
+      "gapValue": "12%",
       "crowdLabel": "Crowd",
-      "crowdValue": "Medium",
-      "reviewsValue": "312 verified reviews",
+      "crowdValue": "Low",
+      "reviewsValue": "18 reviews · demo data",
       "ask": "What was it actually like?",
       "voice": "The pool was open. The room matched the photos.",
       "got": "Got it. This goes on the public page:",
       "toChief": "Verified visit",
-      "card": "Chimgan Resort: pool open, room matched the listing.",
+      "card": "Charvak Lakeview: pool open, room matched the listing.",
       "send": "Send",
-      "place": "Chimgan · today"
+      "place": "Charvak · today"
     },
     "how": {
       "title": "How it works",

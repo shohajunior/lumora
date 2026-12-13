@@ -6,15 +6,15 @@
     "back": "Bosh sahifaga"
   },
   "nav": {
-    "hospitals": "Shifoxonalar",
-    "forHospitals": "Shifoxonalar uchun"
+    "hospitals": "Joylar",
+    "forHospitals": "Joylar uchun"
   },
   "landing": {
     "title": "Muammo boʻldimi? Ovoz qoldiring!",
-    "subtitle": "Shifoxonadagi QR-kodni skanerlang va fikringizni anonim yozing."
+    "subtitle": "Joydagi QR-kodni skanerlang va taassurotingizni yozing."
   },
   "hospitals": {
-    "title": "Shifoxonalar"
+    "title": "Joylar"
   },
   "login": {
     "title": "Xodimlar uchun kirish"
@@ -44,7 +44,7 @@
       "transcribing": "Ovoz matnga aylantirilmoqda…"
     },
     "analyzing": "Sayro xulosa tayyorlamoqda…",
-    "confirmTitle": "Shifoxonaga yuboriladigan matn",
+    "confirmTitle": "Joyga yuboriladigan matn",
     "edit": "Tuzatish",
     "oath": "Men yozganlarim haqiqat ekanini tasdiqlayman va foydalanish shartlariga roziman",
     "submit": "Anonim yuborish",
@@ -56,7 +56,7 @@
       "resolved": "Hal qilindi"
     },
     "myReviews": "Mening fikrlarim",
-    "hospitalReply": "Shifoxona javobi",
+    "hospitalReply": "Joy javobi",
     "change": "Oʻzgartirish",
     "delete": "Oʻchirish",
     "deleteConfirm": "Fikrni oʻchirasizmi?",
@@ -84,14 +84,14 @@
       "emptyTitle": "Gapiring yoki yozing — men tinglayman",
       "emptyHint": "Tayyor ibora tanlang yoki oʻzingiz yozing",
       "topics": {
-        "1": "Shifokor qoʻpol gapirdi",
-        "2": "Navbatda uzoq kutdim",
-        "3": "Hamshira chaqiruvga kelmadi",
-        "4": "Palata iflos",
-        "5": "Davolash yaxshi tushuntirilmadi",
+        "1": "Xodimlar qoʻpol gapirdi",
+        "2": "Joylashishni uzoq kutdim",
+        "3": "Basseyn yopiq edi",
+        "4": "Xona iflos edi",
+        "5": "Xona rasmlarga mos emas edi",
         "6": "Pul talab qilishdi",
         "7": "Ovqat sovuq yoki mazasiz",
-        "8": "Dori-darmon yetishmadi"
+        "8": "Vaʼda qilingan qulayliklar yoʻq edi"
       },
       "firstProblem": "Rahmat! Siz «{{rating}}» deb baholadingiz. Nima boʻldi? Gapiring yoki yozing.",
       "firstPraise": "Rahmat! Siz «{{rating}}» deb baholadingiz. Nima yoqdi? Bir necha soʻz yetarli.",
@@ -113,7 +113,7 @@
     },
     "confirm": {
       "title": "Tekshiring",
-      "label": "Shifoxonaga yuboriladigan matn",
+      "label": "Joyga yuboriladigan matn",
       "rating": "Baho",
       "place": "Joy",
       "edit": "Tuzatish",
@@ -134,7 +134,7 @@
     },
     "mine": {
       "title": "Mening fikrlarim",
-      "reply": "Shifoxona javobi",
+      "reply": "Joy javobi",
       "noReply": "Javob hali yoʻq",
       "change": "Oʻzgartirish",
       "delete": "Oʻchirish",
@@ -146,13 +146,13 @@
     },
     "del": {
       "title": "Fikrni oʻchirasizmi?",
-      "body": "Oʻchirilgan fikrni qaytarib boʻlmaydi. Shifoxona uni boshqa koʻrmaydi.",
+      "body": "Oʻchirilgan fikrni qaytarib boʻlmaydi. Joy egalari uni boshqa koʻrmaydi.",
       "confirm": "Oʻchirish",
       "cancel": "Bekor qilish"
     },
     "anonSheet": {
       "title": "Nega bu anonim?",
-      "body": "Biz sizning kimligingizni bilmaymiz. Shifoxona faqat muammo matnini koʻradi.",
+      "body": "Biz sizning kimligingizni bilmaymiz. Joy egalari faqat fikr matnini koʻradi.",
       "keep": "Saqlaymiz",
       "keepItems": {
         "1": "Fikringiz matni",
@@ -172,15 +172,15 @@
     "terms": {
       "title": "Foydalanish shartlari",
       "emergencyTitle": "Bu tez yordam emas",
-      "emergencyBody": "Hayot xavf ostida boʻlsa, hamshirani chaqiring yoki 103 raqamiga qoʻngʻiroq qiling.",
+      "emergencyBody": "Hayot xavf ostida boʻlsa, joy xodimlarini chaqiring yoki 112 raqamiga qoʻngʻiroq qiling.",
       "s": {
         "1": {
           "h": "Bu nima?",
-          "p": "Sayro — shifoxona xizmati haqida anonim fikr qoldirish xizmati. Fikringiz shifoxona rahbariyatiga yetadi."
+          "p": "Sayro dam olish joylariga tasdiqlangan tashriflar haqidagi fikrlarni yigʻadi. Fikringiz joy egalariga yetadi."
         },
         "2": {
           "h": "Fikrimni kim oʻqiydi?",
-          "p": "Bosh shifokor, direktor va moderator darhol koʻradi, shifokor — 24 soatdan keyin. Ismingizni hech kim koʻrmaydi."
+          "p": "Joy menejeri va moderator darhol koʻradi. Telefon raqamingizni joy xodimlari koʻrmaydi."
         },
         "3": {
           "h": "Nimani yozmaslik kerak?",
@@ -203,7 +203,7 @@
     "nav": {
       "lang": "Til",
       "mine": "Mening fikrlarim",
-      "hospitals": "Shifoxonalar",
+      "hospitals": "Joylar",
       "whyAnon": "Nega bu anonim?",
       "terms": "Foydalanish shartlari",
       "help": "Yordam",
@@ -221,7 +221,7 @@
       "limitBody": "Ertaga yana yozing. Yozganlaringizni koʻrish va oʻzgartirish mumkin.",
       "limitBtn": "Mening fikrlarim",
       "qrTitle": "Bu QR-kod eskirgan",
-      "qrBody": "Boshqa QR-kodni skanerlang. U odatda palata eshigida, shifokor xonasi yonida yoki qabulxonada osilgan.",
+      "qrBody": "Boshqa QR-kodni skanerlang. U odatda qabulxonada turadi.",
       "qrBtn": "Qayta skanerlash",
       "serverTitle": "Nimadir notoʻgʻri ketdi",
       "serverBody": "Bu bizdagi xato, sizda emas. Bir daqiqadan soʻng qayta urinib koʻring. Yozganlaringiz saqlandi.",
@@ -240,43 +240,43 @@
     },
     "praise": {
       "title": "Nima yoqdi?",
-      "titleDoctor": "Shifokorga rahmat ayting!",
+      "titleDoctor": "Jamoaga rahmat ayting!",
       "hint": "Bir-ikkita belgilang — 10 soniya. Xohlasangiz, pastda bir necha soʻz yozing.",
       "send": "Rahmat yuborish",
-      "sendDoctor": "Shifokorga rahmat yuborish",
+      "sendDoctor": "Jamoaga rahmat yuborish",
       "chips": {
-        "1": "Eʼtiborli shifokor",
+        "1": "Eʼtiborli xodimlar",
         "2": "Tushunarli tushuntirdi",
         "3": "Toza",
         "4": "Tez qabul",
-        "5": "Mehribon hamshiralar",
-        "6": "Yaxshi davoladi"
+        "5": "Mehmondoʻst mezbonlar",
+        "6": "Rasmlarga mos"
       }
     }
   },
   "a": {
     "login": {
       "title": "Kabinetga kirish",
-      "subtitle": "Shifoxona xodimlari uchun",
+      "subtitle": "Joy xodimlari uchun",
       "email": "Email",
       "password": "Parol",
       "show": "Parolni koʻrsatish",
       "hide": "Parolni yashirish",
       "forgot": "Parolni unutdingizmi?",
-      "forgotHint": "Parolni tiklash uchun shifoxona administratoriga murojaat qiling.",
+      "forgotHint": "Parolni tiklash uchun joy administratoriga murojaat qiling.",
       "submit": "Kirish",
-      "note": "Roʻyxatdan oʻtish yoʻq. Kirish maʼlumotlarini shifoxona administratori beradi.",
+      "note": "Roʻyxatdan oʻtish yoʻq. Kirish maʼlumotlarini joy administratori beradi.",
       "error": "Email yoki parol notoʻgʻri.",
-      "noProfile": "Bu hisob hech qaysi shifoxonaga biriktirilmagan.",
+      "noProfile": "Bu hisob hech qaysi joyga biriktirilmagan.",
       "soon": "Tez orada",
       "dmed": "DMED orqali kirish",
       "myid": "MyID orqali kirish",
       "userTitle": "Kirish",
-      "userSubtitle": "Bemorlar uchun",
+      "userSubtitle": "Sayohatchilar uchun",
       "userNote": "Google orqali kirasiz. Emailingizni saqlaymiz, qayta kirish uchun. Ismingiz fikrda koʻrsatilmaydi. MyID keyinroq.",
       "or": "yoki",
       "asStaff": "Xodim sifatida kirish",
-      "asUser": "Men bemorman",
+      "asUser": "Men sayohatchiman",
       "orPassword": "yoki login va parol bilan",
       "google": "Google orqali kirish",
       "googleMissing": "Google kirish hali serverda yoqilmagan.",
@@ -288,7 +288,7 @@
       "main": "Asosiy",
       "feed": "Lenta",
       "overview": "Umumiy koʻrinish",
-      "doctors": "Shifokorlar",
+      "doctors": "Xodimlar",
       "report": "AI hisobot",
       "qr": "QR-plakatlar",
       "quarantine": "Karantin",
@@ -309,7 +309,7 @@
       "days": "{{n}} kun",
       "allTime": "butun davr",
       "department": "Boʻlim",
-      "doctor": "Shifokor",
+      "doctor": "Xodim",
       "urgency": "Shoshilinchlik",
       "status": "Holat",
       "any": "hammasi",
@@ -321,7 +321,7 @@
       "trust": "Ishonch",
       "trustFull": "Ishonchlilik",
       "empty": "Hozircha fikrlar yoʻq",
-      "emptyBody": "Bemorlar QR-kodni skanerlab fikr qoldirsa, ular shu yerda darhol paydo boʻladi.",
+      "emptyBody": "Mehmonlar QR-kodni skanerlab fikr qoldirsa, u shu yerda darhol paydo boʻladi.",
       "nothingFound": "Hech narsa topilmadi",
       "loadError": "Maʼlumotlarni yuklab boʻlmadi. Sahifani yangilang.",
       "live": "Jonli",
@@ -352,9 +352,9 @@
       "cleanliness": "Tozalik",
       "waiting": "Navbat",
       "food": "Ovqat",
-      "medicine": "Dori",
+      "medicine": "Qulayliklar",
       "informal_payment": "Norasmiy toʻlov",
-      "treatment": "Davolash",
+      "treatment": "Infratuzilma",
       "facilities": "Sharoit",
       "other": "Boshqa"
     },
@@ -372,8 +372,8 @@
       "day": "{{n}} kun oldin"
     },
     "card": {
-      "title": "Klinika kartochkasi",
-      "body": "Bemorlar roʻyxatda va klinika sahifasida koʻradigan maʼlumot: rasm, tavsif, xizmatlar va narxlar, telefon va yozilish havolasi.",
+      "title": "Joy kartochkasi",
+      "body": "Sayohatchilar roʻyxatda va joy sahifasida koʻradigan maʼlumot: rasm, tavsif, xizmatlar va narxlar, telefon va bron havolasi.",
       "loadFailed": "Kartochkani yuklab boʻlmadi. Sahifani yangilang.",
       "active": "Pro {{date}} gacha faol",
       "inactive": "Pro obunasi ulanmagan",
@@ -382,7 +382,7 @@
       "photo": "Rasm havolasi",
       "photoHint": "https:// bilan boshlanadigan rasm havolasi, eni kamida 1200 px.",
       "badLink": "Havola https:// bilan boshlanishi kerak.",
-      "about": "Klinika haqida",
+      "about": "Joy haqida",
       "phone": "Telefon",
       "badPhone": "Raqamni tekshiring, masalan +998 71 200 00 00.",
       "hours": "Ish vaqti",
@@ -397,7 +397,7 @@
       "emptyService": "Xizmat nomini yozing yoki qatorni oʻchiring.",
       "addService": "Xizmat qoʻshish",
       "preview": "Roʻyxatda shunday koʻrinadi",
-      "ratingNote": "Baho va fikrlar soni bemorlar fikrlaridan hisoblanadi."
+      "ratingNote": "Baho va fikrlar soni mehmonlar fikrlaridan hisoblanadi."
     },
     "soon": {
       "title": "Tez orada",
@@ -405,7 +405,7 @@
     },
     "q": {
       "title": "Karantin",
-      "lead": "Bu fikrlar siz qaror qilmaguningizcha reytingga va Lentaga kirmaydi. Bemor buni koʻrmaydi.",
+      "lead": "Bu fikrlar siz qaror qilmaguningizcha reytingga va lentaga kirmaydi. Mehmon buni koʻrmaydi.",
       "suspicious": "Shubhali faollik",
       "why": "Nega karantinda",
       "restore": "Hisobga olish",
@@ -426,7 +426,7 @@
       "emptyTitle": "Karantin boʻsh",
       "emptyBody": "Shubhali yoki ishonchi past fikrlar yoʻq. Ular paydo boʻlsa, shu yerga tushadi va siz qaror qilmaguningizcha reytingga kirmaydi.",
       "modTitle": "Fikrlarni tekshirish",
-      "modLead": "Gumonli fikrlar reytingga va lentaga tushmaydi, siz qaror qilmaguncha. Bemor buni koʻrmaydi. Fikrni tasdiqlang yoki rad eting.",
+      "modLead": "Gumonli fikrlar siz qaror qilmaguncha reytingga va lentaga tushmaydi. Mehmon buni koʻrmaydi. Fikrni tasdiqlang yoki rad eting.",
       "modBadge": "Moderator",
       "modEmptyTitle": "Tekshiradigan fikr yoʻq",
       "modEmptyBody": "Gumonli fikr paydo boʻlsa, shu yerda koʻrinadi.",
@@ -436,7 +436,7 @@
       "hello": "Xayrli kun",
       "helloDirector": "Xayrli kun, direktor",
       "sub": "{{date}} · fikrlar holati, 30 kun",
-      "subDirector": "Shifoxona boʻyicha qisqacha, 30 kun",
+      "subDirector": "Joy boʻyicha qisqacha, 30 kun",
       "avg": "Oʻrtacha baho",
       "reviews30": "Fikrlar, 30 kun",
       "openCritical": "Ochiq kritik",
@@ -448,14 +448,14 @@
       "week": "Fikrlar, 7 kun",
       "thisWeek": "shu hafta",
       "today": "Bugun",
-      "bestDoctor": "Bu oy eng yaxshi shifokor",
+      "bestDoctor": "Bu oy eng yaxshi xodim",
       "daily": "Kunlik fikrlar",
       "criticalDay": "Kritik fikr kuni",
       "departments": "Boʻlimlar",
       "openCriticalN": "{{n}} ta ochiq kritik",
       "reviewsN": "{{n}} ta fikr",
       "aboutN": "{{cat}} haqida {{n}} ta",
-      "hospitalRating": "Shifoxona bahosi",
+      "hospitalRating": "Joy bahosi",
       "resolved": "Hal qilingan",
       "problems": "Asosiy muammolar",
       "escalations": "Eskalatsiyalar",
@@ -478,14 +478,14 @@
       ]
     },
     "doc": {
-      "title": "Shifokorlar",
-      "sub": "{{n}} shifokor · baho oxirgi 30 kun boʻyicha",
+      "title": "Xodimlar",
+      "sub": "{{n}} xodim · baho oxirgi 30 kun boʻyicha",
       "deptAll": "Boʻlim: hammasi",
       "deptLabel": "Boʻlim",
       "sortRating": "Saralash: baho",
       "sortReviews": "Saralash: fikrlar",
-      "search": "Shifokor qidirish",
-      "colDoctor": "Shifokor",
+      "search": "Xodim qidirish",
+      "colDoctor": "Xodim",
       "colDept": "Boʻlim",
       "colRating": "Baho",
       "colTrend": "Trend",
@@ -495,18 +495,18 @@
       "few": "kam fikr",
       "fewNote": "«kam fikr»: 30 kunda {{n}} tadan kam fikr. Baho koʻrsatilmaydi, chunki u hali ishonchli emas.",
       "complaintsN": "{{n}} ta",
-      "back": "Shifokorlar",
+      "back": "Xodimlar",
       "ratingTitle": "Baho, 30 kun",
       "basedOn": "{{n}} ta fikr asosida",
       "distribution": "Baholar taqsimoti",
       "alertHistory": "Ogohlantirishlar tarixi",
       "alertText": "30 kunda {{n}} ta shikoyat",
-      "sentChief": "Bosh shifokorga yuborildi",
+      "sentChief": "Menejerga yuborildi",
       "sentDirector": "Direktorga yuborildi",
       "noAlerts": "Ogohlantirishlar boʻlmagan",
       "reviews": "Fikrlar",
-      "notFound": "Shifokor topilmadi",
-      "empty": "Shifokorlar topilmadi"
+      "notFound": "Xodim topilmadi",
+      "empty": "Xodimlar topilmadi"
     },
     "al": {
       "title": "Bildirishnomalar",
@@ -516,11 +516,11 @@
       "escalations": "Eskalatsiyalar",
       "system": "Tizim",
       "forDirector": "Direktor uchun",
-      "forChief": "Bosh shifokor uchun",
+      "forChief": "Menejer uchun",
       "urgent": "Kritik",
       "chiefText": "{{name}}: 30 kunda {{n}} ta shikoyat",
       "directorText": "{{name}}: 30 kunda {{n}} ta shikoyat — shoshilinch",
-      "viewDoctor": "Shifokor sahifasi",
+      "viewDoctor": "Xodim sahifasi",
       "viewFeed": "Fikrlarni koʻrish",
       "newCritical": "Yangi kritik fikr",
       "quarantinePending": "Karantinda {{n}} ta fikr kutmoqda",
@@ -555,13 +555,13 @@
       "step2": "2. Til",
       "step3": "3. Joy",
       "dept": "Boʻlim",
-      "place": "Palata",
+      "place": "Hudud",
       "allPlaces": "Hamma joylar uchun",
       "size": "A5 · 148×210 mm",
       "print": "PDF yuklab olish",
       "live": "Jonli koʻrinish",
-      "doctor": "Shifokor",
-      "doctorPick": "Shifokorni tanlang",
+      "doctor": "Xodim",
+      "doctorPick": "Xodimni tanlang",
       "empty": "Bu boʻlimda joylar yoʻq",
       "hint": "Chop etish oynasida «PDF sifatida saqlash»ni tanlang.",
       "loadingQr": "QR-kod tayyorlanmoqda…"
@@ -575,15 +575,15 @@
       "negative": "Mulohazalar",
       "critical": "Kritik",
       "about": "Men haqimda fikrlar",
-      "aboutHint": "Bemorlar tashrifini shunday koʻrgan. Fikr sizni mutaxassis sifatida baholamaydi: u bemorga nima tushunarsiz yoki noqulay boʻlganini koʻrsatadi. Har qanday fikrga javob berish mumkin.",
+      "aboutHint": "Mehmonlar tashrifini shunday koʻrgan. Fikr sizga baho emas: u mehmonga nima tushunarsiz yoki noqulay boʻlganini koʻrsatadi. Har qanday fikrga javob berish mumkin.",
       "thisWeek": "Shu hafta",
       "earlier": "Oldinroq",
       "few": "Baho hali koʻrsatilmaydi: 30 kunda 5 tadan kam fikr.",
       "empty": "Hozircha fikrlar yoʻq",
-      "noProfile": "Hisob shifokor profiliga bogʻlanmagan.",
+      "noProfile": "Hisob xodim profiliga bogʻlanmagan.",
       "reply": "Javob berish",
-      "replyPlaceholder": "Bemorga javobingiz…",
-      "replyHint": "Bemor QR-kodni qayta skanerlaganda javobni koʻradi. Xotirjam va aniq javob bering, bahslashmang va oʻzingizni oqlamang, shaxsiy maʼlumot yozmang.",
+      "replyPlaceholder": "Mehmonga javobingiz…",
+      "replyHint": "Mehmon QR-kodni qayta skanerlaganda javobni koʻradi. Xotirjam va aniq javob bering, bahslashmang va oʻzingizni oqlamang, shaxsiy maʼlumot yozmang.",
       "replySend": "Javobni yuborish",
       "replyCancel": "Bekor qilish",
       "replied": "Javob yuborildi",
@@ -591,32 +591,32 @@
       "digestTitle": "Sutkalik xulosa",
       "digestText": "{{total}} ta yangi fikr: {{positive}} ta minnatdorchilik, {{negative}} ta mulohaza",
       "digestTopic": "Asosiy mavzu: {{topic}}",
-      "delayNote": "Yangi fikrlar 24 soatdan keyin koʻrinadi — shu tariqa bemorlarning anonimligini himoya qilamiz."
+      "delayNote": "Yangi fikrlar 24 soatdan keyin koʻrinadi — shu tariqa mehmonlarning anonimligini himoya qilamiz."
     },
     "empty": {
       "feedTitle": "Hali fikrlar yoʻq",
-      "feedBody": "QR-plakatni chop eting va palata, qabulxona yoki shifokor xonasi yoniga osing. Birinchi fikrlar shu yerda paydo boʻladi.",
+      "feedBody": "QR-plakatni chop eting va qabulxonaga osing. Birinchi fikr shu yerda paydo boʻladi.",
       "feedAction": "QR-plakatlarga oʻtish"
     },
     "settings": {
       "title": "Sozlamalar",
-      "body": "Bosh shifokor va direktorga xabar berish uchun shifokor haqida 30 kunda nechta hisoblangan salbiy fikr kerak. Oʻzgarishlar yangi fikrlarga taʼsir qiladi.",
+      "body": "Menejer va egaga xabar berish uchun xodim haqida 30 kunda nechta hisoblangan salbiy fikr kerak. Oʻzgarishlar yangi fikrlarga taʼsir qiladi.",
       "unit": "ta fikr (30 kunda)",
       "save": "Saqlash",
       "saved": "Saqlandi",
       "failed": "Saqlab boʻlmadi. Qayta urinib koʻring.",
-      "invalid": "Direktor chegarasi bosh shifokor chegarasidan katta boʻlishi kerak."
+      "invalid": "Ega chegarasi menejer chegarasidan katta boʻlishi kerak."
     },
     "panel": {
       "label": "Fikr tafsilotlari",
       "close": "Yopish",
       "when": "hodisa: {{when}}",
-      "patientRating": "Bemor bahosi: {{r}}",
+      "patientRating": "Mehmon bahosi: {{r}}",
       "summary": "Qisqacha",
       "todo": "Nima qilish kerak",
       "status": "Holat",
-      "reply": "Bemorga javob",
-      "replyHint": "AI qoralamasi. Yuborishdan oldin tahrirlang. Bemor ismingizni koʻrmaydi.",
+      "reply": "Mehmonga javob",
+      "replyHint": "AI qoralamasi. Yuborishdan oldin tahrirlang. Mehmon ismingizni koʻrmaydi.",
       "send": "Yuborish",
       "sent": "Javob yuborildi",
       "sentAt": "Yuborilgan javoblar",
@@ -641,23 +641,23 @@
     "hero": {
       "title": "Sayohatdan oldin biling",
       "lead": "Charvak, Chimgan va Boʻstonliq uchun tasdiqlangan tashrif, bugungi surat va ishonch balli. Instagram reklamasi emas.",
-      "laptop": "Chimgan Resort noutbukda: ishonch 8.7, haqiqat farqi 6%",
+      "laptop": "Charvak Lakeview Resort noutbukda: ishonch 8.6, farq 12%",
       "phone": "Sayyoh telefonda fikrni tasdiqlaydi",
-      "venue": "Chimgan Resort",
+      "venue": "Charvak Lakeview",
       "trustLabel": "Ishonch",
-      "trustValue": "8.7",
+      "trustValue": "8.6",
       "gapLabel": "Haqiqat farqi",
-      "gapValue": "6%",
+      "gapValue": "12%",
       "crowdLabel": "Odam",
-      "crowdValue": "Oʻrtacha",
-      "reviewsValue": "312 ta tasdiqlangan fikr",
+      "crowdValue": "Kam",
+      "reviewsValue": "18 ta fikr · demo maʼlumot",
       "ask": "Aslida qanday edi?",
       "voice": "Basseyn ochiq edi. Xona rasmlarga mos.",
       "got": "Tushundim. Bu ochiq sahifaga chiqadi:",
       "toChief": "Tasdiqlangan tashrif",
-      "card": "Chimgan Resort: basseyn ochiq, xona e'longa mos.",
+      "card": "Charvak Lakeview: basseyn ochiq, xona eʼlonga mos.",
       "send": "Yuborish",
-      "place": "Chimgan · bugun"
+      "place": "Chorvoq · bugun"
     },
     "how": {
       "title": "Qanday ishlaydi",
