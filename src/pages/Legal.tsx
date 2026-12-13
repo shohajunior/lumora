@@ -8,6 +8,8 @@ import { LEGAL, LEGAL_KINDS, type LegalKind } from '@/legal/content'
 
 const isKind = (v: string | undefined): v is LegalKind => LEGAL_KINDS.includes(v as LegalKind)
 
+const MONTHS_UZ = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr']
+
 export default function Legal() {
   const { t, i18n } = useTranslation()
   const { doc } = useParams()
@@ -19,7 +21,10 @@ export default function Legal() {
 
   if (!isKind(doc)) return <Navigate to="/legal/privacy" replace />
   const d = LEGAL[lang][doc]
-  const updated = new Date(LEGAL_UPDATED).toLocaleDateString(lang === 'ru' ? 'ru-RU' : lang === 'en' ? 'en-GB' : 'uz-UZ', { day: 'numeric', month: 'long', year: 'numeric' })
+  const date = new Date(LEGAL_UPDATED)
+  const updated = lang === 'uz'
+    ? `${date.getDate()} ${MONTHS_UZ[date.getMonth()]} ${date.getFullYear()}`
+    : date.toLocaleDateString(lang === 'ru' ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 
   return (
     <article style={{ display: 'flex', flexDirection: 'column', gap: 28, maxWidth: 860 }}>
