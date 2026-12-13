@@ -24,7 +24,7 @@ const SettingsPage = lazy(() => import('./Settings').then((m) => ({ default: m.S
 const CardPage = lazy(() => import('./CardPage').then((m) => ({ default: m.CardPage })))
 const DoctorCabinet = lazy(() => import('./DoctorCabinet').then((m) => ({ default: m.DoctorCabinet })))
 
-const SOUND_KEY = 'medovoz.sound'
+const SOUND_KEY = 'sayro.sound'
 const STATS_PATHS = ['/admin/overview', '/admin/doctors']
 
 function chime(critical: boolean) {

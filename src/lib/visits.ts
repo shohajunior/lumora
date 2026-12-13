@@ -1,6 +1,6 @@
 export type Visit = { token: string; label: string; at: number }
 
-const KEY = 'medovoz.visits'
+const KEY = 'sayro.visits'
 const WEEK = 7 * 86400_000
 
 function read(): Visit[] {

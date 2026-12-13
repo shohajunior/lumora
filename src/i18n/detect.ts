@@ -1,7 +1,7 @@
 export const LANGS = ['uz', 'ru', 'en'] as const
 export type Lang = (typeof LANGS)[number]
 
-export const LANG_STORAGE_KEY = 'medovoz.lang'
+export const LANG_STORAGE_KEY = 'sayro.lang'
 
 export function isLang(value: unknown): value is Lang {
   return typeof value === 'string' && (LANGS as readonly string[]).includes(value)

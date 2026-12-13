@@ -1,4 +1,4 @@
-import type { FeedbackAnalysis } from '../../../server/ai/schema'
+import type { FeedbackAnalysis } from '@/types/review'
 
 export type FeedRow = {
   id: string

@@ -513,7 +513,7 @@ export function ChatScreen(props: ChatScreenProps) {
                   <textarea
                     ref={input}
                     id="patient-message"
-                    name="medovoz-message"
+                    name="sayro-message"
                     rows={1}
                     value={draft}
                     maxLength={1500}

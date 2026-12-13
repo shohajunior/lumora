@@ -269,7 +269,6 @@
       "error": "Email yoki parol notoʻgʻri.",
       "noProfile": "Bu hisob hech qaysi joyga biriktirilmagan.",
       "soon": "Tez orada",
-      "dmed": "DMED orqali kirish",
       "myid": "MyID orqali davom etish",
       "userTitle": "Kirish",
       "userSubtitle": "Sayohatchilar uchun",
@@ -351,11 +350,11 @@
       "cleanliness": "Tozalik",
       "waiting": "Navbat",
       "food": "Ovqat",
-      "medicine": "Qulayliklar",
-      "informal_payment": "Norasmiy toʻlov",
-      "treatment": "Infratuzilma",
       "facilities": "Sharoit",
-      "other": "Boshqa"
+      "other": "Boshqa",
+      "amenities": "Qulayliklar",
+      "extra_charge": "Norasmiy toʻlov",
+      "service": "Infratuzilma"
     },
     "rating": {
       "1": "Juda yomon",

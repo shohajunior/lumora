@@ -1,6 +1,6 @@
 # Sayro: Product Plan
 
-**Sayro**: from the Uzbek *sayr* (a trip or outing), with a futuristic **-o** ending, in the same style as our earlier app **MedOvoz**.
+**Sayro**: from the Uzbek *sayr* (a trip or outing), with a futuristic **-o** ending.
 **Tagline:** *Know before you go.*
 **Form:** web app (responsive, mobile-first website).
 **Event:** Lumora × Samsung IT Case Competition, Tashkent, 13 Dec 2026. Case C: *Trusted Recreation Information*.
@@ -67,7 +67,7 @@ Sayro is a web app (responsive, mobile-first) where you can see **what a place i
 
 **Why not IP checks?** Dropped. Mobile IPs in Uzbekistan are shared across a whole carrier, so IP proves nothing and would block honest users.
 
-**Extra defences (mostly already in MedOvoz):** one review per visit; reviews tied to bookings get a "booked here" badge; AI flags copy-paste or bot-like text; limit of 2 reviews/day per phone; **burst quarantine** for sudden floods of reviews; new or throwaway accounts count less in the Trust Score.
+**Extra defences:** one review per visit; reviews tied to bookings get a "booked here" badge; AI flags copy-paste or bot-like text; limit of 2 reviews/day per phone; **burst quarantine** for sudden floods of reviews; new or throwaway accounts count less in the Trust Score.
 
 **Venues that refuse the QR:** they still get listed and reviewed via **GPS + photo**, just without the **"QR-verified"** badge. Honest places want the badge because it brings customers, and a place refusing it is a signal users notice. No venue can block Sayro.
 
@@ -88,7 +88,7 @@ Satellites are **not** used: free ones are too coarse (and pass every few days),
 ## 6. Trust Score and Reality Gap
 
 **Trust Score (0–100 per venue)**
-- Computed from **verified visits only**, plus the AI credibility score on each review (0–100, from MedOvoz).
+- Computed from **verified visits only**, plus the AI credibility score on each review (0–100).
 - **Trust firewall (innovation point):** venues cannot pay to change it, hide a review, or buy a better Reality Gap. Promoted listings are labelled and never affect it. Public "how we score" page + audit log.
 
 **Reality Gap (our new feature, Task 6)**
@@ -143,23 +143,9 @@ The case's 6-step traveller journey = 6 core screens. Demo venue: **"Charvak Lak
 
 **Backup:** record this flow as a 60-second screen video before 15:00; if Wi-Fi dies, play it.
 
-## 9. What we reuse from MedOvoz vs what we build new
+## 9. Stack
 
-MedOvoz ([medovoz.vercel.app](https://medovoz.vercel.app)) is our earlier app. It already has: **QR feedback, AI credibility score 0–100, burst quarantine, 2 reviews/day per phone, and a 30s rotating-QR demo.**
-**Stack:** Vite + React 19 + TS, Tailwind 4 + shadcn, Supabase, Vercel serverless `/api` (chat, session, qr/[token], public, admin/quarantine, cron), @google/genai, i18next, qrcode, react-router.
-
-The big difference: MedOvoz sends **private** complaints to a hospital's head doctor; Sayro shows **public** reviews to travellers before they go.
-
-| Reuse from MedOvoz | Build new for Sayro |
-|---|---|
-| QR scan + rotating QR (token signed by server) | Rebrand: MedOvoz → Sayro; hospital / ward / doctor → resort / zone / venue; QR poster "ward 214" → "Charvak Lakeview reception" |
-| AI credibility score 0–100 on reviews | **Home / search screen**: list of resorts (Charvak, Chimgan, Amirsoy, Bostanliq) with Trust Score, Reality Gap, crowd level, "updated 2h ago" |
-| Burst quarantine, 2 reviews/day per phone | **Compare screen** and **venue page**: today's photos, status chips, weather, verified reviews, "Book with guarantee" |
-| Voice/text review flow and AI review cards | **GPS check + Play Integrity + live camera photo + CLIP similarity** on top of the QR |
-| Supabase schema patterns, Vercel `/api`, i18next, Gemini integration | **Public reviews** for travellers; head-doctor dashboard → **venue dashboard** |
-| | **Trust Score, Reality Gap, crowd level, booking with guarantee** |
-| | **AI trip assistant** with tool calling |
-| | **Pricing section**: venue badge + 8% on bookings |
+Vite + React 19 + TS, Tailwind 4, react-router, i18next (EN / UZ / RU), Cloudflare Worker with D1 (`sayro-venues`), Google sign-in.
 
 If asked about reuse: "We built on our own earlier verification engine."
 
@@ -325,4 +311,4 @@ Bonus if asked: **"Doesn't Google Maps already do this?"** → section 12.
 - Tashkent region-only visitor total (only Bostanliq district figures found; the Tashkent region plan figure of ≈ 2 M local tourists for 2025 is a target, not a result: [UzA](https://www.uza.uz/oz/posts/yangi-loyihalar-va-manzillar-turizm-rivojiga-asos-boladi_675918)).
 - Escrow/payment provider, legal form of the guarantee, and personal-data law compliance: not yet checked with a lawyer or provider.
 - Competitor feature claims are general characteristics, not audited.
-- Whether the competition rules allow reusing our earlier MedOvoz code: check with the organizers.
+- Whether the competition rules allow reusing our earlier code: check with the organizers.

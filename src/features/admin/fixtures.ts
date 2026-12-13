@@ -75,7 +75,7 @@ export const demoDir: Directory = {
 export const demoProfile: Profile = { role: 'chief', hospital_id: 'h', staff_id: null, hospital: { name: 'Charvak Lakeview Resort', city: 'Bostanliq', district: 'Charvak' } }
 
 export function demoStats(): StatsState {
-  const cats = ['staff_attitude', 'waiting', 'cleanliness', 'food', 'treatment', 'medicine']
+  const cats = ['staff_attitude', 'waiting', 'cleanliness', 'food', 'service', 'amenities']
   const people = ['s1', 's2', 's3', null, null]
   const rows: StatRow[] = Array.from({ length: 140 }, (_, i) => {
     const rating = ([5, 4, 4, 3, 2, 1, 5, 4, 2, 3] as const)[i % 10]!

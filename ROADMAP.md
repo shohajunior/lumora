@@ -13,7 +13,7 @@ Exact submission and pitch times were not in the case file. Use the organizers' 
 
 | Time | Block | Otabek, team lead / speaker | Muhammadali, deck (Claude Code) | Shohjahon, support dev (OpenCode) | Azizbek, tech lead |
 |---|---|---|---|---|---|
-| **11:45–12:15** | Kickoff & setup | Read PRODUCT.md; start the Sayro logo and visual style (colours, type) | Read PRODUCT.md §15 slide outline; on branch `deck`, start deck skeleton, 12 slides | Clone repo, create branch `rebrand`; start MedOvoz → Sayro text swap | Create branches; Supabase schema for venues / check-ins / reviews; deploy a baseline preview |
+| **11:45–12:15** | Kickoff & setup | Read PRODUCT.md; start the Sayro logo and visual style (colours, type) | Read PRODUCT.md §15 slide outline; on branch `deck`, start deck skeleton, 12 slides | Clone repo, create branch `rebrand`; start the Sayro text swap | Create branches; Supabase schema for venues / check-ins / reviews; deploy a baseline preview |
 | **12:15–13:15** | Core build | Logo in progress; review the first built screens (mobile + desktop) | Slides 1–6 content (story, mission, value, market, alternatives, first venues) | Seed data for ~6 real Tashkent-region venues (Charvak, Chimgan, Amirsoy, Bostanliq), **labelled demo data** | Home/search screen + venue page wired to Supabase; Trust Score fields |
 | **13:15–14:00** | Killer flow | Review built screens; fix list to devs | Slides 7–9 (killer flow screens, Reality Gap + assistant, verification) with real screenshots | i18n (English + Uzbek), status chip labels | Verification flow: QR scan → GPS check → live photo → "Verified visit"; booking with guarantee (demo mode) |
 | **14:00–14:30** | Wow features | Pitch script practice (PRODUCT.md §13); prep jury Q&A (§14) | Slides 10–12 (business model, 3-year numbers, roadmap/risks/ask) + charts; draft pptx and backup demo script; **content done 14:30**, hand to Otabek | Pricing section; Open-Meteo weather chip; **all support tasks done 14:30** | AI trip assistant with tool calling (Gemini, fallback Z.ai glm-4.5-flash); Reality Gap display |
@@ -69,9 +69,7 @@ QR at venue receptions; Telegram communities; "verified spot of the week" posts;
 
 Not in today's demo. Parked so we don't invent a second design.
 
-- The live app is MedOvoz with the same screens, type, and green/honey palette. Sayro is a reskin of the copy, not a new UI.
-- Hospital words still sit inside the review chat, admin labels, and legal pages. Swap those to venue / visit after the pitch, without touching layout.
-- The Sayro API is a Worker plus D1 database `sayro-venues`. It does not port the old hospital chat. Supabase stays for the MedOvoz review flow until that is moved on purpose.
+- The Sayro API is a Worker plus D1 database `sayro-venues`.
 - Reality Gap, GPS check, live camera, and the trip assistant are new lines on the venue page and the chat we already have. They are not a new site.
-- `GET /api/venues`, venue status (Open-Meteo), reviews, bookings, and `POST /api/assistant` read D1. The existing list still calls `/api/public/hospitals`, which is the same table. If the worker is down, the page falls back to `shared/places.ts`. Rows are labelled demo.
-- Do not commit `.env`. The old MedOvoz repo has one in git. This repo must not.
+- `GET /api/venues`, venue status (Open-Meteo), reviews, bookings, and `POST /api/assistant` read D1. If the worker is down, the page falls back to `shared/places.ts`. Rows are labelled demo.
+- Do not commit `.env`.

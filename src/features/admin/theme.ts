@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react'
 
 export type Theme = 'light' | 'dark'
 
-const KEY = 'medovoz.theme'
+const KEY = 'sayro.theme'
 
 function initial(): Theme {
   try {

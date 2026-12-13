@@ -67,7 +67,7 @@ test('a non-JSON 500 becomes ApiError(500, server_error)', async () => {
 test('every call after the session carries the session header', async () => {
   const seen: Array<string | null> = []
   const api = createApi(async (_url, init) => {
-    seen.push(new Headers(init?.headers).get('x-medovoz-session'))
+    seen.push(new Headers(init?.headers).get('x-sayro-session'))
     return jsonResponse({ items: [] })
   })
   await api.myFeedback('SESSION-1')

@@ -46,7 +46,7 @@ Read first: [PRODUCT.md](PRODUCT.md) (the plan), [ROADMAP.md](ROADMAP.md) (today
 - **Role:** small tasks that unblock the build, plus polish.
 - **Today:**
   - Seed data for **6** real Tashkent-region venues (Charvak, Chimgan, Amirsoy, Bostanliq), **labelled as demo data**.
-  - **English + Uzbek** i18n and rebranding text: MedOvoz → Sayro; hospital / ward / doctor → resort / zone / venue; QR poster → "Charvak Lakeview reception".
+  - **English + Uzbek** i18n and venue text: QR poster → "Charvak Lakeview reception".
   - Pricing section: free for travellers, venue badge ~350k UZS/month, 8% on guaranteed bookings, labelled promoted listings.
   - **Open-Meteo weather chip** on the venue page.
   - Polish and small bug fixes.
@@ -60,7 +60,7 @@ Read first: [PRODUCT.md](PRODUCT.md) (the plan), [ROADMAP.md](ROADMAP.md) (today
 - **Today:**
   - Supabase schema for venues, check-ins, reviews, bookings.
   - Home/search, compare and venue pages of the web app, wired to data; responsive, mobile-first.
-  - 3-layer verification: rotating QR (from MedOvoz) + GPS check (+ Play Integrity where available) + live in-app camera photo.
+  - 3-layer verification: rotating QR + GPS check (+ Play Integrity where available) + live in-app camera photo.
   - Booking with guarantee (demo mode) and venue dashboard.
   - AI trip assistant with tools `search_venues`, `get_venue_status`, `get_reviews`, `book_venue`; Gemini main, fallback Z.ai glm-4.5-flash.
   - Reality Gap display; end-to-end testing; deploy; 60-second backup video of the flow.

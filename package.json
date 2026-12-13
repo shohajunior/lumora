@@ -1,5 +1,5 @@
 {
-  "name": "medovoz",
+  "name": "sayro",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -11,12 +11,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "test": "vitest run",
-    "smoke": "node --env-file=.env scripts/smoke.mjs",
-    "preview": "vite preview",
-    "seed:demo": "node --env-file=.env scripts/seed-demo.mjs",
-    "seed:hospitals": "node --env-file=.env scripts/seed-hospitals.mjs",
-    "seed:quarantine": "node --env-file=.env scripts/seed-quarantine.mjs",
-    "legal:export": "npx -y tsx scripts/export-legal.ts"
+    "preview": "vite preview"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.9.0",

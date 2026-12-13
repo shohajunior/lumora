@@ -1,4 +1,4 @@
-const KEY = 'medovoz.chunk-reload'
+const KEY = 'sayro.chunk-reload'
 
 export function installChunkRecovery(): void {
   window.addEventListener('vite:preloadError', (event) => {

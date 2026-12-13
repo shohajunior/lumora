@@ -269,7 +269,6 @@
       "error": "Wrong email or password.",
       "noProfile": "This account is not linked to any venue.",
       "soon": "Coming soon",
-      "dmed": "Sign in with DMED",
       "myid": "Continue with MyID",
       "userTitle": "Sign in",
       "userSubtitle": "For travellers",
@@ -351,11 +350,11 @@
       "cleanliness": "Cleanliness",
       "waiting": "Waiting",
       "food": "Food",
-      "medicine": "Amenities",
-      "informal_payment": "Informal payment",
-      "treatment": "Facilities",
       "facilities": "Facilities",
-      "other": "Other"
+      "other": "Other",
+      "amenities": "Amenities",
+      "extra_charge": "Informal payment",
+      "service": "Facilities"
     },
     "rating": {
       "1": "Very bad",

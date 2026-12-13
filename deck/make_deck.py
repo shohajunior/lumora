@@ -162,7 +162,7 @@ text(s, 0.6, 3.4, 7.0, 3.0, [
 ], size=22, color=WHITE)
 picture(s, SC / "home.png", 9.2, 0.6, h=6.2)
 footnote(s, "Sayro: from Uzbek “sayr”, a trip or outing. Mobile-first web app: opens from any link, no install.", dark=True)
-notes(s, "Mission and vision, one breath. Logo + tagline. Name from 'sayr', same style as MedOvoz.")
+notes(s, "Mission and vision, one breath. Logo + tagline. Name from 'sayr'.")
 
 # 3 ---------------------------------------------------------------- value for 3 sides
 s = new()

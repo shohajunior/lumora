@@ -1,7 +1,7 @@
-import type { ChatMessage } from '../../server/ai/prompts'
-import type { FeedbackAnalysis } from '../../server/ai/schema'
-import type { MyFeedbackItem } from '../../server/contracts'
-import type { QrInfo } from '../../server/qr'
+import type { ChatMessage } from '@/types/review'
+import type { FeedbackAnalysis } from '@/types/review'
+import type { MyFeedbackItem } from '@/types/review'
+import type { QrInfo } from '@/types/review'
 import type { Lang } from '@/i18n/detect'
 
 export type { MyFeedbackItem, QrInfo, FeedbackAnalysis, ChatMessage }
@@ -43,7 +43,7 @@ export interface Api {
 }
 
 const READY_MARKER = '<<READY>>'
-const SESSION_HEADER = 'x-medovoz-session'
+const SESSION_HEADER = 'x-sayro-session'
 
 export function createApi(
   fetchImpl: typeof fetch = (...args) => fetch(...args),

@@ -1,4 +1,4 @@
-const KEY = 'medovoz.device'
+const KEY = 'sayro.device'
 let memoryId: string | undefined
 
 export function getDeviceId(): string {
