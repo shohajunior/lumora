@@ -424,3 +424,8 @@ textarea.composer-field:focus-visible { box-shadow: none; border-color: transpar
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* Horizontal photo strips: keep the swipe, hide the scrollbar chrome. */
+.hscroll { scrollbar-width: none; -ms-overflow-style: none; }
+.hscroll::-webkit-scrollbar { display: none; }
+
