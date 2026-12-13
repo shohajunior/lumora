@@ -22,28 +22,41 @@ export function PublicLayout() {
   }, [pathname, hash])
 
   useEffect(() => {
-    const nodes = document.querySelectorAll('.reveal')
+    const root = document.querySelector('main') ?? document.body
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce) {
-      nodes.forEach((n) => n.classList.add('is-in'))
-      return
+    const seen = new WeakSet<Element>()
+    let io: IntersectionObserver | null = null
+    if (!reduce) {
+      io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue
+            entry.target.classList.add('is-in')
+            io?.unobserve(entry.target)
+          }
+        },
+        { threshold: 0.08 },
+      )
     }
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue
-          entry.target.classList.add('is-in')
-          io.unobserve(entry.target)
-        }
-      },
-      { threshold: 0.18 },
-    )
-    nodes.forEach((n) => io.observe(n))
-    return () => io.disconnect()
+    const scan = () => {
+      root.querySelectorAll('.reveal').forEach((el) => {
+        if (seen.has(el)) return
+        seen.add(el)
+        if (reduce) el.classList.add('is-in')
+        else io?.observe(el)
+      })
+    }
+    scan()
+    const mo = new MutationObserver(scan)
+    mo.observe(root, { childList: true, subtree: true })
+    return () => {
+      mo.disconnect()
+      io?.disconnect()
+    }
   }, [pathname])
 
   return (
-    <div style={{ minHeight: '100dvh', background: '#fff', fontFamily: FONT, color: C.ink, lineHeight: 1.5, fontSize: 16 }}>
+    <div style={{ minHeight: '100dvh', background: '#fff', fontFamily: FONT, color: C.ink, lineHeight: 1.5, fontSize: 16, overflowX: 'clip' }}>
       <header style={{ position: 'sticky', top: 0, zIndex: 40, background: 'rgba(255,255,255,0.9)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', borderBottom: `1px solid ${C.line}` }}>
         <div style={{ maxWidth: 1240, margin: '0 auto', padding: '10px clamp(16px, 4vw, 48px)', display: 'flex', alignItems: 'center', gap: 16 }}>
           <Link to="/" className="brand-lockup" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', flex: 'none' }}>

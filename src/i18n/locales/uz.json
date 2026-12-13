@@ -756,6 +756,14 @@
       "now": "Hozir",
       "nowb": "Odam soni, basseyn va ob-havo. Oʻtgan yozning reklamasi emas."
     },
+    "contrast": {
+      "title": "Eʻlon, keyin shanba",
+      "lead": "Shoreline Family House, namoyish. Eʻlonda basseyn ochiq. Bu hafta tashrifchilar uni yopiq deb yozishdi.",
+      "ad": "Eʻlon",
+      "adLine": "Basseyn ochiq. Boʻsh sohil. Oʻtgan yoz.",
+      "today": "Bu hafta",
+      "closed": "Shanba kuni basseyn yopiq deb yozilgan."
+    },
     "list": {
       "title": "Joylar",
       "lead": "Namoyish maʻlumoti. Joylar haqiqiy biznes emas. Faqat tasdiqlangan tashriflar hisobga olinadi. Homiylik ballni oʻzgartirmaydi.",

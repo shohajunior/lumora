@@ -756,6 +756,14 @@
       "now": "Right now",
       "nowb": "Crowd, the pool, and the weather. Not last summer's ad."
     },
+    "contrast": {
+      "title": "The listing, then Saturday",
+      "lead": "Shoreline Family House, in the demo. The listing still sells the pool. Visitors this week marked it closed.",
+      "ad": "The listing",
+      "adLine": "Pool open. Empty beach. Last summer.",
+      "today": "This week",
+      "closed": "Visitors marked the pool closed on Saturday."
+    },
     "list": {
       "title": "Places",
       "lead": "Demo data. Illustrative resorts, not real businesses. Only verified visits that passed quarantine count. Sponsored places are labelled and never change the score.",

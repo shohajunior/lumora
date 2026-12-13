@@ -117,7 +117,7 @@ function Laptop() {
 function Phone() {
   const { t } = useTranslation()
   return (
-    <div className="hero-phone product-shot" style={{ ...shot, position: 'relative', width: 310, height: 640, flex: 'none' }}>
+    <div className="hero-phone product-shot" style={{ ...shot, width: 310, height: 640, flex: 'none' }}>
       {[
         { left: -3, top: 112, height: 26 },
         { left: -3, top: 160, height: 50 },
@@ -319,6 +319,43 @@ export default function Landing() {
           <div className="hero-phone-slot">
             <Phone />
           </div>
+        </div>
+      </section>
+
+      <div className="place-marquee" aria-label={t('w.list.title')}>
+        <div className="place-track">
+          {[...demoPlaces, ...demoPlaces].map((p, i) => (
+            <Link key={`${p.slug}-${i}`} to={`/h/${p.slug}`} className="place-chip">
+              <img src={p.photo} alt="" />
+              <span>{p.name}</span>
+              <span style={{ fontWeight: 500, color: C.muted }}>{(p.trust / 10).toFixed(1)}</span>
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      <section className="reveal contrast-grid" aria-label={t('w.contrast.title')}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <h2 style={h2}>{t('w.contrast.title')}</h2>
+          <p style={lead}>{t('w.contrast.lead')}</p>
+        </div>
+        <div className="contrast-pair">
+          <article className="contrast-card">
+            <img src="/places/shoreline-house.jpg" alt="" />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6, padding: '16px 18px 18px' }}>
+              <span style={{ alignSelf: 'flex-start', height: 24, padding: '0 10px', borderRadius: 999, background: C.green, color: C.onGreen, fontSize: 12, fontWeight: 700, display: 'inline-flex', alignItems: 'center' }}>{t('w.contrast.ad')}</span>
+              <span style={{ fontSize: 16, fontWeight: 650 }}>{t('w.contrast.adLine')}</span>
+            </div>
+          </article>
+          <article className="contrast-card today">
+            <img src="/places/shoreline-house.jpg" alt="" />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6, padding: '16px 18px 18px' }}>
+              <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.7)' }}>{t('w.contrast.today')}</span>
+              <span style={{ fontSize: 48, fontWeight: 300, lineHeight: 0.95, fontVariantNumeric: 'tabular-nums' }}>62%</span>
+              <span style={{ fontSize: 14, color: 'rgba(255,255,255,0.78)' }}>{t('w.hero.gapLabel')}</span>
+              <span style={{ fontSize: 15, fontWeight: 600 }}>{t('w.contrast.closed')}</span>
+            </div>
+          </article>
         </div>
       </section>
 
