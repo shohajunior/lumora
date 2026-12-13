@@ -166,7 +166,7 @@ export default function Login() {
                 onClick={() => {
                   window.location.href = '/api/auth/google'
                 }}
-                style={{ ...yellowBtn, cursor: 'pointer' }}
+                style={{ ...yellowBtn, background: '#fff', border: '2px solid #FDCC0D', cursor: 'pointer' }}
               >
                 <GoogleMark />
                 {t('a.login.google')}
@@ -178,15 +178,15 @@ export default function Login() {
               </span>
             )}
             {!me && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <div style={{ position: 'relative', display: 'flex', flexDirection: 'column' }}>
                 <button
                   type="button"
                   disabled
-                  style={{ flex: 1, minWidth: 0, height: 48, borderRadius: 12, border: `1px solid ${line}`, background: '#F4F6FA', color: muted, fontFamily: 'inherit', fontSize: 16, fontWeight: 600, cursor: 'not-allowed' }}
+                  style={{ height: 48, borderRadius: 12, border: `1px solid ${line}`, background: '#F4F6FA', color: muted, fontFamily: 'inherit', fontSize: 16, fontWeight: 600, cursor: 'not-allowed' }}
                 >
                   {t('a.login.myid')}
                 </button>
-                <span style={{ flex: 'none', height: 28, padding: '0 12px', borderRadius: 999, background: '#FFF4C4', color: ink, fontSize: 13, fontWeight: 600, display: 'inline-flex', alignItems: 'center', whiteSpace: 'nowrap' }}>{t('a.login.soon')}</span>
+                <span style={{ position: 'absolute', top: -10, right: 10, height: 22, padding: '0 10px', border: '1px solid #FDCC0D', borderRadius: 999, background: '#FFF4C4', color: ink, fontSize: 12, fontWeight: 600, display: 'inline-flex', alignItems: 'center', whiteSpace: 'nowrap' }}>{t('a.login.soon')}</span>
               </div>
             )}
             <Divider text={t('a.login.or')} />
