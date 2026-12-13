@@ -708,7 +708,7 @@
       "onRequest": "On request",
       "perMonth": "UZS / month",
       "h1": "Your page and rotating QR",
-      "h2": "8% of bookings through Sayro",
+      "h2": "8% of guaranteed bookings",
       "h3": "Replies to reviews",
       "h4": "The score stays independent",
       "network": "Network",
@@ -722,7 +722,8 @@
       "p2": "Labelled Promoted",
       "p3": "Does not change Trust Score",
       "p4": "Does not change Reality Gap",
-      "from": "from"
+      "from": "from",
+      "note": "Travellers pay nothing, ever. A venue pays 350 000 UZS a month from the day its page goes live, plus 8% only when a booking made through Sayro is confirmed and the guest arrives. A promoted listing is labelled and never changes the Trust Score or the Reality Gap."
     },
     "lead": {
       "title": "List your venue",
@@ -755,6 +756,14 @@
       "aib": "Weather, crowd and pool status, then a short answer for the weekend.",
       "now": "Right now",
       "nowb": "Crowd, the pool, and the weather. Not last summer's ad."
+    },
+    "contrast": {
+      "title": "The listing, then Saturday",
+      "lead": "Shoreline Family House, in the demo. The listing still sells the pool. Visitors this week marked it closed.",
+      "ad": "The listing",
+      "adLine": "Pool open. Empty beach. Last summer.",
+      "today": "This week",
+      "closed": "Visitors marked the pool closed on Saturday."
     },
     "list": {
       "title": "Places",
@@ -839,6 +848,111 @@
       "rules": "Review Rules",
       "updated": "Updated",
       "contents": "Contents"
+    }
+  },
+  "v": {
+    "demo": "Demo data",
+    "demoNote": "Sample data for the demo. Venues, photos, reviews and prices are illustrative, not real businesses.",
+    "price": {
+      "from": "from",
+      "perNight": "UZS / night"
+    },
+    "crowd": {
+      "low": "Low crowd",
+      "medium": "Medium crowd",
+      "high": "High crowd",
+      "line": "{{visitors}} visitors in 3h · {{minutes}} min ago"
+    },
+    "status": {
+      "title": "Reported today",
+      "pool": {
+        "open": "Pool open",
+        "closed": "Pool closed"
+      },
+      "road": {
+        "ok": "Road OK",
+        "muddy": "Road muddy"
+      },
+      "water": {
+        "clear": "Water clear",
+        "muddy": "Water muddy"
+      },
+      "parking": {
+        "ok": "Parking free",
+        "full": "Parking full"
+      },
+      "restaurant": {
+        "open": "Restaurant open",
+        "closed": "Restaurant closed"
+      },
+      "by": {
+        "venue": "Reported by the venue",
+        "visitor": "Reported by a visitor"
+      }
+    },
+    "trust": "Trust Score",
+    "gap": "Reality Gap",
+    "gapBand": {
+      "match": "Matches the ads",
+      "some": "Some differences",
+      "major": "Major gap"
+    },
+    "photo": {
+      "title": "Advertised vs today",
+      "ad": "Advertised",
+      "today": "Today, visitors",
+      "note": "Visitor photos are sample data, stamped with time. Real ones are shot in the app camera."
+    },
+    "amenities": {
+      "title": "Amenities"
+    },
+    "amenity": {
+      "pool": "Pool",
+      "beach": "Beach",
+      "wifi": "Wi-Fi",
+      "parking": "Parking",
+      "restaurant": "Restaurant",
+      "breakfast": "Breakfast",
+      "playground": "Kids playground",
+      "sauna": "Sauna",
+      "kitchen": "Shared kitchen",
+      "mountain_view": "Mountain view",
+      "bbq": "BBQ area",
+      "transfer": "Transfer"
+    },
+    "review": {
+      "verified": "Verified visit",
+      "credibility": "AI credibility {{n}}/100"
+    },
+    "flag": {
+      "suspicious": "Flagged suspicious",
+      "burst": "Flagged: review burst",
+      "copied": "Flagged: copied text"
+    },
+    "category": {
+      "room": "Room",
+      "pool": "Pool",
+      "road": "Road",
+      "food": "Food",
+      "service": "Service",
+      "facilities": "Facilities",
+      "beach": "Beach",
+      "value": "Value",
+      "photos": "Photos"
+    },
+    "weather": {
+      "title": "Weather now",
+      "loading": "Loading the weather",
+      "error": "Weather is not available right now",
+      "credit": "Weather: Open-Meteo (free, no key)",
+      "clear": "Clear",
+      "partly": "Partly cloudy",
+      "cloudy": "Cloudy",
+      "fog": "Fog",
+      "rain": "Rain",
+      "snow": "Snow",
+      "storm": "Storm",
+      "wind": "Wind"
     }
   }
 }

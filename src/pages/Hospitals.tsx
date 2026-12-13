@@ -7,6 +7,8 @@ import { CoverPhoto, PartnerBadge, ProActions, ServiceChips, type ProCard } from
 import { Select } from '@/components/Select'
 import { C, Empty, glass } from '@/features/admin/ui'
 import { demoPlaces } from '@/features/sayro/demo'
+import { CrowdPill, PriceLine } from '@/features/sayro/live'
+import { AREAS, type Crowd } from '../../shared/places'
 import { SORT_KEYS, sortHospitals, type SortKey } from '@/lib/hospitalSort'
 
 export type HospitalItem = {
@@ -22,6 +24,11 @@ export type HospitalItem = {
   photo?: string
   trust?: number
   realityGap?: number
+
+  area?: string
+  priceFrom?: number
+  priceTo?: number
+  crowd?: Crowd
 }
 
 const chipStyle = (active: boolean) => ({
@@ -51,11 +58,11 @@ export function Stars({ value, size = 18 }: { value: number; size?: number }) {
 }
 
 export default function Hospitals() {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const [params, setParams] = useSearchParams()
   const [items, setItems] = useState<HospitalItem[] | null>(null)
   const [error] = useState(false)
-  const [city, setCity] = useState('')
+  const [area, setArea] = useState('')
   const [sort, setSort] = useState<SortKey>('recommended')
   const q = params.get('q') ?? ''
 
@@ -66,14 +73,18 @@ export default function Hospitals() {
       .catch(() => setItems(demoPlaces))
   }, [])
 
-  const cities = useMemo(() => [...new Set((items ?? []).map((h) => h.city))].sort((a, b) => localizeName(a).localeCompare(localizeName(b))), [items, i18n.language])
+  const areas = useMemo(() => {
+    const present = new Set((items ?? []).map((h) => h.area).filter(Boolean))
+    return AREAS.filter((a) => present.has(a))
+  }, [items])
+
   const list = useMemo(() => {
     const needle = q.trim().toLowerCase()
     const found = (items ?? [])
-      .filter((h) => !city || h.city === city)
-      .filter((h) => !needle || [h.name, localizeName(h.name), h.city, localizeName(h.city), h.district, localizeName(h.district)].join(' ').toLowerCase().includes(needle))
+      .filter((h) => !area || h.area === area)
+      .filter((h) => !needle || [h.name, localizeName(h.name), h.city, localizeName(h.city), h.district, localizeName(h.district), h.area].join(' ').toLowerCase().includes(needle))
     return sortHospitals(found, sort)
-  }, [items, q, city, sort])
+  }, [items, q, area, sort])
 
   return (
     <>
@@ -113,14 +124,14 @@ export default function Hospitals() {
             </Select>
           </div>
         </div>
-        {cities.length > 1 && (
-          <div style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 4 }}>
-            <button type="button" style={chipStyle(!city)} onClick={() => setCity('')}>
+        {areas.length > 1 && (
+          <div className="hscroll" style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 4 }}>
+            <button type="button" style={chipStyle(!area)} onClick={() => setArea('')}>
               {t('a.feed.all')}
             </button>
-            {cities.map((c) => (
-              <button key={c} type="button" style={chipStyle(city === c)} onClick={() => setCity(c)}>
-                {localizeName(c)}
+            {areas.map((a) => (
+              <button key={a} type="button" style={chipStyle(area === a)} onClick={() => setArea(a)}>
+                {a}
               </button>
             ))}
           </div>
@@ -164,7 +175,9 @@ export function HospitalCard({ h, preview = false }: { h: HospitalItem; preview?
               {[localizeName(h.city), localizeName(h.district)].filter(Boolean).join(', ')}
             </span>
             {typeof h.trust === 'number' && typeof h.realityGap === 'number' && (
-              <span style={{ fontSize: 14, fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>Trust {h.trust} · Gap {h.realityGap}</span>
+              <span style={{ fontSize: 14, fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>
+                Trust {(h.trust / 10).toFixed(1)}/10 · Gap {h.realityGap}%
+              </span>
             )}
           </div>
           {!preview && <ChevronRight size={20} strokeWidth={1.75} color={C.muted} aria-hidden style={{ flex: 'none' }} />}
@@ -183,6 +196,12 @@ export function HospitalCard({ h, preview = false }: { h: HospitalItem; preview?
           )}
           <span style={{ fontSize: 14, color: C.muted, fontVariantNumeric: 'tabular-nums', marginLeft: 'auto' }}>{t('w.list.count', { n: h.count })}</span>
         </div>
+        )}
+        {typeof h.priceFrom === 'number' && typeof h.priceTo === 'number' && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', justifyContent: 'space-between' }}>
+            <PriceLine from={h.priceFrom} to={h.priceTo} />
+            {h.crowd && <CrowdPill crowd={h.crowd} />}
+          </div>
         )}
         {card && <ServiceChips services={card.services} />}
         {card && (

@@ -7,17 +7,30 @@ import { CoverPhoto, PartnerBadge, ProActions, type ProProfile } from '@/compone
 import { SkeletonText } from '@/components/SkeletonText'
 import { C, Empty, glass } from '@/features/admin/ui'
 import { demoPlace } from '@/features/sayro/demo'
+import { AdVsToday, Amenities, CrowdPill, DemoBadge, PriceLine, ReviewBadges, StatusChips, TrustGap } from '@/features/sayro/live'
+import { WeatherChip } from '@/features/sayro/WeatherChip'
+import type { Crowd, Photo, StatusChipData } from '../../shared/places'
 import { Stars } from './Hospitals'
 import { ReviewFromHome, type ReviewTarget } from './ReviewFromHome'
 
 type Part = { praised: string[]; complaints: string[]; overall: string; highlights?: string[] }
+type ReviewRow = {
+  rating: number
+  category: string
+  summary: string
+  day: string
+  author?: string
+  verified?: boolean
+  credibility?: number
+  flag?: 'suspicious' | 'burst' | 'copied' | null
+}
 type Data = {
   hospital: { slug: string; name: string; city: string; district: string | null }
   rating: number | null
   count: number
   categories: Record<string, number>
   summary: Part | null
-  reviews: { rating: number; category: string; summary: string; day: string }[]
+  reviews: ReviewRow[]
 
   pro?: boolean
   profile?: ProProfile | null
@@ -25,6 +38,19 @@ type Data = {
   photo?: string
   trust?: number
   realityGap?: number
+
+  /** Seeded demo live layer (see shared/places.ts). */
+  area?: string
+  lat?: number
+  lng?: number
+  priceFrom?: number
+  priceTo?: number
+  amenities?: string[]
+  adPhotos?: Photo[]
+  visitorPhotos?: Photo[]
+  status?: StatusChipData[]
+  crowd?: Crowd
+  demo?: boolean
 }
 
 function ProInfo({ p }: { p: ProProfile }) {
@@ -84,6 +110,22 @@ function Bullets({ title, items, icon: Icon, color }: { title: string; items: st
   )
 }
 
+type DemoDetail = NonNullable<ReturnType<typeof demoPlace>>
+
+const liveFields = (d: DemoDetail) => ({
+  area: d.area,
+  lat: d.lat,
+  lng: d.lng,
+  priceFrom: d.priceFrom,
+  priceTo: d.priceTo,
+  amenities: d.amenities,
+  adPhotos: d.adPhotos,
+  visitorPhotos: d.visitorPhotos,
+  status: d.status,
+  crowd: d.crowd,
+  demo: d.demo,
+})
+
 function BulletsSkeleton() {
   return (
     <div aria-hidden="true" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', gap: 24 }}>
@@ -111,7 +153,12 @@ export default function Hospital() {
     let active = true
     fetch(`/api/public/hospital/${encodeURIComponent(slug)}?lang=${lang}`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((d: Data) => active && setData(d))
+      .then((d: Data) => {
+        if (!active) return
+        // The demo layer (price, photos, status, crowd) is seeded locally; the API row wins on its own fields.
+        const demo = demoPlace(slug)
+        setData(demo ? { ...d, ...liveFields(demo) } : d)
+      })
       .catch(() => {
         const demo = demoPlace(slug)
         if (active && demo) setData(demo as Data)
@@ -159,7 +206,9 @@ export default function Hospital() {
                 {[localizeName(h.city), localizeName(h.district)].filter(Boolean).join(', ')}
               </span>
               {typeof data.trust === 'number' && typeof data.realityGap === 'number' && (
-                <span style={{ fontSize: 15, fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>Trust {data.trust} · Gap {data.realityGap}</span>
+                <span style={{ fontSize: 15, fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>
+                  {t('v.trust')} {(data.trust / 10).toFixed(1)}/10 · {t('v.gap')} {data.realityGap}%
+                </span>
               )}
             </div>
             <div style={{ flex: '0 1 auto', display: 'flex', alignItems: 'flex-end', gap: 16 }}>
@@ -177,9 +226,49 @@ export default function Hospital() {
         )}
       </section>
 
+      {data?.demo && (
+        <section
+          style={{
+            ...glass,
+            padding: 'clamp(18px, 3vw, 24px)',
+            marginTop: -40,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 16,
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+            <DemoBadge />
+            {typeof data.priceFrom === 'number' && typeof data.priceTo === 'number' && (
+              <PriceLine from={data.priceFrom} to={data.priceTo} />
+            )}
+            <WeatherChip lat={data.lat} lng={data.lng} />
+          </div>
+          {typeof data.trust === 'number' && typeof data.realityGap === 'number' && (
+            <TrustGap trust={data.trust} gap={data.realityGap} />
+          )}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            {data.crowd && <CrowdPill crowd={data.crowd} />}
+            {data.status && <StatusChips chips={data.status} />}
+          </div>
+        </section>
+      )}
+
       {data?.photo && (
         <section style={{ ...glass, overflow: 'hidden', marginTop: -40 }}>
           <CoverPhoto src={data.photo} height={240} />
+        </section>
+      )}
+
+      {data?.adPhotos && data.visitorPhotos && (
+        <section style={{ marginTop: -40 }}>
+          <AdVsToday adPhotos={data.adPhotos} visitorPhotos={data.visitorPhotos} />
+        </section>
+      )}
+
+      {data?.amenities && (
+        <section style={{ marginTop: -40 }}>
+          <Amenities items={data.amenities} />
         </section>
       )}
 
@@ -217,7 +306,7 @@ export default function Hospital() {
               <h2 style={{ margin: 0, fontSize: 20, fontWeight: 600 }}>{t('w.page.topics')}</h2>
               {cats.map(([k, n]) => (
                 <div key={k} style={{ display: 'grid', gridTemplateColumns: 'minmax(110px, 160px) 1fr 40px', gap: 12, alignItems: 'center', fontSize: 15 }}>
-                  <span style={{ fontWeight: 600 }}>{t(`a.category.${k}`, { defaultValue: k })}</span>
+                  <span style={{ fontWeight: 600 }}>{t(`v.category.${k}`, { defaultValue: t(`a.category.${k}`, { defaultValue: k }) })}</span>
                   <span style={{ height: 8, borderRadius: 999, background: C.line, overflow: 'hidden' }}>
                     <span style={{ display: 'block', width: `${Math.max(6, (n / max) * 100)}%`, height: '100%', background: C.green }} />
                   </span>
@@ -234,11 +323,15 @@ export default function Hospital() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
                   <Stars value={r.rating} size={16} />
                   <span style={{ height: 28, padding: '0 12px', borderRadius: 999, background: C.honeyLight, fontSize: 13, fontWeight: 600, display: 'inline-flex', alignItems: 'center' }}>
-                    {t(`a.category.${r.category}`, { defaultValue: r.category })}
+                    {t(`v.category.${r.category}`, { defaultValue: t(`a.category.${r.category}`, { defaultValue: r.category }) })}
                   </span>
+                  {r.author && <span style={{ fontSize: 13, fontWeight: 600 }}>{r.author}</span>}
                   <span style={{ marginLeft: 'auto', fontSize: 13, color: C.muted }}>{fmt.format(new Date(r.day))}</span>
                 </div>
                 <span style={{ fontSize: 16 }}>{r.summary}</span>
+                {(r.verified || typeof r.credibility === 'number' || r.flag) && (
+                  <ReviewBadges verified={r.verified} credibility={r.credibility} flag={r.flag} />
+                )}
               </article>
             ))}
             {data.reviews.length > shown && (
