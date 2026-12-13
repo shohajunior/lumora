@@ -19,3 +19,4 @@ Log only. Not the product spec. Spec is PRODUCT.md. Extra ideas go in ROADMAP.md
 - The fade-up was missing every section, because the watcher ran before the landing chunk existed. It now watches the page as it arrives. A place strip scrolls under the hero, and Shoreline shows the listing against this week. Pushed on `feat/sayro`.
 - Hero sits in one viewport. The laptop is wide, the phone is on its right, and the bottoms are cut by the fold the way Attio crops its product window. Vertical jump animations are gone. Motion is a fade.
 - The bee mark has no white box. The word Sayro next to it is type, not part of the image.
+- Hero stage is plain white, same as the page. Headline is Inter Display at weight 560 with a tighter line, the face Attio uses. How it works shows the reception, GPS, and verified-review lines. The live QR plate stays in its own section. The laptop is no longer cropped at the fold.

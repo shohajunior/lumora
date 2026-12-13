@@ -169,9 +169,19 @@ html { scroll-padding-top: 84px; }
   align-items: flex-end;
   justify-content: center;
   width: 100%;
-  background:
-    radial-gradient(80% 90% at 50% 0%, rgba(253, 204, 13, 0.28), transparent 55%),
-    linear-gradient(180deg, #eef2f8 0%, #f7f8fb 40%, #ffffff 100%);
+  background: #ffffff;
+}
+.hero-copy h1 {
+  font-family: "Inter Display", Inter, sans-serif;
+  font-weight: 560;
+  line-height: 0.95;
+  letter-spacing: -0.032em;
+}
+.hero-copy p {
+  font-family: Inter, sans-serif;
+  font-weight: 440;
+  letter-spacing: -0.011em;
+  line-height: 1.45;
 }
 .place-marquee { overflow: hidden; margin: 8px 0; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .place-track { display: flex; gap: 10px; width: max-content; animation: marquee 38s linear infinite; }
@@ -203,7 +213,10 @@ html { scroll-padding-top: 84px; }
 .pin-steps h3 { margin: 4px 0 0; font-size: 26px; font-weight: 650; letter-spacing: -0.03em; }
 .pin-steps p { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: var(--a-muted); max-height: 0; overflow: hidden; }
 .pin-steps li.is-active p { max-height: 90px; }
-.pin-stage { position: relative; min-height: 460px; border-radius: 28px; overflow: hidden; display: grid; background: radial-gradient(60% 70% at 50% 100%, rgba(253, 204, 13, 0.42), transparent 68%), #f4f6fa; }
+.pin-stage { position: relative; min-height: 420px; border-radius: 28px; overflow: hidden; display: grid; background: #f7f8fb; }
+.pin-fact { width: min(380px, 100%); background: #fff; border: 1px solid var(--a-line); border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+.pin-fact strong { font-family: "Inter Display", Inter, sans-serif; font-size: 28px; font-weight: 560; letter-spacing: -0.03em; line-height: 1.15; }
+.pin-fact span { font-size: 16px; line-height: 1.45; color: var(--a-muted); }
 .pin-panel { grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; padding: 28px; opacity: 0; transition: opacity 0.35s ease; pointer-events: none; }
 .pin-panel.is-on { opacity: 1; pointer-events: auto; }
 .pin-photo { position: relative; width: min(420px, 100%); border-radius: 22px; overflow: hidden; }
@@ -220,7 +233,7 @@ html { scroll-padding-top: 84px; }
   .pin-wrap { height: auto; }
   .pin-sticky { position: static; height: auto; display: flex; flex-direction: column; }
   .pin-stage { display: flex; flex-direction: column; min-height: 0; gap: 12px; background: transparent; overflow: visible; }
-  .pin-panel { position: relative; opacity: 1; transform: none; pointer-events: auto; min-height: 280px; border-radius: 24px; background: radial-gradient(60% 70% at 50% 100%, rgba(253, 204, 13, 0.42), transparent 68%), #f4f6fa; }
+  .pin-panel { position: relative; opacity: 1; transform: none; pointer-events: auto; min-height: 220px; border-radius: 24px; background: #f7f8fb; }
   .pin-steps button { opacity: 1; }
   .pin-steps p { max-height: none; }
   .hero-visual { flex-direction: column; align-items: center; padding: 28px 12px 20px; }

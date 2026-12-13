@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from 'react'
-import { BadgeCheck, Building2, Camera, CameraOff, Check, CheckCircle2, Lock, MapPin, Mic, Search, ShieldCheck, Sparkles, Sun, User, WifiOff } from 'lucide-react'
+import { BadgeCheck, Building2, Camera, CameraOff, Check, CheckCircle2, DoorOpen, Lock, MapPin, Mic, Search, ShieldCheck, Sparkles, Sun, User, WifiOff } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
 import { localizeLabel } from '@/lib/localize'
@@ -237,25 +237,24 @@ function StickySteps() {
         </div>
         <div className="pin-stage" aria-live="polite">
           <div className={active === 0 ? 'pin-panel is-on' : 'pin-panel'}>
-            <div style={{ width: 250 }}>
-              <LiveQrPlate />
+            <div className="product-shot pin-fact" style={shot}>
+              <DoorOpen size={28} strokeWidth={1.5} color={C.ink} aria-hidden />
+              <strong>{t('w.how.s1x')}</strong>
+              <span>{t('w.how.s1y')}</span>
             </div>
           </div>
           <div className={active === 1 ? 'pin-panel is-on' : 'pin-panel'}>
-            <div className="product-shot pin-photo" style={shot}>
-              <img src="/places/chimgan-pine.jpg" alt="" />
-              <span>
-                <Camera size={16} aria-hidden />
-                {t('w.how.s2x')}
-              </span>
+            <div className="product-shot pin-fact" style={shot}>
+              <MapPin size={28} strokeWidth={1.5} color={C.ink} aria-hidden />
+              <strong>{t('w.how.s2x')}</strong>
+              <span>{t('w.prot.bb')}</span>
             </div>
           </div>
           <div className={active === 2 ? 'pin-panel is-on' : 'pin-panel'}>
-            <div className="product-shot pin-score" style={shot}>
-              <span>{t('w.hero.trustLabel')}</span>
-              <strong>{t('w.hero.trustValue')}</strong>
-              <span>{t('w.hero.reviewsValue')}</span>
-              <em>{t('w.how.s3x')}</em>
+            <div className="product-shot pin-fact" style={shot}>
+              <BadgeCheck size={28} strokeWidth={1.5} color={C.ink} aria-hidden />
+              <strong>{t('w.how.s3')}</strong>
+              <span>{t('w.how.s3x')}</span>
             </div>
           </div>
         </div>
@@ -381,8 +380,8 @@ export default function Landing() {
     <>
       <section className="hero-screen">
         <div className="hero-copy">
-          <h1 className="rise" style={{ margin: 0, fontWeight: 800, fontSize: 'clamp(44px, 6.4vw, 76px)', lineHeight: 1.02, letterSpacing: '-0.045em' }}>{t('w.hero.title')}</h1>
-          <p className="rise" style={{ margin: 0, fontSize: 19, lineHeight: 1.55, maxWidth: 560, color: C.muted, textWrap: 'pretty', ['--d' as string]: '80ms' }}>{t('w.hero.lead')}</p>
+          <h1 className="rise" style={{ margin: 0, fontFamily: '"Inter Display", Inter, sans-serif', fontWeight: 560, fontSize: 'clamp(40px, 5.4vw, 68px)', lineHeight: 0.95, letterSpacing: '-0.032em' }}>{t('w.hero.title')}</h1>
+          <p className="rise" style={{ margin: 0, fontFamily: 'Inter, sans-serif', fontWeight: 440, fontSize: 18, lineHeight: 1.45, letterSpacing: '-0.011em', maxWidth: 520, color: C.muted, textWrap: 'pretty', ['--d' as string]: '80ms' }}>{t('w.hero.lead')}</p>
           <div className="rise" style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center', ['--d' as string]: '160ms' }}>
             <Link to="/hospitals" style={bigGreen}><Search size={18} strokeWidth={2} aria-hidden />{t('w.nav.find')}</Link>
             <a href="#request" style={bigWhite}><Building2 size={18} strokeWidth={2} aria-hidden />{t('w.nav.connect')}</a>
@@ -519,7 +518,7 @@ export default function Landing() {
       )}
 
       <section className="reveal" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 20, padding: '72px 24px', borderRadius: 32, background: '#051F44', color: '#fff' }}>
-        <h2 style={{ margin: 0, maxWidth: 720, fontWeight: 800, fontSize: 'clamp(36px, 5vw, 64px)', lineHeight: 1.02, letterSpacing: '-0.04em' }}>{t('w.hero.title')}</h2>
+        <h2 style={{ margin: 0, maxWidth: 720, fontFamily: '"Inter Display", Inter, sans-serif', fontWeight: 560, fontSize: 'clamp(36px, 4.6vw, 60px)', lineHeight: 0.95, letterSpacing: '-0.032em' }}>{t('w.hero.title')}</h2>
         <p style={{ margin: 0, maxWidth: 520, fontSize: 18, lineHeight: 1.5, color: 'rgba(255,255,255,0.76)' }}>{t('w.hero.lead')}</p>
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
           <Link to="/hospitals" style={bigGreen}><Search size={18} strokeWidth={2} aria-hidden />{t('w.nav.find')}</Link>
