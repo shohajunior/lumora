@@ -1014,7 +1014,14 @@
       "placeholder": "Ask about a place",
       "send": "Send",
       "close": "Close",
-      "fail": "Could not answer."
+      "fail": "Could not answer.",
+      "work": "Working",
+      "step1": "Read the venue list",
+      "step2": "Check trust and the gap",
+      "step3": "Write the reply",
+      "allow": "Allow location",
+      "deny": "Not now",
+      "locAsk": "This needs your location."
     },
     "qr": {
       "stars": "How many stars?",

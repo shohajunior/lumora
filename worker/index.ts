@@ -260,7 +260,7 @@ async function assist(env: Env, body: unknown) {
     (await askGemini(env.GEMINI_API_KEY, env.GEMINI_MODEL, history, brief))
   if (answer) {
     const picked = answer.slugs.flatMap((slug) => rows.filter((row) => row.slug === slug))
-    return json({ reply: answer.reply, venues: picked.map(listItem), ai: true })
+    return json({ reply: answer.reply, venues: picked.map(listItem), choices: answer.choices, locate: answer.locate, ai: true })
   }
   return json({ error: 'ai_failed' }, 502)
 }

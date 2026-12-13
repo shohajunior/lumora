@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, MapPin, Mic, Share, Star } from 'lucide-react'
+import { Check, Lock, MapPin, Mic, UserRound } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
 import { LogoLockup } from '@/components/LogoLockup'
@@ -12,6 +12,7 @@ type Step = 'stars' | 'text' | 'confirm' | null
 type Line = { role: 'ai' | 'user' | 'voice'; content: string; secs?: number }
 
 const MINE = 'sayro-my-reviews'
+const opened = new Set<string>()
 
 export default function QrReview() {
   const { t, i18n } = useTranslation()
@@ -55,8 +56,9 @@ export default function QrReview() {
   }, [lines, ask, loc, voice.state])
 
   useEffect(() => {
-    if (!name || started.current) return
+    if (!name || started.current || opened.has(token)) return
     started.current = true
+    opened.add(token)
     void talk('start', { rating: 0, text: '' }, false)
   }, [name])
 
@@ -88,12 +90,12 @@ export default function QrReview() {
         setBusy(false)
         return
       }
-      const step: Step = data.ask === 'stars' || data.ask === 'text' || data.ask === 'confirm' ? data.ask : state.rating < 1 ? 'stars' : !state.text ? 'text' : 'confirm'
-      const say = (data.say || '').trim()
-      if (say) setLines((cur) => [...cur, { role: 'ai', content: say }])
-      setAsk(step)
+      const raw = (data.say || '').trim()
+      const say = /welcome|how would you rate/i.test(raw) ? '' : raw
+      if (say) setLines((cur) => (cur.some((line) => line.role === 'ai' && line.content === say) ? cur : [...cur, { role: 'ai', content: say }]))
+      setAsk(state.text ? 'confirm' : state.rating >= 1 ? 'text' : 'stars')
     } catch {
-      setAsk(state.rating < 1 ? 'stars' : !state.text ? 'text' : 'confirm')
+      setAsk(state.text ? 'confirm' : state.rating >= 1 ? 'text' : 'stars')
     }
     setBusy(false)
   }
@@ -140,6 +142,7 @@ export default function QrReview() {
 
   async function rate(n: number) {
     setRating(n)
+    setAsk('text')
     await checkLocation()
     await talk(`rated ${n}`, { rating: n, text }, false)
   }
@@ -153,6 +156,7 @@ export default function QrReview() {
     }
     setText(clean)
     setDraft('')
+    setAsk('confirm')
     if (secs) setLines((cur) => [...cur, { role: 'voice', content: clean, secs }])
     await talk(clean, { rating, text: clean }, !secs)
   }
@@ -227,9 +231,9 @@ export default function QrReview() {
       <header style={{ padding: '14px 16px 8px', display: 'flex', flexDirection: 'column', gap: 6 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <Link to={`/h/${token}`} style={{ textDecoration: 'none' }}><LogoLockup mark={28} /></Link>
-          <button type="button" aria-label="Share" onClick={() => void navigator.share?.({ url: location.href }).catch(() => undefined)} style={{ width: 36, height: 36, borderRadius: 999, border: `1px solid ${C.line}`, background: '#fff', display: 'grid', placeItems: 'center' }}>
-            <Share size={16} />
-          </button>
+          <span style={{ width: 36, height: 36, borderRadius: 999, border: `1px solid ${C.line}`, display: 'grid', placeItems: 'center' }}>
+            <Lock size={16} />
+          </span>
         </div>
         <span style={{ fontSize: 14, color: '#8A96AB' }}>{where || name} · {t('pitch.qr.today')}</span>
       </header>
@@ -245,15 +249,10 @@ export default function QrReview() {
           </div>
         ) : (
           <div key={i} style={{ display: 'flex', gap: 8, alignItems: 'flex-end', alignSelf: line.role === 'user' ? 'flex-end' : 'flex-start', maxWidth: '88%' }}>
-            {line.role === 'ai' && <span style={{ width: 28, height: 28, borderRadius: 999, background: '#F4F6FA', display: 'grid', placeItems: 'center', flex: 'none' }}><span style={{ width: 8, height: 8, borderRadius: 99, background: '#051F44' }} /></span>}
+            {line.role === 'ai' && <span style={{ width: 28, height: 28, borderRadius: 999, background: '#F4F6FA', color: '#8A96AB', display: 'grid', placeItems: 'center', flex: 'none' }}><UserRound size={14} /></span>}
             <p style={{ margin: 0, padding: '12px 14px', borderRadius: 18, lineHeight: 1.4, background: line.role === 'user' ? '#FFF4C4' : '#F7F8FB', border: '1px solid #EEF1F6' }}>{line.content}</p>
           </div>
         ))}
-        {rating > 0 && (
-          <span style={{ display: 'inline-flex', gap: 4, alignSelf: 'flex-end' }} aria-label={`${rating}`}>
-            {[1, 2, 3, 4, 5].map((n) => <Star key={n} size={16} color="#FDCC0D" fill={n <= rating ? '#FDCC0D' : 'transparent'} />)}
-          </span>
-        )}
         {loc !== 'off' && (
           <span style={{ alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 12px', borderRadius: 999, background: '#F7F8FB', fontSize: 14, fontWeight: 650 }}>
             {loc === 'checking' ? <span className="typing-dot" /> : <MapPin size={14} />}
@@ -268,7 +267,7 @@ export default function QrReview() {
             <span style={{ fontVariantNumeric: 'tabular-nums' }}>{formatTimer(voice.elapsedMs)}</span>
           </div>
         )}
-        {busy && ask !== 'confirm' && (
+        {busy && ask === 'stars' && (
           <span className="typing"><i className="typing-dot" /><i className="typing-dot" /><i className="typing-dot" /></span>
         )}
         {ready && (
@@ -285,9 +284,9 @@ export default function QrReview() {
       </div>
       {!done && ask === 'stars' && (
         <div style={{ display: 'flex', justifyContent: 'center', gap: 8, padding: 16 }}>
-          {[1, 2, 3, 4, 5].map((n) => (
-            <button key={n} type="button" disabled={busy} onClick={() => void rate(n)} style={{ width: 48, height: 48, borderRadius: 14, border: '1px solid #E6EAF2', background: '#fff' }}>
-              <Star size={22} color="#FDCC0D" fill={n <= rating ? '#FDCC0D' : 'transparent'} />
+          {([1, 2, 3, 4, 5] as const).map((n) => (
+            <button key={n} type="button" disabled={busy || loc === 'checking'} onClick={() => void rate(n)} aria-label={String(n)} style={{ width: 52, height: 52, borderRadius: 16, border: rating === n ? '2px solid #111' : '1px solid #E6EAF2', background: '#fff' }}>
+              <Face mood={n} />
             </button>
           ))}
         </div>
@@ -303,6 +302,20 @@ export default function QrReview() {
         </div>
       )}
     </main>
+  )
+}
+
+function Face({ mood }: { mood: 1 | 2 | 3 | 4 | 5 }) {
+  const color = mood >= 4 ? '#1B7A3A' : mood === 3 ? '#8A96AB' : '#B42318'
+  const mouth = mood === 1 ? 'M8 17 Q12 13 16 17' : mood === 2 ? 'M8 16 Q12 14 16 16' : mood === 3 ? 'M8 15 H16' : 'M8 14 Q12 18 16 14'
+  return (
+    <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" fill={mood === 5 ? '#E5F6EA' : '#fff'} stroke={color} strokeWidth="1.6" />
+      <circle cx="9" cy="10" r="1" fill={color} />
+      <circle cx="15" cy="10" r="1" fill={color} />
+      <path d={mouth} fill="none" stroke={color} strokeWidth="1.6" strokeLinecap="round" />
+      {mood === 5 && <path d="M18 4 L18.6 5.6 L20.2 6.2 L18.6 6.8 L18 8.4 L17.4 6.8 L15.8 6.2 L17.4 5.6 Z" fill="#1B7A3A" />}
+    </svg>
   )
 }
 
