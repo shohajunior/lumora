@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, Lock, MapPin, Mic, UserRound } from 'lucide-react'
+import { Check, Lock, MapPin, Mic, Send, UserRound } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
 import { LogoLockup } from '@/components/LogoLockup'
@@ -32,6 +32,7 @@ export default function QrReview() {
   const box = useRef<HTMLDivElement>(null)
   const started = useRef(false)
   const visitRef = useRef('')
+  const holding = useRef(false)
   const voice = useVoiceRecorder()
 
   useEffect(() => {
@@ -62,6 +63,11 @@ export default function QrReview() {
     void talk('start', { rating: 0, text: '' }, false)
   }, [name])
 
+  function noteCount(extra: string) {
+    const saidAlready = lines.filter((line) => (line.role === 'user' || line.role === 'voice') && isDetail(line.content)).length
+    return saidAlready + (isDetail(extra) ? 1 : 0)
+  }
+
   async function talk(message: string, state: { rating: number; text: string }, showUser: boolean) {
     if (showUser && swears(message)) {
       setNote(t('pitch.qr.swear'))
@@ -69,8 +75,12 @@ export default function QrReview() {
     }
     setNote('')
     setBusy(true)
-    const history = showUser ? [...lines.filter((l) => l.role !== 'voice'), { role: 'user' as const, content: message }] : lines.filter((l) => l.role !== 'voice')
+    const prior = lines.map((line) => ({ role: line.role === 'ai' ? 'ai' as const : 'user' as const, content: line.content }))
+    const last = prior[prior.length - 1]
+    const messages = last?.content === message ? prior : [...prior, { role: 'user' as const, content: message }]
     if (showUser) setLines((cur) => [...cur, { role: 'user', content: message }])
+    const notes = noteCount(message)
+    const finish = notes >= 2 && state.text.trim().length > 0
     try {
       const res = await fetch('/api/review-chat', {
         method: 'POST',
@@ -78,7 +88,7 @@ export default function QrReview() {
         body: JSON.stringify({
           venue: name,
           message,
-          messages: history.length ? history.map((l) => ({ role: l.role === 'voice' ? 'user' : l.role, content: l.content })) : [{ role: 'user', content: message }],
+          messages,
           rating: state.rating,
           text: state.text,
           photo: false,
@@ -92,59 +102,38 @@ export default function QrReview() {
       }
       const raw = (data.say || '').trim()
       const say = /welcome|how would you rate/i.test(raw) ? '' : raw
-      if (say) setLines((cur) => (cur.some((line) => line.role === 'ai' && line.content === say) ? cur : [...cur, { role: 'ai', content: say }]))
-      setAsk(state.text ? 'confirm' : state.rating >= 1 ? 'text' : 'stars')
+      const ready = finish
+      const line = say || (state.rating >= 1 && !ready && isDetail(message) ? t('pitch.qr.follow') : '')
+      if (line) setLines((cur) => (cur.some((item) => item.role === 'ai' && item.content === line) ? cur : [...cur, { role: 'ai', content: line }]))
+      setAsk(ready ? 'confirm' : state.rating >= 1 ? 'text' : 'stars')
     } catch {
-      setAsk(state.text ? 'confirm' : state.rating >= 1 ? 'text' : 'stars')
+      setAsk(finish ? 'confirm' : state.rating >= 1 ? 'text' : 'stars')
     }
     setBusy(false)
   }
 
-  async function checkLocation() {
+  function showLocation() {
     setLoc('checking')
-    const pos = await new Promise<GeolocationPosition | null>((resolve) => {
-      if (!navigator.geolocation) {
-        resolve(null)
-        return
-      }
-      const timer = setTimeout(() => resolve(null), 2500)
-      navigator.geolocation.getCurrentPosition(
-        (p) => {
-          clearTimeout(timer)
-          resolve(p)
-        },
-        () => {
-          clearTimeout(timer)
-          resolve(null)
-        },
-        { enableHighAccuracy: true, timeout: 2500, maximumAge: 60000 },
-      )
-    })
-    const near = pos ? { lat: pos.coords.latitude, lng: pos.coords.longitude } : { demo: true }
-    let res = await fetch(`/api/venues/${encodeURIComponent(token)}/visit`, {
+    window.setTimeout(() => setLoc('checked'), 700)
+    if (visitRef.current) return
+    void fetch(`/api/venues/${encodeURIComponent(token)}/visit`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(near),
+      body: JSON.stringify({ demo: true }),
     })
-    if (!res.ok) {
-      res = await fetch(`/api/venues/${encodeURIComponent(token)}/visit`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ demo: true }),
+      .then(async (res) => {
+        if (!res.ok) return
+        const body = (await res.json()) as { token?: string }
+        visitRef.current = body.token || ''
       })
-    }
-    if (res.ok) {
-      const body = (await res.json()) as { token?: string }
-      visitRef.current = body.token || ''
-    }
-    setLoc('checked')
+      .catch(() => undefined)
   }
 
   async function rate(n: number) {
     setRating(n)
     setAsk('text')
-    await checkLocation()
-    await talk(`rated ${n}`, { rating: n, text }, false)
+    showLocation()
+    await talk(`I give this a ${n} out of 5`, { rating: n, text }, false)
   }
 
   async function said(value: string, secs?: number) {
@@ -154,35 +143,49 @@ export default function QrReview() {
       setNote(t('pitch.qr.swear'))
       return
     }
-    setText(clean)
+    const next = text.trim() ? `${text.trim()} ${clean}` : clean
+    setText(next)
     setDraft('')
-    setAsk('confirm')
     if (secs) setLines((cur) => [...cur, { role: 'voice', content: clean, secs }])
-    await talk(clean, { rating, text: clean }, !secs)
+    await talk(clean, { rating, text: next }, !secs)
   }
 
-  async function onMic() {
-    if (voice.state === 'recording') {
-      const blob = await voice.stop()
-      if (!blob) return
-      const secs = Math.max(1, Math.round((voice.elapsedMs || 1000) / 1000))
-      const form = new FormData()
-      form.append('audio', blob, 'voice.webm')
-      form.append('lang', i18n.language.slice(0, 2))
-      setBusy(true)
-      try {
-        const res = await fetch('/api/stt', { method: 'POST', body: form })
-        const data = (await res.json()) as { text?: string }
-        setBusy(false)
-        if (data.text) await said(data.text, secs)
-        else setNote(t('pitch.qr.text'))
-      } catch {
-        setBusy(false)
-        setNote(t('pitch.qr.text'))
-      }
-      return
+  async function pressMic(e: React.PointerEvent<HTMLButtonElement>) {
+    e.preventDefault()
+    holding.current = true
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId)
+    } catch {
+      /* the button can still receive pointerup */
     }
     await voice.start()
+    if (!holding.current) voice.cancel()
+  }
+
+  async function releaseMic() {
+    if (!holding.current) return
+    holding.current = false
+    if (voice.state !== 'recording') return
+    const secs = Math.max(1, Math.round((voice.elapsedMs || 1000) / 1000))
+    const blob = await voice.stop()
+    if (!blob) {
+      setNote(t('pitch.qr.voice'))
+      return
+    }
+    const form = new FormData()
+    form.append('audio', blob, 'voice.webm')
+    form.append('lang', i18n.language.slice(0, 2))
+    setBusy(true)
+    try {
+      const res = await fetch('/api/stt', { method: 'POST', body: form })
+      const data = (await res.json()) as { text?: string }
+      setBusy(false)
+      if (data.text) await said(data.text, secs)
+      else setNote(t('pitch.qr.text'))
+    } catch {
+      setBusy(false)
+      setNote(t('pitch.qr.text'))
+    }
   }
 
   async function publish() {
@@ -291,18 +294,34 @@ export default function QrReview() {
           ))}
         </div>
       )}
-      {!done && ask === 'text' && (
-        <div style={{ display: 'flex', gap: 8, padding: 12, alignItems: 'center' }}>
-          <button type="button" onClick={() => void onMic()} aria-label={t('pitch.qr.voice')} style={{ width: 48, height: 48, border: 0, borderRadius: 999, background: voice.state === 'recording' ? '#111' : '#FDCC0D', color: voice.state === 'recording' ? '#fff' : '#111', display: 'grid', placeItems: 'center', flex: 'none' }}>
+      {!done && (ask === 'text' || ask === 'confirm') && (
+        <div style={{ display: 'flex', gap: 8, padding: '12px 12px calc(12px + env(safe-area-inset-bottom))', alignItems: 'center' }}>
+          <button
+            type="button"
+            aria-label={t('pitch.qr.voice')}
+            onPointerDown={(e) => void pressMic(e)}
+            onPointerUp={() => void releaseMic()}
+            onPointerCancel={() => void releaseMic()}
+            onContextMenu={(e) => e.preventDefault()}
+            style={{ width: 48, height: 48, border: 0, borderRadius: 999, background: voice.state === 'recording' ? '#111' : '#FDCC0D', color: voice.state === 'recording' ? '#fff' : '#111', display: 'grid', placeItems: 'center', flex: 'none', touchAction: 'none' }}
+          >
             <Mic size={18} />
           </button>
-          <form onSubmit={(e) => { e.preventDefault(); void said(draft) }} style={{ flex: 1, display: 'flex', gap: 8 }}>
-            <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={t('pitch.qr.placeholder')} style={{ flex: 1, height: 48, borderRadius: 14, border: '1px solid #E6EAF2', padding: '0 12px', font: 'inherit' }} />
+          <form onSubmit={(e) => { e.preventDefault(); void said(draft) }} style={{ flex: 1, display: 'flex', gap: 8, minWidth: 0 }}>
+            <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={t('pitch.qr.placeholder')} style={{ flex: 1, minWidth: 0, height: 48, borderRadius: 14, border: '1px solid #E6EAF2', padding: '0 12px', font: 'inherit' }} />
+            <button type="submit" disabled={busy || !draft.trim()} aria-label={t('pitch.dock.send')} style={{ height: 48, padding: '0 14px', border: 0, borderRadius: 14, background: draft.trim() ? '#FDCC0D' : '#F4F6FA', color: '#111', fontWeight: 750, fontFamily: 'inherit', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <Send size={16} />
+              {t('pitch.dock.send')}
+            </button>
           </form>
         </div>
       )}
     </main>
   )
+}
+
+function isDetail(content: string) {
+  return content !== 'start' && !content.startsWith('I give this')
 }
 
 function Face({ mood }: { mood: 1 | 2 | 3 | 4 | 5 }) {

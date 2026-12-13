@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router'
 import { LogoLockup } from '@/components/LogoLockup'
 import { NurseBee } from '@/components/mascot/NurseBee'
-import { getSupabase } from '@/lib/supabase'
 import { FONT } from '@/features/admin/ui'
 import { AdminLang } from '@/pages/admin/AdminShell'
 
@@ -198,9 +197,13 @@ export default function Login() {
     setBusy(true)
     setError(null)
     try {
-      const { error: err } = await getSupabase().auth.signInWithPassword({ email: email.trim(), password })
+      const res = await fetch('/api/auth/staff', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ username: email.trim(), password }),
+      })
       setBusy(false)
-      if (err) return setError(t('a.login.error'))
+      if (!res.ok) return setError(t('a.login.error'))
       navigate('/admin', { replace: true })
     } catch {
       setBusy(false)
@@ -290,7 +293,7 @@ export default function Login() {
             </div>
             <label style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               <span style={label}>{t('a.login.email')}</span>
-              <input type="email" required autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} style={field} />
+              <input type="text" required autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} style={field} />
             </label>
             <label style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               <span style={label}>{t('a.login.password')}</span>

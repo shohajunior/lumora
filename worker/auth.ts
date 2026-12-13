@@ -6,7 +6,9 @@ export interface AuthEnv {
 }
 
 const COOKIE = 'sayro_session'
+const STAFF = 'sayro_staff'
 const STATE = 'sayro_oauth'
+const HASH_ROUNDS = 120000
 const SESSION_SECONDS = 60 * 60 * 24 * 14
 
 const noStore = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }
@@ -108,10 +110,69 @@ async function accountFromSession(env: AuthEnv, request: Request) {
   return { email: row.email, name: row.name, picture: row.picture }
 }
 
+function bytesToBase64(bytes: Uint8Array) {
+  let bin = ''
+  for (const byte of bytes) bin += String.fromCharCode(byte)
+  return btoa(bin)
+}
+
+function base64ToBytes(value: string) {
+  const bin = atob(value)
+  const bytes = new Uint8Array(bin.length)
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i)
+  return bytes
+}
+
+async function passwordHash(password: string, salt: Uint8Array) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits'])
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: HASH_ROUNDS }, key, 256)
+  return bytesToBase64(new Uint8Array(bits))
+}
+
+export async function staffFromRequest(env: AuthEnv, request: Request) {
+  if (!env.AUTH_SECRET) return null
+  const payload = await open(env.AUTH_SECRET, readCookie(request, STAFF))
+  const dot = payload.lastIndexOf('.')
+  if (dot <= 0) return null
+  const id = payload.slice(0, dot)
+  const exp = Number(payload.slice(dot + 1))
+  if (!id || exp < Math.floor(Date.now() / 1000)) return null
+  return env.DB.prepare('SELECT id, username FROM staff WHERE id = ?').bind(id).first<{ id: string; username: string }>()
+}
+
 export async function handleAuth(request: Request, env: AuthEnv, path: string): Promise<Response | null> {
   if (!path.startsWith('/api/auth/')) return null
   const origin = originOf(request)
   const https = secure(origin)
+
+  if (request.method === 'POST' && path === '/api/auth/staff') {
+    if (!env.AUTH_SECRET) return json({ error: 'unconfigured' }, 503)
+    let body: { username?: unknown; password?: unknown }
+    try {
+      body = (await request.json()) as { username?: unknown; password?: unknown }
+    } catch {
+      return json({ error: 'bad_login' }, 400)
+    }
+    const username = typeof body.username === 'string' ? body.username.trim().toLowerCase() : ''
+    const password = typeof body.password === 'string' ? body.password : ''
+    if (!username || username.length > 80 || !password || password.length > 200) return json({ error: 'bad_login' }, 401)
+    const row = await env.DB.prepare('SELECT id, password_hash, salt FROM staff WHERE username = ?').bind(username).first<{ id: string; password_hash: string; salt: string }>()
+    if (!row) return json({ error: 'bad_login' }, 401)
+    const hash = await passwordHash(password, base64ToBytes(row.salt))
+    if (!same(hash, row.password_hash)) return json({ error: 'bad_login' }, 401)
+    const exp = Math.floor(Date.now() / 1000) + SESSION_SECONDS
+    const token = await seal(env.AUTH_SECRET, `${row.id}.${exp}`)
+    return json({ username }, 200, [cookie(STAFF, token, SESSION_SECONDS, https)])
+  }
+
+  if (request.method === 'GET' && path === '/api/auth/staff') {
+    const staff = await staffFromRequest(env, request)
+    return staff ? json({ username: staff.username }) : json({ error: 'signed_out' }, 401)
+  }
+
+  if (request.method === 'POST' && path === '/api/auth/staff/logout') {
+    return json({ ok: true }, 200, [cookie(STAFF, '', 0, https)])
+  }
 
   if (request.method === 'GET' && path === '/api/auth/me') {
     const account = await accountFromSession(env, request)

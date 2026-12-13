@@ -258,7 +258,7 @@
     "login": {
       "title": "Kabinetga kirish",
       "subtitle": "Joy xodimlari uchun",
-      "email": "Email",
+      "email": "Login",
       "password": "Parol",
       "show": "Parolni koʻrsatish",
       "hide": "Parolni yashirish",
@@ -266,7 +266,7 @@
       "forgotHint": "Parolni tiklash uchun joy administratoriga murojaat qiling.",
       "submit": "Kirish",
       "note": "Roʻyxatdan oʻtish yoʻq. Kirish maʼlumotlarini joy administratori beradi.",
-      "error": "Email yoki parol notoʻgʻri.",
+      "error": "Login yoki parol notoʻgʻri.",
       "noProfile": "Bu hisob hech qaysi joyga biriktirilmagan.",
       "soon": "Tez orada",
       "myid": "MyID orqali davom etish",
@@ -1041,7 +1041,8 @@
       "voice": "Aytish uchun ushlab turing",
       "published": "Joylandi.",
       "missing": "Bu QR joyga tegishli emas.",
-      "placeholder": "Bir necha soʻz"
+      "placeholder": "Bir necha soʻz",
+      "follow": "Yana nima, basseyn, xona yoki narx?"
     }
   }
 }

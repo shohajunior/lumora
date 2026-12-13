@@ -258,7 +258,7 @@
     "login": {
       "title": "Sign in",
       "subtitle": "For venue staff",
-      "email": "Email",
+      "email": "Login",
       "password": "Password",
       "show": "Show password",
       "hide": "Hide password",
@@ -266,7 +266,7 @@
       "forgotHint": "To reset your password, contact the venue administrator.",
       "submit": "Sign in",
       "note": "There is no sign-up. The venue administrator gives you your login.",
-      "error": "Wrong email or password.",
+      "error": "Wrong login or password.",
       "noProfile": "This account is not linked to any venue.",
       "soon": "Coming soon",
       "myid": "Continue with MyID",
@@ -1041,7 +1041,8 @@
       "voice": "Hold to talk",
       "published": "Published.",
       "missing": "This QR does not match a place.",
-      "placeholder": "A few words"
+      "placeholder": "A few words",
+      "follow": "What else, the pool, the room, or the price?"
     }
   }
 }

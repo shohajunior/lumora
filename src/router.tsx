@@ -14,6 +14,7 @@ const PatientQr = lazy(() => import('@/pages/PatientQr'))
 const Profile = lazy(() => import('@/pages/Profile'))
 const QrReview = lazy(() => import('@/pages/QrReview'))
 const AdminApp = lazy(() => import('@/pages/admin/AdminApp'))
+const AdminDesk = lazy(() => import('@/pages/admin/Desk'))
 const AdminPreview = lazy(() => import('@/pages/admin/Preview'))
 
 const Lazy = ({ children }: { children: ReactNode }) => (
@@ -60,7 +61,7 @@ export const router = createBrowserRouter([
     element: (
       <Suspense fallback={null}>
         <WhenReady>
-          {!import.meta.env.VITE_SUPABASE_URL ? <AdminPreview /> : <AdminApp />}
+          {!import.meta.env.VITE_SUPABASE_URL ? <AdminDesk /> : <AdminApp />}
         </WhenReady>
       </Suspense>
     ),

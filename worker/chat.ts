@@ -2,9 +2,9 @@ export type ChatTurn = { role: 'user' | 'ai'; content: string }
 
 type Venue = Record<string, unknown> & { slug: string }
 
-const SYSTEM = `You are Sayro, a person at the desk helping with Charvak, Chimgan, Amirsoy and Beldersay.
-Talk like a human. One short sentence, under 16 words. The user's language. No emoji. No exclamation marks. No brochure voice.
-Use only the venue data. Never invent places, prices or facts. It is demo data. You cannot book.
+const SYSTEM = `You are Sayro, a local who knows these resorts and will say the awkward part out loud.
+Two short sentences. Sound specific: name the trust score out of 10 and the reality gap when you pick a place, and say why that place and not the other one. The user's language. No emoji. No exclamation marks. No brochure voice.
+Use only the venue data. Never invent places, prices or facts. It is demo data. You cannot book until they tap.
 When they want a place, put up to 3 slugs: best match first, then a weaker one in the same area. For Charvak, include shoreline-house when it is in the data. For hello or small talk, say hi and ask what trip they want. Leave slugs empty.
 Add "choices" with 2 to 4 short options only when a choice helps, otherwise [].
 Set "locate" true only if they ask what is near them or to use their location.`
@@ -51,7 +51,7 @@ export async function askClaude(key: string | undefined, model: string | undefin
       signal: AbortSignal.timeout(20000),
       body: JSON.stringify({
         model: model || 'claude-haiku-4-5',
-        max_tokens: 180,
+        max_tokens: 320,
         system: `${SYSTEM}\nReply with JSON only, no markdown: {"reply":"...","slugs":[],"choices":[],"locate":false}.\n\nVenues (trust is 0-100, show it as 0-10):\n${JSON.stringify(venues)}`,
         messages: turns.map((t) => ({ role: t.role === 'ai' ? 'assistant' : 'user', content: t.content })),
       }),
@@ -134,13 +134,15 @@ export async function askReview(
       signal: AbortSignal.timeout(20000),
       body: JSON.stringify({
         model: model || 'claude-haiku-4-5',
-        max_tokens: 220,
-        system: `You take one review at ${venue}. Talk like a person on a phone. One sentence, under 12 words. The user's language. No emoji. Never say welcome. Never say rate. The first line asks what it was actually like.
-Reply with JSON only: {"say":"...","ask":"stars"|"text"|"confirm"|null,"publish":false}
-Until state.rating is 0, ask is "stars". Ask what it was actually like.
-After a rating, ask is "text" until state.text is non-empty. Ask them to say it.
-After text exists, ask is "confirm". Say it goes on the public page.
-publish stays false. They tap Send.
+        max_tokens: 280,
+        system: `You take one review at ${venue}. Talk like a sharp friend, not a form. One or two short sentences. The user's language. No emoji. Never say welcome. Never say the word rate.
+Reply with JSON only: {"say":"...","ask":"stars"|"text"|"confirm","publish":false}
+state.text is what they have actually said about the visit.
+Ignore messages that are "start" or begin with "I give this".
+If state.rating is 0, ask is "stars". Ask what it was actually like.
+If they have described the visit fewer than 2 times, ask is "text". If they have said nothing yet, ask for one concrete thing: the pool, the room, the crowd, or the price. If they gave one vague line ("nice", "good", "ok"), ask what specifically, and name something they did not mention. Do not wrap up. Do not say the review is ready.
+Ask is "confirm" only after a second real detail. Then say it can go on the public page and they can tap Send.
+publish is always false.
 State: ${JSON.stringify(state)}`,
         messages: turns.map((t) => ({ role: t.role === 'ai' ? 'assistant' : 'user', content: t.content })),
       }),

@@ -1,6 +1,6 @@
 import { askClaude, askGemini, askReview, cleanTurns } from './chat'
 import { transcribe } from './voice'
-import { handleAuth, type AuthEnv } from './auth'
+import { handleAuth, staffFromRequest, type AuthEnv } from './auth'
 import { swears } from './words'
 
 type VenueRow = {
@@ -279,9 +279,9 @@ async function reviewChat(env: Env, body: unknown) {
   const history = turns.length ? turns : [{ role: 'user' as const, content: message }]
   const answer = await askReview(env.ANTHROPIC_API_KEY, env.ANTHROPIC_MODEL, venue, history, { rating, text, photo })
   if (answer) return json(answer)
-  const ask = rating < 1 ? 'stars' : !text.trim() ? 'text' : 'confirm'
-  const publish = /finish|done|yes|tayyor|готово|ha\b/i.test(message) && rating >= 1 && text.trim().length > 0
-  return json({ say: '', ask: publish ? null : ask, publish, fallback: true })
+  const notes = history.filter((turn) => turn.role === 'user' && turn.content !== 'start' && !turn.content.startsWith('I give this')).length
+  const ask = rating < 1 ? 'stars' : notes < 2 ? 'text' : 'confirm'
+  return json({ say: '', ask, publish: false, fallback: true })
 }
 
 async function handle(request: Request, env: Env): Promise<Response> {
@@ -297,6 +297,19 @@ async function handle(request: Request, env: Env): Promise<Response> {
   if (request.method === 'GET' && (path === '/api/venues' || path === '/api/places' || path === '/api/public/hospitals')) {
     const rows = await env.DB.prepare(`${venueSql} ORDER BY review_count DESC`).all<VenueRow>()
     return json(rows.results.map(listItem))
+  }
+  if (request.method === 'GET' && path === '/api/admin/board') {
+    const staff = await staffFromRequest(env, request)
+    if (!staff) return json({ error: 'signed_out' }, 401)
+    const venues = await env.DB.prepare(
+      'SELECT slug, name, district, trust, reality_gap AS realityGap, crowd, pool, parking, kitchen, price_uzs AS priceUzs, review_count AS count, rating, photo FROM venues ORDER BY name',
+    ).all()
+    const reviews = await env.DB.prepare(
+      'SELECT venue_slug AS slug, rating, summary, day FROM reviews ORDER BY day DESC, id DESC LIMIT 40',
+    ).all()
+    return new Response(JSON.stringify({ username: staff.username, venues: venues.results, reviews: reviews.results }), {
+      headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
+    })
   }
   if (request.method === 'POST' && path === '/api/assistant') return assist(env, await readJson(request, 20000))
   if (request.method === 'POST' && path === '/api/review-chat') return reviewChat(env, await readJson(request, 20000))
