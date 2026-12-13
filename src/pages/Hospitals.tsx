@@ -176,7 +176,7 @@ export function HospitalCard({ h, preview = false }: { h: HospitalItem; preview?
             </span>
             {typeof h.trust === 'number' && typeof h.realityGap === 'number' && (
               <span style={{ fontSize: 14, fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>
-                Trust {(h.trust / 10).toFixed(1)}/10 · Gap {h.realityGap}%
+                {t('w.trust')} {(h.trust / 10).toFixed(1)}/10 · {t('w.gap')} {h.realityGap}%
               </span>
             )}
           </div>

@@ -634,7 +634,7 @@
       "pricing": "Pricing",
       "find": "Find a place",
       "connect": "For venues",
-      "login": "Staff sign in",
+      "login": "Venue sign in",
       "terms": "Terms of use",
       "signIn": "Sign in"
     },
@@ -811,12 +811,12 @@
     },
     "review": {
       "title": "Leave feedback",
-      "pick": "Doctor or place",
+      "pick": "Place or staff member",
       "go": "Write feedback",
-      "doctor": "Doctor",
+      "doctor": "Staff member",
       "place": "Place",
       "gateTitle": "Without a QR code, feedback is verified with MyID",
-      "gateBody": "This tells us it is one real person, not a manipulation. Your name is not stored and is never shown.",
+      "gateBody": "This tells us it is one real person, not a manipulation. Your name is not stored and is never shown on the venue page.",
       "myid": "Sign in with MyID",
       "soon": "Soon",
       "demo": "Demo: continue without MyID"
@@ -826,18 +826,18 @@
       "lead": "Sayro keeps growing.",
       "badge": "Soon",
       "app": "Mobile app",
-      "appBody": "An app for iOS and Android: feedback in one tap, notifications when the doctor replies and when your thanks arrive.",
-      "verify": "Verified visit: DMED and MyID",
-      "verifyBody": "Optional: MyID confirms you are a real, single person, DMED confirms you visited this doctor. We only get “yes/no” and never store your name.",
-      "oneid": "DMED, MyID and OneID for staff",
-      "oneidBody": "Doctors, the head doctor and the moderator sign in without a password through DMED or MyID. The role is picked up automatically."
+      "appBody": "An app for iOS and Android: feedback in one tap, notifications when the venue replies and when your thanks arrive.",
+      "verify": "Verified visit: MyID",
+      "verifyBody": "Optional: MyID confirms you are a real, single person. We only get \"yes/no\" and never store your name.",
+      "oneid": "OneID for venue staff",
+      "oneidBody": "Venue owners, managers and moderators sign in without a password through OneID. The role is picked up automatically."
     },
     "app": {
       "title": "The Sayro app: even easier",
       "lead": "Everything is faster and more convenient in the app than in the browser.",
       "b1": "Feedback in one tap, QR scanner built in",
       "b2": "Voice message with a single button",
-      "b3": "Notifications when the doctor replies and when your thanks arrive",
+      "b3": "Notifications when the venue replies and when your thanks arrive",
       "b4": "Visit history, and feedback from home too",
       "b5": "MyID verification — your feedback carries more weight",
       "apple": "Download on the",
@@ -853,7 +853,9 @@
       "rules": "Review Rules",
       "updated": "Updated",
       "contents": "Contents"
-    }
+    },
+    "trust": "Trust",
+    "gap": "Gap"
   },
   "v": {
     "demo": "Demo data",
