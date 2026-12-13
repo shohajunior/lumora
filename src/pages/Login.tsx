@@ -68,10 +68,11 @@ function Stack({ children, onSubmit }: { children: ReactNode; onSubmit?: (e: For
 }
 
 function diagonal(w: number, h: number) {
-  const y0 = h - 40
-  const y1 = 150
-  const at = (t: number, bump: number) => y0 + (y1 - y0) * t + bump
-  return `M 0 ${y0} C ${w * 0.22} ${at(0.18, 22)}, ${w * 0.4} ${at(0.36, -24)}, ${w * 0.58} ${at(0.52, 16)} S ${w * 0.8} ${at(0.76, -18)}, ${w} ${y1}`
+  const y0 = h * 0.7
+  const y1 = h * 0.34
+  const low = h * 0.82
+  const high = h * 0.46
+  return `M 0 ${y0} C ${w * 0.14} ${low}, ${w * 0.28} ${high}, ${w * 0.4} ${y0 - h * 0.06} C ${w * 0.52} ${low - h * 0.04}, ${w * 0.66} ${high - h * 0.08}, ${w * 0.78} ${y0 - h * 0.18} C ${w * 0.88} ${high}, ${w * 0.95} ${y1 + h * 0.05}, ${w} ${y1}`
 }
 
 function BeeTrail() {
