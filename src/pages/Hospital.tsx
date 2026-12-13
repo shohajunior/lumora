@@ -159,7 +159,7 @@ export default function Hospital() {
                 {[localizeName(h.city), localizeName(h.district)].filter(Boolean).join(', ')}
               </span>
               {typeof data.trust === 'number' && typeof data.realityGap === 'number' && (
-                <span style={{ fontSize: 15, fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>Trust {data.trust} · Gap {data.realityGap}</span>
+                <span style={{ fontSize: 15, fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{t('w.trust')} {data.trust} · {t('w.gap')} {data.realityGap}%</span>
               )}
             </div>
             <div style={{ flex: '0 1 auto', display: 'flex', alignItems: 'flex-end', gap: 16 }}>

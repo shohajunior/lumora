@@ -333,7 +333,7 @@ export default function Landing() {
               <img src={p.photo} alt="" />
               <span style={{ display: 'flex', flexDirection: 'column', gap: 2, padding: '4px 14px 14px' }}>
                 <span style={{ fontSize: 16, fontWeight: 700 }}>{p.name}</span>
-                <span style={{ fontSize: 14, color: C.muted }}>{p.district} · Trust {(p.trust / 10).toFixed(1)}</span>
+                <span style={{ fontSize: 14, color: C.muted }}>{p.district} · {t('w.trust')} {(p.trust / 10).toFixed(1)}</span>
               </span>
             </Link>
           ))}

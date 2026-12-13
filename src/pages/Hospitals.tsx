@@ -164,7 +164,7 @@ export function HospitalCard({ h, preview = false }: { h: HospitalItem; preview?
               {[localizeName(h.city), localizeName(h.district)].filter(Boolean).join(', ')}
             </span>
             {typeof h.trust === 'number' && typeof h.realityGap === 'number' && (
-              <span style={{ fontSize: 14, fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>Trust {h.trust} · Gap {h.realityGap}</span>
+              <span style={{ fontSize: 14, fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>{t('w.trust')} {h.trust} · {t('w.gap')} {h.realityGap}%</span>
             )}
           </div>
           {!preview && <ChevronRight size={20} strokeWidth={1.75} color={C.muted} aria-hidden style={{ flex: 'none' }} />}

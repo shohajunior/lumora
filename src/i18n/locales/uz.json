@@ -629,7 +629,7 @@
       "pricing": "Tariflar",
       "find": "Joy topish",
       "connect": "Mehmonxonalar uchun",
-      "login": "Kabinetga kirish",
+      "login": "Joy kabineti",
       "terms": "Foydalanish shartlari",
       "signIn": "Kirish"
     },
@@ -797,12 +797,12 @@
     },
     "review": {
       "title": "Fikr qoldirish",
-      "pick": "Shifokor yoki joy",
+      "pick": "Joy yoki xodim",
       "go": "Fikr yozish",
-      "doctor": "Shifokor",
+      "doctor": "Xodim",
       "place": "Joy",
       "gateTitle": "QR-kodsiz fikr MyID orqali tasdiqlanadi",
-      "gateBody": "Bu fikringiz bir kishidan bir marta ekanini bildiradi. Ismingiz saqlanmaydi, shifokorga koʻrinmaydi.",
+      "gateBody": "Bu fikringiz bir kishidan bir marta ekanini bildiradi. Ismingiz saqlanmaydi va joy sahifasida hech qachon koʻrinmaydi.",
       "myid": "MyID orqali kirish",
       "soon": "Tez orada",
       "demo": "Demo: MyIDsiz davom etish"
@@ -812,18 +812,18 @@
       "lead": "Sayro oʻsishda davom etadi.",
       "badge": "Tez orada",
       "app": "Mobil ilova",
-      "appBody": "iOS va Android uchun ilova: fikr bir bosishda, shifokor javobi va «rahmat» haqida bildirishnoma.",
-      "verify": "Tasdiqlangan tashrif: DMED va MyID",
-      "verifyBody": "Ixtiyoriy: MyID — siz haqiqiy va yagona odamsiz, DMED — siz shu shifokorda boʻlgansiz. Biz faqat «ha/yoʻq» olamiz, ismingizni saqlamaymiz.",
-      "oneid": "Xodimlar uchun DMED, MyID va OneID",
-      "oneidBody": "Shifokorlar, bosh shifokor va moderator parolsiz, DMED yoki MyID orqali kiradi. Rol avtomatik olinadi."
+      "appBody": "iOS va Android uchun ilova: fikr bir bosishda, joy javobi va «rahmat» haqida bildirishnoma.",
+      "verify": "Tasdiqlangan tashrif: MyID",
+      "verifyBody": "Ixtiyoriy: MyID — siz haqiqiy va yagona odamsiz. Biz faqat «ha/yoʻq» olamiz, ismingizni saqlamaymiz.",
+      "oneid": "Joy xodimlari uchun OneID",
+      "oneidBody": "Joy egalari, menejerlar va moderatorlar parolsiz, OneID orqali kiradi. Rol avtomatik olinadi."
     },
     "app": {
       "title": "Sayro ilovasi: yanada oson",
       "lead": "Telefondagi ilovada hammasi tezroq va qulayroq.",
       "b1": "Fikr bir bosishda, QR-skaner ichida",
       "b2": "Ovozli xabar bitta tugma bilan",
-      "b3": "Shifokor javobi va «rahmat» haqida bildirishnoma",
+      "b3": "Joy javobi va «rahmat» haqida bildirishnoma",
       "b4": "Tashriflaringiz tarixi, uydan ham fikr qoldirish",
       "b5": "MyID orqali tasdiqlash — fikringiz koʻproq vaznga ega",
       "apple": "Yuklab oling:",
@@ -839,6 +839,8 @@
       "rules": "Fikr qoidalari",
       "updated": "Yangilangan",
       "contents": "Mundarija"
-    }
+    },
+    "trust": "Ishonch",
+    "gap": "Farq"
   }
 }

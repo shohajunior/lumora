@@ -33,6 +33,23 @@ const RU: Record<string, string> = {
   stomatolog: 'Стоматолог',
   jarroh: 'Хирург',
   terapevt: 'Терапевт',
+  // Sayro demo areas (Tashkent region)
+  bostanliq: 'Бостанлык',
+  charvak: 'Чарвак',
+  chimgan: 'Чимган',
+  amirsoy: 'Амирсой',
+  beldersay: 'Белдерсай',
+  bogustan: 'Богустан',
+}
+
+/** Uzbek Latin spellings for the demo areas the seed data uses in English. */
+const UZ: Record<string, string> = {
+  bostanliq: 'Boʻstonliq',
+  charvak: 'Chorvoq',
+  chimgan: 'Chimyon',
+  amirsoy: 'Amirsoy',
+  beldersay: 'Beldersoy',
+  bogustan: 'Bogʻiston',
 }
 
 const EN: Record<string, string> = {
@@ -69,9 +86,10 @@ const EN: Record<string, string> = {
 
 export function localizeName(value: string | null | undefined, lang: Lang = i18n.language as Lang): string {
   const text = (value ?? '').trim()
-  if (!text || lang === 'uz') return text
-  const dict = lang === 'ru' ? RU : EN
+  if (!text) return text
   const key = text.toLowerCase().replace(/[‘’ʼ']/g, 'ʻ')
+  if (lang === 'uz') return UZ[key] ?? text
+  const dict = lang === 'ru' ? RU : EN
   const ward = /^(\d+)-palata$/i.exec(text)
   if (ward) return lang === 'ru' ? `Палата ${ward[1]}` : `Ward ${ward[1]}`
   return dict[key] ?? dict[text.toLowerCase()] ?? text
