@@ -458,6 +458,34 @@ textarea.composer-field:focus-visible { box-shadow: none; border-color: transpar
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
 }
 
+.login-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.login-sky svg { width: 100%; height: 100%; display: block; }
+.login-dash {
+  fill: none;
+  stroke: #FDCC0D;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 10 14;
+}
+.login-bee-rock {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: login-bee-rock 1.6s ease-in-out infinite;
+}
+@keyframes login-bee-rock {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(10deg); }
+}
+@media (max-width: 860px), (max-height: 680px) {
+  .login-sky { display: none; }
+}
+
 /* Horizontal photo strips: keep the swipe, hide the scrollbar chrome. */
 .hscroll { scrollbar-width: none; -ms-overflow-style: none; }
 .hscroll::-webkit-scrollbar { display: none; }

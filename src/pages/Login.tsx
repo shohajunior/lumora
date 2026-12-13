@@ -66,6 +66,42 @@ function Stack({ children, onSubmit }: { children: ReactNode; onSubmit?: (e: For
   )
 }
 
+const trail =
+  'M 210 260 C 140 150 400 78 720 78 C 1040 78 1300 150 1230 260 C 1320 400 1320 520 1230 660 C 1300 770 1040 822 720 822 C 400 822 140 770 210 660 C 120 520 120 400 210 260 Z'
+
+function BeeTrail() {
+  const [still, setStill] = useState(false)
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const sync = () => setStill(mq.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
+  }, [])
+
+  return (
+    <div className="login-sky" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <path className="login-dash" d={trail} />
+        <path id="login-trail" d={trail} fill="none" />
+        {still ? (
+          <image href="/logo-mark.png" x="692" y="46" width="56" height="60" />
+        ) : (
+          <g>
+            <animateMotion dur="22s" repeatCount="indefinite" rotate="0" calcMode="linear">
+              <mpath href="#login-trail" />
+            </animateMotion>
+            <g className="login-bee-rock">
+              <image href="/logo-mark.png" x="-28" y="-34" width="56" height="60" />
+            </g>
+          </g>
+        )}
+      </svg>
+    </div>
+  )
+}
+
 function Divider({ text }: { text: string }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 12, color: muted, fontSize: 13 }}>
@@ -144,7 +180,9 @@ export default function Login() {
         </a>
         <AdminLang />
       </header>
-      <main style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px 20px 72px' }}>
+      <main style={{ position: 'relative', flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px 20px 72px' }}>
+        <BeeTrail />
+        <div style={{ position: 'relative', zIndex: 1, width: '100%', maxWidth: 380, display: 'flex', justifyContent: 'center' }}>
         {!staff ? (
           <Stack>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -257,6 +295,7 @@ export default function Login() {
             <span style={{ fontSize: 13, color: muted, lineHeight: 1.45 }}>{t('a.login.note')}</span>
           </Stack>
         )}
+        </div>
       </main>
     </div>
   )
