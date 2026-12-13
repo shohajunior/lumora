@@ -8,6 +8,7 @@ import { SkeletonText } from '@/components/SkeletonText'
 import { C, Empty, glass } from '@/features/admin/ui'
 import { demoPlace } from '@/features/sayro/demo'
 import { AdVsToday, Amenities, CrowdPill, DemoBadge, PriceLine, ReviewBadges, StatusChips, TrustGap } from '@/features/sayro/live'
+import { WeatherChip } from '@/features/sayro/WeatherChip'
 import type { Crowd, Photo, StatusChipData } from '../../shared/places'
 import { Stars } from './Hospitals'
 import { ReviewFromHome, type ReviewTarget } from './ReviewFromHome'
@@ -241,6 +242,7 @@ export default function Hospital() {
             {typeof data.priceFrom === 'number' && typeof data.priceTo === 'number' && (
               <PriceLine from={data.priceFrom} to={data.priceTo} />
             )}
+            <WeatherChip lat={data.lat} lng={data.lng} />
           </div>
           {typeof data.trust === 'number' && typeof data.realityGap === 'number' && (
             <TrustGap trust={data.trust} gap={data.realityGap} />

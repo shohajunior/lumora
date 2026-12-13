@@ -939,6 +939,20 @@
       "beach": "Sohil",
       "value": "Narx",
       "photos": "Suratlar"
+    },
+    "weather": {
+      "title": "Hozirgi ob-havo",
+      "loading": "Ob-havo yuklanmoqda",
+      "error": "Ob-havo hozircha mavjud emas",
+      "credit": "Ob-havo: Open-Meteo (bepul, kalitsiz)",
+      "clear": "Ochiq",
+      "partly": "Qisman bulutli",
+      "cloudy": "Bulutli",
+      "fog": "Tuman",
+      "rain": "Yomgʻir",
+      "snow": "Qor",
+      "storm": "Boʻron",
+      "wind": "Shamol"
     }
   }
 }
