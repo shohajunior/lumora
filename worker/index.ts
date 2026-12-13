@@ -1,4 +1,5 @@
-import { askGemini, cleanTurns } from './chat'
+import { askClaude, askGemini, cleanTurns } from './chat'
+import { transcribe } from './voice'
 import { handleAuth, type AuthEnv } from './auth'
 
 type VenueRow = {
@@ -29,6 +30,9 @@ type Summary = { praised: string[]; complaints: string[]; overall: string }
 export interface Env extends AuthEnv {
   GEMINI_API_KEY?: string
   GEMINI_MODEL?: string
+  ANTHROPIC_API_KEY?: string
+  ANTHROPIC_MODEL?: string
+  VOICELAB_API_KEY?: string
   ASSETS: Fetcher
 }
 
@@ -239,7 +243,20 @@ async function assist(env: Env, body: unknown) {
   const rows = (await db.prepare(`${venueSql} ORDER BY trust DESC`).all<VenueRow>()).results
 
   const turns = cleanTurns(rec?.messages)
-  const answer = await askGemini(env.GEMINI_API_KEY, env.GEMINI_MODEL, turns.length ? turns : [{ role: 'user', content: message }], rows)
+  const history = turns.length ? turns : [{ role: 'user' as const, content: message }]
+  const brief = rows.map((row) => ({
+    slug: row.slug,
+    name: row.name,
+    district: row.district,
+    trust: row.trust,
+    realityGap: row.reality_gap,
+    pool: row.pool,
+    crowd: row.crowd,
+    priceUzs: row.price_uzs,
+  }))
+  const answer =
+    (await askClaude(env.ANTHROPIC_API_KEY, env.ANTHROPIC_MODEL, history, brief)) ??
+    (await askGemini(env.GEMINI_API_KEY, env.GEMINI_MODEL, history, brief))
   if (answer) {
     const picked = answer.slugs.flatMap((slug) => rows.filter((row) => row.slug === slug))
     return json({ reply: answer.reply, venues: picked.map(listItem), ai: true })
@@ -280,6 +297,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
     return json(rows.results.map(listItem))
   }
   if (request.method === 'POST' && path === '/api/assistant') return assist(env, await readJson(request, 20000))
+  if (request.method === 'POST' && path === '/api/stt') return transcribe(env.VOICELAB_API_KEY, request)
 
   const booking = /^\/api\/bookings\/([^/]+)$/.exec(path)
   if (request.method === 'GET' && booking) {

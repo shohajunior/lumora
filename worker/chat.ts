@@ -16,6 +16,45 @@ export function cleanTurns(value: unknown): ChatTurn[] {
     .map((t) => ({ role: t.role, content: t.content.slice(0, 500) }))
 }
 
+function parseAnswer(raw: string) {
+  const cleaned = raw.trim().replace(/^```json\s*/i, '').replace(/```$/, '').trim()
+  const out = JSON.parse(cleaned) as { reply?: unknown; slugs?: unknown }
+  if (typeof out.reply !== 'string' || !out.reply.trim()) return null
+  return { reply: out.reply.trim(), slugs: Array.isArray(out.slugs) ? out.slugs.filter((s): s is string => typeof s === 'string').slice(0, 3) : [] }
+}
+
+/** Returns null when there is no key or the model fails, so the caller can fall back. */
+export async function askClaude(key: string | undefined, model: string | undefined, turns: ChatTurn[], venues: Venue[]) {
+  if (!key) return null
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-api-key': key,
+        'anthropic-version': '2023-06-01',
+      },
+      signal: AbortSignal.timeout(20000),
+      body: JSON.stringify({
+        model: model || 'claude-haiku-4-5',
+        max_tokens: 500,
+        system: `${SYSTEM}\nReply with JSON only, no markdown: {"reply":"...","slugs":["venue-slug"]}.\n\nVenues (trust is 0-100, show it as 0-10):\n${JSON.stringify(venues)}`,
+        messages: turns.map((t) => ({ role: t.role === 'ai' ? 'assistant' : 'user', content: t.content })),
+      }),
+    })
+    if (!res.ok) {
+      console.error(JSON.stringify({ message: 'claude failed', status: res.status }))
+      return null
+    }
+    const data = (await res.json()) as { content?: { type?: string; text?: string }[] }
+    const text = data.content?.map((part) => part.text ?? '').join('') ?? ''
+    return parseAnswer(text)
+  } catch (error) {
+    console.error(JSON.stringify({ message: 'claude failed', error: error instanceof Error ? error.message : String(error) }))
+    return null
+  }
+}
+
 /** Returns null when there is no key or the model fails, so the caller can fall back to plain search. */
 export async function askGemini(key: string | undefined, model: string | undefined, turns: ChatTurn[], venues: Venue[]) {
   if (!key) return null
@@ -42,9 +81,7 @@ export async function askGemini(key: string | undefined, model: string | undefin
       return null
     }
     const data = (await res.json()) as { candidates?: { content?: { parts?: { text?: string }[] } }[] }
-    const out = JSON.parse(data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? '') as { reply?: unknown; slugs?: unknown }
-    if (typeof out.reply !== 'string' || !out.reply.trim()) return null
-    return { reply: out.reply.trim(), slugs: Array.isArray(out.slugs) ? out.slugs.filter((s): s is string => typeof s === 'string').slice(0, 3) : [] }
+    return parseAnswer(data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? '')
   } catch (error) {
     console.error(JSON.stringify({ message: 'gemini failed', error: error instanceof Error ? error.message : String(error) }))
     return null
