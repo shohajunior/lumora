@@ -1,8 +1,9 @@
-import { useEffect, useState, type ReactNode } from 'react'
-import { ArrowUp, ChevronDown, GitCompare, MapPin, Waves, X } from 'lucide-react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { ArrowUp, ChevronDown, GitCompare, MapPin, Mic, Waves, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { FONT } from '@/features/admin/ui'
+import { useVoiceRecorder } from '@/features/patient/useVoiceRecorder'
 
 const HELLO_HOUR = new Date().getHours()
 const LETTERS = ['A', 'B', 'C', 'D']
@@ -23,8 +24,10 @@ function Bee() {
 }
 
 export function AskDock({ name }: { name: string }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [open, setOpen] = useState(false)
+  const holding = useRef(false)
+  const voice = useVoiceRecorder()
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
   const [lines, setLines] = useState<Line[]>([])
@@ -50,9 +53,9 @@ export function AskDock({ name }: { name: string }) {
     }
   }, [busy, t])
 
-  async function send(message: string) {
+  async function send(message: string, force = false) {
     const content = message.trim()
-    if (!content || busy) return
+    if (!content || (busy && !force)) return
     const history = [...lines, { role: 'user' as const, content }]
     setLines(history)
     setText('')
@@ -77,6 +80,35 @@ export function AskDock({ name }: { name: string }) {
       setLines((cur) => [...cur, { role: 'ai', content: t('pitch.dock.fail') }])
     }
     setBusy(false)
+  }
+
+  async function pressMic(e: React.PointerEvent<HTMLButtonElement>) {
+    if (text.trim() || busy) return
+    e.preventDefault()
+    holding.current = true
+    try { e.currentTarget.setPointerCapture(e.pointerId) } catch { /* pointerup still lands */ }
+    await voice.start()
+    if (!holding.current) voice.cancel()
+  }
+
+  async function releaseMic() {
+    if (!holding.current) return
+    holding.current = false
+    if (voice.state !== 'recording') return
+    const blob = await voice.stop()
+    if (!blob) return
+    const form = new FormData()
+    form.append('audio', blob, 'voice.webm')
+    form.append('lang', i18n.language.slice(0, 2))
+    setBusy(true)
+    try {
+      const res = await fetch('/api/stt', { method: 'POST', body: form })
+      const data = (await res.json()) as { text?: string }
+      if (data.text) await send(data.text, true)
+      else setBusy(false)
+    } catch {
+      setBusy(false)
+    }
   }
 
   async function allowLocation(index: number) {
@@ -179,10 +211,21 @@ export function AskDock({ name }: { name: string }) {
               </div>
             )}
           </div>
-          <form className="ask-box" onSubmit={(e) => { e.preventDefault(); void send(text) }} style={{ display: 'flex', gap: 8, alignItems: 'center', margin: 12, padding: '6px 6px 6px 14px', border: '1px solid #E4E4E4', borderRadius: 16, background: '#fff' }}>
-            <input value={text} onChange={(e) => setText(e.target.value)} placeholder={t('pitch.dock.placeholder')} style={{ flex: 1, height: 40, border: 0, outline: 'none', background: 'transparent', font: 'inherit', fontSize: 15, boxShadow: 'none' }} />
-            <button type="submit" disabled={busy || !text.trim()} aria-label={t('pitch.dock.send')} style={{ width: 40, height: 40, border: 0, borderRadius: 999, background: text.trim() ? '#111' : '#F2F2F2', color: text.trim() ? '#fff' : '#111', display: 'grid', placeItems: 'center', cursor: 'pointer' }}>
-              <ArrowUp size={18} strokeWidth={2.4} />
+          <form className="ask-bar" onSubmit={(e) => { e.preventDefault(); void send(text) }} style={{ position: 'relative', display: 'flex', height: 52, alignItems: 'center', margin: 12, borderRadius: 999, background: '#fff', border: '1px solid #E6E6E6' }}>
+            <span aria-hidden style={{ width: 34, height: 34, marginLeft: 8, borderRadius: 999, background: '#FDCC0D', display: 'grid', placeItems: 'center', flex: 'none' }}><Bee /></span>
+            <input value={text} onChange={(e) => setText(e.target.value)} placeholder={t('pitch.dock.placeholder')} aria-label={t('pitch.dock.placeholder')} style={{ flex: 1, minWidth: 0, height: 40, marginLeft: 10, border: 0, outline: 'none', background: 'transparent', font: 'inherit', fontSize: 15 }} />
+            <button
+              type="button"
+              disabled={busy && voice.state !== 'recording'}
+              aria-label={text.trim() ? t('pitch.dock.send') : t('pitch.qr.record')}
+              onClick={() => { if (text.trim()) void send(text) }}
+              onPointerDown={(e) => void pressMic(e)}
+              onPointerUp={() => void releaseMic()}
+              onPointerCancel={() => void releaseMic()}
+              onContextMenu={(e) => e.preventDefault()}
+              style={{ width: 38, height: 38, marginRight: 7, border: 0, borderRadius: 999, background: voice.state === 'recording' ? '#111' : '#FDCC0D', color: voice.state === 'recording' ? '#fff' : '#111', display: 'grid', placeItems: 'center', cursor: 'pointer', flex: 'none', touchAction: 'none' }}
+            >
+              {text.trim() ? <ArrowUp size={18} strokeWidth={2.4} /> : <Mic size={16} />}
             </button>
           </form>
         </aside>

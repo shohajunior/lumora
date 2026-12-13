@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, Lock, MapPin, Mic, Send, UserRound } from 'lucide-react'
+import { ArrowRight, Check, Lock, MapPin, Mic, Send, UserRound } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
 import { LogoLockup } from '@/components/LogoLockup'
@@ -263,13 +263,6 @@ export default function QrReview() {
             {loc === 'checked' && <Check size={14} />}
           </span>
         )}
-        {voice.state === 'recording' && (
-          <div style={{ alignSelf: 'flex-start', background: '#FFF4C4', borderRadius: 18, padding: '12px 14px', display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span style={{ width: 36, height: 36, borderRadius: 999, background: '#FDCC0D', display: 'grid', placeItems: 'center' }}><Mic size={16} /></span>
-            <Wave live={voice.levels} />
-            <span style={{ fontVariantNumeric: 'tabular-nums' }}>{formatTimer(voice.elapsedMs)}</span>
-          </div>
-        )}
         {busy && ask === 'stars' && (
           <span className="typing"><i className="typing-dot" /><i className="typing-dot" /><i className="typing-dot" /></span>
         )}
@@ -279,7 +272,7 @@ export default function QrReview() {
               <span style={{ fontSize: 13, color: '#8A96AB' }}>{t('pitch.qr.verified')}</span>
               <strong style={{ fontSize: 18, fontWeight: 700, lineHeight: 1.35 }}>{name}: {text}</strong>
             </article>
-            <button type="button" disabled={busy || done} onClick={() => void publish()} style={{ height: 52, border: 0, borderRadius: 14, background: '#FDCC0D', color: '#111', fontWeight: 750, fontSize: 17, fontFamily: 'inherit' }}>{t('pitch.dock.send')}</button>
+            <SlideConfirm label={t('pitch.qr.slide')} disabled={busy || done} onConfirm={() => void publish()} />
           </>
         )}
         {done && <span style={{ fontWeight: 700 }}>{t('pitch.qr.published')}</span>}
@@ -295,28 +288,77 @@ export default function QrReview() {
         </div>
       )}
       {!done && (ask === 'text' || ask === 'confirm') && (
-        <div style={{ display: 'flex', gap: 8, padding: '12px 12px calc(12px + env(safe-area-inset-bottom))', alignItems: 'center' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: '12px 12px calc(12px + env(safe-area-inset-bottom))' }}>
           <button
             type="button"
-            aria-label={t('pitch.qr.voice')}
+            aria-label={t('pitch.qr.record')}
             onPointerDown={(e) => void pressMic(e)}
             onPointerUp={() => void releaseMic()}
             onPointerCancel={() => void releaseMic()}
             onContextMenu={(e) => e.preventDefault()}
-            style={{ width: 48, height: 48, border: 0, borderRadius: 999, background: voice.state === 'recording' ? '#111' : '#FDCC0D', color: voice.state === 'recording' ? '#fff' : '#111', display: 'grid', placeItems: 'center', flex: 'none', touchAction: 'none' }}
+            style={{ height: 52, border: 0, borderRadius: 999, background: voice.state === 'recording' ? '#FDCC0D' : '#111', color: voice.state === 'recording' ? '#111' : '#fff', font: 'inherit', fontWeight: 700, fontSize: 16, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, touchAction: 'none', cursor: 'pointer' }}
           >
             <Mic size={18} />
+            {voice.state === 'recording' ? <><Wave live={voice.levels} /> <span style={{ fontVariantNumeric: 'tabular-nums' }}>{formatTimer(voice.elapsedMs)}</span></> : t('pitch.qr.record')}
           </button>
-          <form onSubmit={(e) => { e.preventDefault(); void said(draft) }} style={{ flex: 1, display: 'flex', gap: 8, minWidth: 0 }}>
-            <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={t('pitch.qr.placeholder')} style={{ flex: 1, minWidth: 0, height: 48, borderRadius: 14, border: '1px solid #E6EAF2', padding: '0 12px', font: 'inherit' }} />
-            <button type="submit" disabled={busy || !draft.trim()} aria-label={t('pitch.dock.send')} style={{ height: 48, padding: '0 14px', border: 0, borderRadius: 14, background: draft.trim() ? '#FDCC0D' : '#F4F6FA', color: '#111', fontWeight: 750, fontFamily: 'inherit', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+          <form className="ask-bar" onSubmit={(e) => { e.preventDefault(); void said(draft) }} style={{ display: 'flex', height: 52, alignItems: 'center', borderRadius: 999, background: '#fff', border: '1px solid #E6E6E6' }}>
+            <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={t('pitch.qr.placeholder')} style={{ flex: 1, minWidth: 0, height: 40, marginLeft: 16, border: 0, outline: 'none', background: 'transparent', font: 'inherit', fontSize: 15 }} />
+            <button type="submit" disabled={busy || !draft.trim()} aria-label={t('pitch.dock.send')} style={{ width: 38, height: 38, marginRight: 7, border: 0, borderRadius: 999, background: draft.trim() ? '#FDCC0D' : '#F4F6FA', color: '#111', display: 'grid', placeItems: 'center', flex: 'none' }}>
               <Send size={16} />
-              {t('pitch.dock.send')}
             </button>
           </form>
         </div>
       )}
     </main>
+  )
+}
+
+function SlideConfirm({ label, disabled, onConfirm }: { label: string; disabled?: boolean; onConfirm: () => void }) {
+  const track = useRef<HTMLDivElement>(null)
+  const drag = useRef(false)
+  const [x, setX] = useState(0)
+  const max = () => Math.max(0, (track.current?.clientWidth ?? 0) - 56)
+
+  function at(clientX: number) {
+    const rect = track.current?.getBoundingClientRect()
+    if (!rect) return 0
+    return Math.min(Math.max(0, clientX - rect.left - 28), max())
+  }
+
+  return (
+    <div
+      ref={track}
+      style={{ position: 'relative', height: 56, borderRadius: 999, background: '#111', overflow: 'hidden', touchAction: 'none', userSelect: 'none' }}
+      onPointerDown={(e) => {
+        if (disabled) return
+        drag.current = true
+        e.currentTarget.setPointerCapture(e.pointerId)
+        setX(at(e.clientX))
+      }}
+      onPointerMove={(e) => {
+        if (!drag.current) return
+        const next = at(e.clientX)
+        setX(next)
+        if (next >= max() - 6) {
+          drag.current = false
+          setX(0)
+          onConfirm()
+        }
+      }}
+      onPointerUp={() => {
+        drag.current = false
+        setX(0)
+      }}
+      onPointerCancel={() => {
+        drag.current = false
+        setX(0)
+      }}
+    >
+      <span style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', color: '#C8C8C8', fontWeight: 650, fontSize: 15, pointerEvents: 'none' }}>{label}</span>
+      <span style={{ position: 'absolute', left: 6 + x, top: 6, width: 44, height: 44, borderRadius: 999, background: '#FDCC0D', color: '#111', display: 'grid', placeItems: 'center', pointerEvents: 'none' }}>
+        <ArrowRight size={18} strokeWidth={2.4} />
+      </span>
+    </div>
   )
 }
 

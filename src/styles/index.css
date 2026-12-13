@@ -350,8 +350,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 16px; }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes rise-in { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 .ask-panel { animation: rise-in 0.22s ease; }
-.ask-box, .ask-box:focus-within { border-color: #E4E4E4 !important; box-shadow: none !important; }
-.ask-box input, .ask-box input:focus, .ask-box input:focus-visible { border-color: transparent !important; outline: none !important; box-shadow: none !important; }
+.ask-box, .ask-box:focus-within, .ask-bar, .ask-bar:focus-within { border-color: #E6E6E6 !important; box-shadow: 0 14px 36px -18px rgba(17, 17, 17, 0.45) !important; }
+.ask-box input, .ask-box input:focus, .ask-box input:focus-visible, .ask-bar input, .ask-bar input:focus, .ask-bar input:focus-visible { border-color: transparent !important; outline: none !important; box-shadow: none !important; }
 @keyframes slide-in-right { from { opacity: 0; } to { opacity: 1; } }
 @keyframes sheet-up { from { opacity: 0; } to { opacity: 1; } }
 @keyframes grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }

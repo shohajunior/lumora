@@ -1042,6 +1042,8 @@
       "published": "Published.",
       "missing": "This QR does not match a place.",
       "placeholder": "A few words",
+      "record": "Hold to record",
+      "slide": "Slide to confirm",
       "follow": "What else, the pool, the room, or the price?"
     }
   }
