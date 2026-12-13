@@ -235,15 +235,17 @@ async function assist(db: D1Database, body: unknown) {
   const rows = (await db.prepare(`${venueSql} ORDER BY trust DESC`).all<VenueRow>()).results
   const area = ['charvak', 'chimgan', 'amirsoy', 'beldersay', 'bogustan'].find((name) => q.includes(name))
   const wantsPool = /pool|basseyn|бассейн/.test(q)
-  const wantsQuiet = /quiet|tinch|тих/.test(q)
-  const hits = rows.filter((row) => {
+  const wantsQuiet = /quiet|not crowded|tinch|тих/.test(q)
+  const matches = (row: VenueRow, inArea: boolean) => {
     const hay = `${row.slug} ${row.district} ${row.name}`.toLowerCase()
-    if (area && !hay.includes(area)) return false
+    if (inArea && area && !hay.includes(area)) return false
     if (wantsPool && row.pool !== 'open') return false
     if (wantsQuiet && row.crowd === 'high') return false
     return true
-  })
-  const top = (hits.length ? hits : rows).slice(0, 3)
+  }
+  const hits = rows.filter((row) => matches(row, true))
+  const fill = rows.filter((row) => !hits.includes(row) && matches(row, false))
+  const top = (hits.length ? hits.concat(fill) : rows).slice(0, 3)
   const lines = top.map((row) => `${row.name}: Trust ${row.trust}, Reality Gap ${row.reality_gap}, pool ${row.pool}, crowd ${row.crowd}.`)
   return json({
     reply: `Checked Sayro venues. ${lines.join(' ')} This reads our database. It does not book until you tap.`,
