@@ -188,7 +188,7 @@ function Step({ n, title, text, children }: { n: string; title: string; text: st
   )
 }
 
-function Plan({ name, price, unit, items, cta, href, featured, badge }: { name: string; price: string; unit?: string; items: string[]; cta: string; href: string; featured?: boolean; badge?: string }) {
+function Plan({ name, price, from, unit, items, cta, href, featured, badge }: { name: string; price: string; from?: string; unit?: string; items: string[]; cta: string; href: string; featured?: boolean; badge?: string }) {
   return (
     <article style={{ background: C.white, border: featured ? `2px solid ${C.green}` : `1px solid ${C.line}`, borderRadius: 24, padding: 28, display: 'flex', flexDirection: 'column', gap: 20, boxSizing: 'border-box' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
@@ -196,6 +196,7 @@ function Plan({ name, price, unit, items, cta, href, featured, badge }: { name: 
         {badge && <span style={{ height: 24, padding: '0 10px', borderRadius: 999, background: C.greenLight, fontSize: 13, fontWeight: 600, display: 'inline-flex', alignItems: 'center' }}>{badge}</span>}
       </div>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
+        {from && <span style={{ fontSize: 14, color: C.muted, fontWeight: 500 }}>{from}</span>}
         <span style={{ fontSize: 36, fontWeight: 300, lineHeight: 1 }}>{price}</span>
         {unit && <span style={{ fontSize: 15, color: C.muted }}>{unit}</span>}
       </div>
@@ -408,9 +409,10 @@ export default function Landing() {
         <Head title={t('w.price.title')} text={t('w.price.lead')} />
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: 20, alignItems: 'stretch' }}>
           <Plan name={t('w.price.trial')} price={t('w.price.free')} unit={t('w.price.days')} items={[t('w.price.t1'), t('w.price.t2'), t('w.price.t3')]} cta={t('w.nav.find')} href="/hospitals" />
-          <Plan featured badge={t('w.price.recommended')} name={t('w.price.hospital')} price="350 000" unit={t('w.price.perMonth')} items={[t('w.price.h1'), t('w.price.h2'), t('w.price.h3'), t('w.price.h4')]} cta={t('w.nav.connect')} href="#request" />
+          <Plan featured from={t('w.price.from')} badge={t('w.price.recommended')} name={t('w.price.hospital')} price="350 000" unit={t('w.price.perMonth')} items={[t('w.price.h1'), t('w.price.h2'), t('w.price.h3'), t('w.price.h4')]} cta={t('w.nav.connect')} href="#request" />
           <Plan name={t('w.price.pro')} price={t('w.price.onRequest')} items={[t('w.price.p1'), t('w.price.p2'), t('w.price.p3'), t('w.price.p4')]} cta={t('w.price.contact')} href="#request" />
         </div>
+        <p style={{ margin: 0, fontSize: 15, color: C.muted, maxWidth: 760 }}>{t('w.price.note')}</p>
       </section>
 
       <section id="story" className="reveal" style={{ display: 'flex', flexWrap: 'wrap', gap: '32px 64px', alignItems: 'flex-start', scrollMarginTop: 96 }}>

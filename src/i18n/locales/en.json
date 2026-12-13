@@ -708,7 +708,7 @@
       "onRequest": "On request",
       "perMonth": "UZS / month",
       "h1": "Your page and rotating QR",
-      "h2": "8% of bookings through Sayro",
+      "h2": "8% of guaranteed bookings",
       "h3": "Replies to reviews",
       "h4": "The score stays independent",
       "network": "Network",
@@ -722,7 +722,8 @@
       "p2": "Labelled Promoted",
       "p3": "Does not change Trust Score",
       "p4": "Does not change Reality Gap",
-      "from": "from"
+      "from": "from",
+      "note": "Travellers pay nothing, ever. A venue pays 350 000 UZS a month from the day its page goes live, plus 8% only when a booking made through Sayro is confirmed and the guest arrives. A promoted listing is labelled and never changes the Trust Score or the Reality Gap."
     },
     "lead": {
       "title": "List your venue",
