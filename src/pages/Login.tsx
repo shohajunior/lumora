@@ -166,7 +166,7 @@ export default function Login() {
                 onClick={() => {
                   window.location.href = '/api/auth/google'
                 }}
-                style={{ ...yellowBtn, background: '#fff', border: '2px solid #FDCC0D', cursor: 'pointer' }}
+                style={{ ...yellowBtn, background: '#fff', border: '2px solid #FDCC0D', fontWeight: 600, cursor: 'pointer' }}
               >
                 <GoogleMark />
                 {t('a.login.google')}
