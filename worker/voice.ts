@@ -17,7 +17,12 @@ async function readJob(key: string, url: string) {
 /** VoiceLab speech-to-text. The client expects { text }. */
 export async function transcribe(key: string | undefined, request: Request) {
   if (!key) return json({ error: 'stt_failed' }, 503)
-  const incoming = await request.formData()
+  let incoming: FormData
+  try {
+    incoming = await request.formData()
+  } catch {
+    return json({ error: 'stt_empty' }, 400)
+  }
   const audio = incoming.get('audio')
   if (!(audio instanceof Blob) || audio.size < 1) return json({ error: 'stt_empty' }, 400)
   const lang = String(incoming.get('lang') ?? 'auto')
