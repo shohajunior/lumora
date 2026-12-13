@@ -41,7 +41,7 @@ Charts: `deck/charts/` (regenerate with `python deck/make_charts.py`). Draft dec
 > Mission: give every Uzbek family proof, not ads, about a place before they travel there.
 > Vision: the trust layer for recreation across Central Asia.
 
-**Visual:** Sayro logo large, dark background; small line "from Uzbek *sayr*, a trip or outing". Telegram mini app phone frame (screenshot placeholder: home screen).
+**Visual:** Sayro logo large, dark background; small line "from Uzbek *sayr*, a trip or outing". Phone frame with the mobile-first web app (screenshot placeholder: home screen).
 **Numbers:** none.
 
 ## 3. Value for 3 sides · Task 1

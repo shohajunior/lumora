@@ -159,8 +159,8 @@ text(s, 0.6, 3.4, 7.0, 3.0, [
     [("Vision  ", {"bold": True, "color": LIGHT}),
      ("The trust layer for recreation across Central Asia.", {})],
 ], size=22, color=WHITE)
-placeholder(s, 8.9, 0.7, 3.4, 6.0, "SCREENSHOT:\nTelegram mini app\nhome screen")
-footnote(s, "Sayro: from Uzbek “sayr”, a trip or outing. Telegram Mini App + web app.", dark=True)
+placeholder(s, 8.9, 0.7, 3.4, 6.0, "SCREENSHOT:\nweb app on a phone\nhome screen")
+footnote(s, "Sayro: from Uzbek “sayr”, a trip or outing. Mobile-first web app: opens from any link, no install.", dark=True)
 notes(s, "Mission and vision, one breath. Logo + tagline. Name from 'sayr', same style as MedOvoz.")
 
 # 3 ---------------------------------------------------------------- value for 3 sides
@@ -185,7 +185,7 @@ for i, (who, pay, gives, result) in enumerate(cols):
     text(s, x + 0.3, 5.1, 3.2, 1.0, result, size=15, color=MUTED)
 footnote(s, "Who uses / who pays: travellers free; venues pay (badge, commission, promoted slot); "
             "tourism bodies pay for data reports. (PRODUCT.md §3)")
-notes(s, "0:20. That's why we built Sayro, from the Uzbek sayr. A Telegram mini app where every review is "
+notes(s, "0:20. That's why we built Sayro, from the Uzbek sayr. A web app where every review is "
          "from a verified visit, every venue shows today's photos and crowd, and every place has a Trust Score.")
 
 # 4 ---------------------------------------------------------------- market

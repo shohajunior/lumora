@@ -5,7 +5,7 @@ Owner: Azizbek records (ROADMAP.md, 14:30–15:00 block). Store the file on the 
 
 ## Setup (before recording)
 - Phone screen recording, portrait, 1080p, Do Not Disturb on, battery/clock tidy.
-- Telegram mini app open on Sayro home. Language: EN (or UZ with EN captions).
+- Sayro web app open in the phone browser on the home screen. Language: EN (or UZ with EN captions).
 - Demo venue **"Charvak Lakeview Resort"** + one competing venue seeded; footer shows "Demo data".
 - Printed rotating-QR page or a second device showing the venue's QR at "reception".
 - Second phone logged in as "next family" (for the last shot), or show the venue dashboard.
