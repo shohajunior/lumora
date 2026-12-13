@@ -186,6 +186,11 @@ html { scroll-padding-top: 84px; }
 .reveal { opacity: 0; transform: translateY(28px); }
 .reveal.is-in { animation: rise-in 0.75s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @keyframes rise-in { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+/* Between the mobile header (<980px) and a wide desktop the four nav links plus the
+   two buttons no longer fit; drop the two optional links instead of pushing the CTA out. */
+@media (max-width: 1140px) {
+  .site-nav-opt { display: none; }
+}
 @media (max-width: 900px) {
   .hero-visual { flex-direction: column; align-items: center; padding: 28px 12px 0; }
   .hero-laptop { width: 100%; }

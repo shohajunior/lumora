@@ -22,12 +22,8 @@ export function PublicLayout() {
   }, [pathname, hash])
 
   useEffect(() => {
-    const nodes = document.querySelectorAll('.reveal')
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce) {
-      nodes.forEach((n) => n.classList.add('is-in'))
-      return
-    }
+    const seen = new WeakSet<Element>()
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -38,8 +34,23 @@ export function PublicLayout() {
       },
       { threshold: 0.18 },
     )
-    nodes.forEach((n) => io.observe(n))
-    return () => io.disconnect()
+    // Routes are code-split, so the sections of a page can mount after this effect runs.
+    // Scan again on every DOM change instead of observing only what exists right now.
+    const scan = () => {
+      for (const node of document.querySelectorAll('.reveal:not(.is-in)')) {
+        if (seen.has(node)) continue
+        seen.add(node)
+        if (reduce) node.classList.add('is-in')
+        else io.observe(node)
+      }
+    }
+    scan()
+    const mo = new MutationObserver(scan)
+    mo.observe(document.body, { childList: true, subtree: true })
+    return () => {
+      io.disconnect()
+      mo.disconnect()
+    }
   }, [pathname])
 
   return (
@@ -50,8 +61,8 @@ export function PublicLayout() {
             <img src="/logo.png" alt="Sayro" style={{ height: 44, width: 'auto', display: 'block' }} />
           </Link>
           <nav aria-label={t('a.nav.main')} className="site-nav" style={{ flex: 1, justifyContent: 'center', gap: 4 }}>
-            <Link to="/#how" style={navLink}>{t('w.nav.how')}</Link>
-            <Link to="/#protection" style={navLink}>{t('w.nav.protection')}</Link>
+            <Link to="/#how" style={navLink} className="site-nav-opt">{t('w.nav.how')}</Link>
+            <Link to="/#protection" style={navLink} className="site-nav-opt">{t('w.nav.protection')}</Link>
             <Link to="/#pricing" style={navLink}>{t('w.nav.pricing')}</Link>
             <Link to="/hospitals" style={navLink}>{t('w.nav.find')}</Link>
           </nav>
