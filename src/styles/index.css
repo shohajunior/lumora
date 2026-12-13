@@ -227,6 +227,11 @@ html { scroll-padding-top: 84px; }
 .pin-score em { font-style: normal; font-size: 15px; color: var(--a-muted); }
 .reveal { opacity: 0; }
 .reveal.is-in { animation: fade-in 0.55s ease both; }
+/* Between the mobile header (<980px) and a wide desktop the four nav links plus the
+   two buttons no longer fit; drop the two optional links instead of pushing the CTA out. */
+@media (max-width: 1140px) {
+  .site-nav-opt { display: none; }
+}
 @media (max-width: 900px) {
   .hero-screen { height: auto; overflow: visible; padding-top: 8px; }
   .hero-screen .hero-visual { min-height: 0; align-items: center; padding: 20px 12px 0; }

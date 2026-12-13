@@ -64,8 +64,8 @@ export function PublicLayout() {
             <LogoLockup mark={44} />
           </Link>
           <nav aria-label={t('a.nav.main')} className="site-nav" style={{ flex: 1, justifyContent: 'center', gap: 4 }}>
-            <Link to="/#how" style={navLink}>{t('w.nav.how')}</Link>
-            <Link to="/#protection" style={navLink}>{t('w.nav.protection')}</Link>
+            <Link to="/#how" style={navLink} className="site-nav-opt">{t('w.nav.how')}</Link>
+            <Link to="/#protection" style={navLink} className="site-nav-opt">{t('w.nav.protection')}</Link>
             <Link to="/#pricing" style={navLink}>{t('w.nav.pricing')}</Link>
             <Link to="/hospitals" style={navLink}>{t('w.nav.find')}</Link>
           </nav>
