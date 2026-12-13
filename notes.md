@@ -18,3 +18,4 @@ Log only. Not the product spec. Spec is PRODUCT.md. Extra ideas go in ROADMAP.md
 - Public nav is sticky at the top of the viewport. Hero is centered, with the laptop and phone in one stage instead of overlapping off the edge. Language shows the flag of the selected language. Sections fade up on scroll. Protection and the story grid are four items. Footer is four columns.
 - The fade-up was missing every section, because the watcher ran before the landing chunk existed. It now watches the page as it arrives. A place strip scrolls under the hero, and Shoreline shows the listing against this week. Pushed on `feat/sayro`.
 - Hero sits in one viewport. The laptop is wide, the phone is on its right, and the bottoms are cut by the fold the way Attio crops its product window. Vertical jump animations are gone. Motion is a fade.
+- The bee mark has no white box. The word Sayro next to it is type, not part of the image.

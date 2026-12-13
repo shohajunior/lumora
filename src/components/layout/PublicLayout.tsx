@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { useEffect } from 'react'
 import { Building2, UserRound } from 'lucide-react'
 import { Link, Outlet, useLocation } from 'react-router'
+import { LogoLockup } from '@/components/LogoLockup'
 import { CONTACT_EMAIL } from '@/legal/config'
 import { AdminLang } from '@/pages/admin/AdminShell'
 import { C, FONT } from '@/features/admin/ui'
@@ -60,7 +61,7 @@ export function PublicLayout() {
       <header style={{ position: 'sticky', top: 0, zIndex: 40, background: 'rgba(255,255,255,0.9)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', borderBottom: `1px solid ${C.line}` }}>
         <div style={{ maxWidth: 1240, margin: '0 auto', padding: '10px clamp(16px, 4vw, 48px)', display: 'flex', alignItems: 'center', gap: 16 }}>
           <Link to="/" className="brand-lockup" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', flex: 'none' }}>
-            <img src="/logo.png" alt="Sayro" style={{ height: 44, width: 'auto', display: 'block' }} />
+            <LogoLockup mark={44} />
           </Link>
           <nav aria-label={t('a.nav.main')} className="site-nav" style={{ flex: 1, justifyContent: 'center', gap: 4 }}>
             <Link to="/#how" style={navLink}>{t('w.nav.how')}</Link>
@@ -97,7 +98,7 @@ export function PublicLayout() {
       <footer style={{ marginTop: 72, borderTop: `1px solid ${C.line}`, background: '#F4F6FA' }}>
         <div style={{ maxWidth: 1240, margin: '0 auto', padding: '48px clamp(16px, 4vw, 48px) 28px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '32px 40px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <img src="/logo.png" alt="Sayro" style={{ height: 40, width: 'auto', alignSelf: 'flex-start' }} />
+            <LogoLockup mark={40} />
             <p style={{ margin: 0, maxWidth: 260, fontSize: 15, color: C.muted }}>{t('w.hero.lead')}</p>
           </div>
           <nav style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 15 }}>
