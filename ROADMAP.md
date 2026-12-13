@@ -11,19 +11,19 @@ Team roles are defined in [TEAM.md](TEAM.md); the plan is in [PRODUCT.md](PRODUC
 Hard targets: **feature freeze 15:00**, demo works around 15:00, **deck done 15:30**, two rehearsals, submission, pitch slots until 18:00.
 Exact submission and pitch times were not in the case file. Use the organizers' schedule and move the last blocks to fit.
 
-| Time | Block | Team lead / designer / speaker | Presentation lead (Claude Code) | Support dev (OpenCode) | Azizbek, tech lead |
+| Time | Block | Otabek, team lead / speaker | Muhammadali, deck (Claude Code) | Shohjahon, support dev (OpenCode) | Azizbek, tech lead |
 |---|---|---|---|---|---|
-| **11:45–12:15** | Kickoff & setup | Read PRODUCT.md; set up Figma, visual style (colours, type, logo "Sayro") | Read PRODUCT.md §15 slide outline; start deck skeleton, 12 slides | Clone repo, create branch `rebrand`; start MedOvoz → Sayro text swap | Create branches; Supabase schema for venues / check-ins / reviews; deploy a baseline preview |
-| **12:15–13:15** | Core build | Wireframes → hi-fi for the 6 screens (search, compare, live status, book, review, loop) | Slides 1–6 (story, mission, value, market, alternatives, first venues) | Seed data for ~6 real Tashkent-region venues (Charvak, Chimgan, Amirsoy, Bostanliq), **labelled demo data** | Home/search screen + venue page wired to Supabase; Trust Score fields |
-| **13:15–14:00** | Killer flow | Review built screens against Figma; fix list to devs | Slides 7–9 (killer flow screens, Reality Gap + assistant, verification) with real screenshots | Copy / i18n (UZ / RU / EN), status chip labels | Verification flow: QR scan → GPS check → live photo → "Verified visit"; booking with guarantee (demo mode) |
-| **14:00–14:30** | Wow features | Pitch script practice (PRODUCT.md §13); prep jury Q&A (§14) | Slides 10–12 (business model, 3-year numbers, roadmap/risks/ask) | Pricing section; bug fixes from the fix list | AI trip assistant with tool calling (Gemini, fallback Z.ai glm-4.5-flash); Reality Gap display |
-| **14:30–15:00** | Integrate & freeze | Final UI check on phone; decide what is in the demo | Put latest screenshots into the deck | Bug fixes only; "demo data" label in footer | End-to-end test of the 6-step flow; deploy; **record 60-s backup video** |
+| **11:45–12:15** | Kickoff & setup | Read PRODUCT.md; start the Sayro logo and visual style (colours, type) | Read PRODUCT.md §15 slide outline; on branch `deck`, start deck skeleton, 12 slides | Clone repo, create branch `rebrand`; start MedOvoz → Sayro text swap | Create branches; Supabase schema for venues / check-ins / reviews; deploy a baseline preview |
+| **12:15–13:15** | Core build | Logo in progress; review the first built screens (mobile + desktop) | Slides 1–6 content (story, mission, value, market, alternatives, first venues) | Seed data for ~6 real Tashkent-region venues (Charvak, Chimgan, Amirsoy, Bostanliq), **labelled demo data** | Home/search screen + venue page wired to Supabase; Trust Score fields |
+| **13:15–14:00** | Killer flow | Review built screens; fix list to devs | Slides 7–9 (killer flow screens, Reality Gap + assistant, verification) with real screenshots | i18n (English + Uzbek), status chip labels | Verification flow: QR scan → GPS check → live photo → "Verified visit"; booking with guarantee (demo mode) |
+| **14:00–14:30** | Wow features | Pitch script practice (PRODUCT.md §13); prep jury Q&A (§14) | Slides 10–12 (business model, 3-year numbers, roadmap/risks/ask) + charts; draft pptx and backup demo script; **content done 14:30**, hand to Otabek | Pricing section; Open-Meteo weather chip; **all support tasks done 14:30** | AI trip assistant with tool calling (Gemini, fallback Z.ai glm-4.5-flash); Reality Gap display |
+| **14:30–15:00** | Integrate & freeze | Final design check on mobile + desktop; decide what is in the demo | Put latest screenshots into the deck | Polish and small bugs; "demo data" label in footer | End-to-end test of the 6-step flow; deploy; **record 60-s backup video** |
 | **15:00** | **Feature freeze** | Sign off the demo | — | Stop code changes | Tag the frozen build; no new features |
-| **15:00–15:30** | Deck finish | Approve deck content and visuals | Deck done: all 6 tasks, screens not text walls | Help with screenshots | Fix only demo-breaking bugs |
+| **15:00–15:30** | Deck finish | Final pptx design; approve deck content and visuals | **Final deck 15:30**: all 6 tasks, screens not text walls | Help with screenshots | Fix only demo-breaking bugs |
 | **15:30–15:50** | **Rehearsal 1** | Delivers full 2-min pitch + demo | Time it; note slides that lag | Runs the demo on the phone | Runs the demo / backup video ready |
-| **15:50–16:10** | Fix & polish | Adjust script timing | Apply rehearsal notes to deck | Small copy fixes only | Demo-breaking fixes only |
+| **15:50–16:10** | Fix & polish | Adjust script timing | Apply rehearsal notes to deck (with Otabek) | Small copy fixes only | Demo-breaking fixes only |
 | **16:10–16:30** | **Rehearsal 2** | Full run incl. 1-min mock Q&A from teammates | Time it; check every task is on a slide | Mock jury questions | Mock jury questions (tech / verification) |
-| **16:30–17:00** | Submission | Final yes on deck + demo link | Export deck (PDF), final check of numbers and sources | Check links, demo URL works on mobile data | Deploy final, check demo URL, backup video stored |
+| **16:30–17:00** | Submission | Final yes on deck + demo link | Check deck opens and numbers/sources are right; export PDF | Check links, demo URL works on mobile data | Deploy final, check demo URL, backup video stored |
 | **17:00–18:00** | Pitch slots | Pitch + jury Q&A | Support on stage / logistics | Support on stage / logistics | Support on stage / demo device |
 
 **Freeze rule:** after 15:00 only demo-breaking bug fixes, approved by Azizbek and the team lead.
@@ -36,11 +36,11 @@ Exact submission and pitch times were not in the case file. Use the organizers' 
 
 | Phase | What ships | Exit goal |
 |---|---|---|
-| **Month 0–3: MVP** | Telegram bot + mini app: verified-visit reviews (rotating QR + GPS + live photo) for 30 places in Bostanliq; venue onboarding (venue opens the QR page at reception); basic Trust Score | 30 venues, 500 verified reviews (**ASSUMPTION**), 10 venue interviews on price |
+| **Month 0–3: MVP** | Mobile-first web app: verified-visit reviews (rotating QR + GPS + live photo) for 30 places in Bostanliq; venue onboarding (venue opens the QR page at reception); basic Trust Score | 30 venues, 500 verified reviews (**ASSUMPTION**), 10 venue interviews on price |
 | **Month 4–9: Live & trust** | Live status chips and today's photos; crowd level (check-ins + Google crowd data as extra input); weather via Open-Meteo; Play Integrity; CLIP photo similarity; AI fake-review detection; **Reality Gap v1** on 5 photo categories; first paid badges | 60 venues, 15 paying, 5k MAU |
 | **Month 10–18: Booking & assistant** | Booking with guarantee (escrow via licensed payment partner); promoted listings (labelled); **AI trip assistant**; venue dashboard; first data report pilot | 120 venues, 400 bookings per year run-rate, first hokimiyat pilot |
 | **Month 18–36: New regions** | Expansion to **Samarkand, Bukhara, Fergana** (same QR + location + photo model, tourist-heavy; Samarkand has the most tourist firms outside Tashkent: 173, [stat.uz](https://stat.uz/img/press-relizlar/development-of-tourism-and-recreation_p85575.pdf)) | 400 venues across 4 regions |
-| **Year 3+: Neighbours** | **Kazakhstan** (Almaty mountains) and **Kyrgyzstan** (Issyk-Kul): same Telegram-first trust layer, localised language (RU/KZ/KY). Phase 2 live layer: venue cameras. | 1 pilot city each, subject to local partner and legal review |
+| **Year 3+: Neighbours** | **Kazakhstan** (Almaty mountains) and **Kyrgyzstan** (Issyk-Kul): same web-based trust layer, localised language (RU/KZ/KY). Phase 2 live layer: venue cameras. | 1 pilot city each, subject to local partner and legal review |
 
 ### KPIs (targets at Month 12)
 

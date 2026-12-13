@@ -2,7 +2,7 @@
 
 **Sayro**: from the Uzbek *sayr* (a trip or outing), with a futuristic **-o** ending, in the same style as our earlier app **MedOvoz**.
 **Tagline:** *Know before you go.*
-**Form:** Telegram Mini App + web app.
+**Form:** web app (responsive, mobile-first website).
 **Event:** Lumora × Samsung IT Case Competition, Tashkent, 13 Dec 2026. Case C: *Trusted Recreation Information*.
 **Pitch:** 2 min + 1 min jury Q&A. **Demo must work around 15:00 (Tashkent).**
 
@@ -35,7 +35,7 @@ Honest venues lose too: guests go to places with better-edited photos and bought
 
 ## 2. The solution
 
-Sayro is a Telegram mini app where you can see **what a place is really like today**, before you go:
+Sayro is a web app (responsive, mobile-first) where you can see **what a place is really like today**, before you go:
 
 1. **Verified reviews only.** You can review only after a verified visit (3-layer verification, section 4).
 2. **Today's reality.** Visitor photos from today, a crowd level, live status (pool open? road OK?), weather.
@@ -67,7 +67,7 @@ Sayro is a Telegram mini app where you can see **what a place is really like tod
 
 **Why not IP checks?** Dropped. Mobile IPs in Uzbekistan are shared across a whole carrier, so IP proves nothing and would block honest users.
 
-**Extra defences (mostly already in MedOvoz):** one review per visit; reviews tied to bookings get a "booked here" badge; AI flags copy-paste or bot-like text; limit of 2 reviews/day per phone; **burst quarantine** for sudden floods of reviews; new or throwaway Telegram accounts count less in the Trust Score.
+**Extra defences (mostly already in MedOvoz):** one review per visit; reviews tied to bookings get a "booked here" badge; AI flags copy-paste or bot-like text; limit of 2 reviews/day per phone; **burst quarantine** for sudden floods of reviews; new or throwaway accounts count less in the Trust Score.
 
 **Venues that refuse the QR:** they still get listed and reviewed via **GPS + photo**, just without the **"QR-verified"** badge. Honest places want the badge because it brings customers, and a place refusing it is a signal users notice. No venue can block Sayro.
 
@@ -133,7 +133,7 @@ The case's 6-step traveller journey = 6 core screens. Demo venue: **"Charvak Lak
 | 6 | Next family chooses better; venue improves | Traveller side: next family sees the updated Trust Score and photos. Venue dashboard: "Top issue this week: pool heating (7 mentions)", Reality Gap trend, reply box. | Venue fixes the pool and re-uploads photos to improve its gap |
 
 ### Demo script (90 seconds, live)
-1. Open the mini app. Ask the assistant: "Weekend at Charvak with 2 kids, not crowded, under 1.5 M." (5 s)
+1. Open the Sayro web app on a phone. Ask the assistant: "Weekend at Charvak with 2 kids, not crowded, under 1.5 M." (5 s)
 2. Show 3 results. Open **Compare**: Reality Gap 12 (green) vs 48 (red), visitor photo from yesterday. (20 s)
 3. Open the green venue: crowd "Low, 12 min ago", pool open. (10 s)
 4. Tap **Book with guarantee**, show the guarantee line, confirm in demo mode. (15 s)
@@ -271,7 +271,7 @@ Caveats to say out loud: Bostanliq figures count **visits**, not unique people; 
 
 **[0:00, slide 1]** "Meet Nodira. She's 36, a mother of two. On her last trip she spent three hours in Instagram and Telegram groups, picked a resort at Charvak and drove an hour with the kids. The room didn't match the photos and the pool was closed. Her weekend, and her money, gone. And she had no way to know which reviews were real.
 
-**[0:20, slide 3]** "That's why we built Sayro, from the Uzbek *sayr*, a trip or outing. A Telegram mini app where every review is from a verified visit, every venue shows today's photos and crowd, and every place has a Trust Score. And our new feature: the **Reality Gap**, an AI that compares a venue's ads with what visitors photographed this week.
+**[0:20, slide 3]** "That's why we built Sayro, from the Uzbek *sayr*, a trip or outing. A web app where every review is from a verified visit, every venue shows today's photos and crowd, and every place has a Trust Score. And our new feature: the **Reality Gap**, an AI that compares a venue's ads with what visitors photographed this week.
 
 **[0:40, slide 7, live demo]** "Watch. Nodira asks: 'Weekend at Charvak, two kids, no crowds, under 1.5 million.' Two places: one has a Reality Gap of 12, one 48, with yesterday's photos. She books with a guarantee: if the place isn't what it promised, she gets a refund. After the visit she scans the QR at the venue, location confirmed, review posted, and the next family sees it instantly.
 
@@ -295,8 +295,8 @@ Caveats to say out loud: Bostanliq figures count **visits**, not unique people; 
 4. **"Your numbers look big. Where do they come from?"**
    From official sources where they exist (137.7 M domestic trips, 25.8 M leisure, Bostanliq 10–12 M visits) and labelled assumptions elsewhere (60% Tashkent share, 8% commission, UZS 350 k price). We show a downside case too: half the bookings means Year 3 profit goes negative, so we slow hiring.
 
-5. **"Why Telegram and not a standalone app?"**
-   About 28 M Uzbek Telegram users ([source](https://aniq.uz/uz/yangiliklar/uzbekistonda-qancha-odam-telegram-dan-foydalanishi-malum-buldi)) and families already plan trips in Telegram groups. No install, instant sharing, and we reuse its bot platform for login and notifications. A web version covers everyone else.
+5. **"Why a web app and not a native app?"**
+   A mobile-first web app opens from any link, with no install and no app store, and works on any phone or laptop. Links are easy to share, including in the Telegram travel groups where families already plan trips: about 28 M Uzbek Telegram users ([source](https://aniq.uz/uz/yangiliklar/uzbekistonda-qancha-odam-telegram-dan-foydalanishi-malum-buldi)). One codebase keeps it fast to build and maintain.
 
 Bonus if asked: **"Doesn't Google Maps already do this?"** → section 12.
 
