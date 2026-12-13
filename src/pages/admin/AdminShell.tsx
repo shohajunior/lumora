@@ -4,6 +4,7 @@ import { Bell, ChevronDown, LogOut, Moon, Settings, Sun, Volume2, VolumeX } from
 import { useTranslation } from 'react-i18next'
 import { NavLink, useLocation } from 'react-router'
 import { Flag } from '@/components/Flag'
+import { LogoLockup } from '@/components/LogoLockup'
 import { Select } from '@/components/Select'
 import { localizeName } from '@/lib/localize'
 import { LANGS, setLanguage, type Lang } from '@/i18n'
@@ -115,7 +116,7 @@ export function AdminShell({
       >
         <header className="no-print" style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
           <div style={{ display: 'flex', alignItems: 'center', flex: 'none' }}>
-            <img src="/logo.png" alt="Sayro" style={{ height: 48, width: 'auto', display: 'block' }} />
+            <LogoLockup mark={44} />
           </div>
           {!limited && (
           <nav aria-label={t('a.nav.main')} style={{ minWidth: 0, display: 'flex', justifyContent: 'center' }} className="admin-nav">

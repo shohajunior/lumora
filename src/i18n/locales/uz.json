@@ -628,7 +628,7 @@
       "protection": "Himoya",
       "pricing": "Tariflar",
       "find": "Joy topish",
-      "connect": "Mehmonxonalar uchun",
+      "connect": "Joylar uchun",
       "login": "Joy kabineti",
       "terms": "Foydalanish shartlari",
       "signIn": "Kirish"
@@ -708,7 +708,7 @@
       "onRequest": "Soʻrov boʻyicha",
       "perMonth": "soʻm / oy",
       "h1": "Sahifangiz va aylanuvchi QR",
-      "h2": "Sayro orqali bronning 8%",
+      "h2": "Kafolatlangan bronning 8%",
       "h3": "Fikrlarga javob",
       "h4": "Ball mustaqil qoladi",
       "network": "Tarmoq",
@@ -722,7 +722,8 @@
       "p2": "Reklama deb yoziladi",
       "p3": "Ishonch ballini oʻzgartirmaydi",
       "p4": "Haqiqat farqini oʻzgartirmaydi",
-      "from": "dan"
+      "from": "dan",
+      "note": "Sayyohlar hech qachon toʻlamaydi. Joy sahifasi ishga tushgan kundan oyiga 350 000 soʻm toʻlaydi, 8% esa faqat Sayro orqali qilingan bron tasdiqlanib, mehmon kelganda olinadi. Reklama sifatida koʻrsatilgan joy belgilanadi va ishonch balli yoki haqiqat farqini hech qachon oʻzgartirmaydi."
     },
     "lead": {
       "title": "Joyingizni qoʻshing",
@@ -755,6 +756,14 @@
       "aib": "Ob-havo, odam soni va basseyn, keyin dam olish uchun qisqa javob.",
       "now": "Hozir",
       "nowb": "Odam soni, basseyn va ob-havo. Oʻtgan yozning reklamasi emas."
+    },
+    "contrast": {
+      "title": "Eʻlon, keyin shanba",
+      "lead": "Shoreline Family House, namoyish. Eʻlonda basseyn ochiq. Bu hafta tashrifchilar uni yopiq deb yozishdi.",
+      "ad": "Eʻlon",
+      "adLine": "Basseyn ochiq. Boʻsh sohil. Oʻtgan yoz.",
+      "today": "Bu hafta",
+      "closed": "Shanba kuni basseyn yopiq deb yozilgan."
     },
     "list": {
       "title": "Joylar",
@@ -842,5 +851,110 @@
     },
     "trust": "Ishonch",
     "gap": "Farq"
+  },
+  "v": {
+    "demo": "Demo ma'lumotlar",
+    "demoNote": "Namoyish uchun namunaviy ma'lumotlar. Maskonlar, suratlar, sharhlar va narxlar real biznesga tegishli emas.",
+    "price": {
+      "from": "dan",
+      "perNight": "soʻm / kecha"
+    },
+    "crowd": {
+      "low": "Kam odam",
+      "medium": "Oʻrtacha",
+      "high": "Koʻp odam",
+      "line": "3 soatda {{visitors}} mehmon · {{minutes}} daqiqa oldin"
+    },
+    "status": {
+      "title": "Bugungi holat",
+      "pool": {
+        "open": "Hovuz ochiq",
+        "closed": "Hovuz yopiq"
+      },
+      "road": {
+        "ok": "Yoʻl yaxshi",
+        "muddy": "Yoʻl loyqa"
+      },
+      "water": {
+        "clear": "Suv toza",
+        "muddy": "Suv loyqa"
+      },
+      "parking": {
+        "ok": "Parkovka boʻsh",
+        "full": "Parkovka toʻla"
+      },
+      "restaurant": {
+        "open": "Restoran ochiq",
+        "closed": "Restoran yopiq"
+      },
+      "by": {
+        "venue": "Maskon xabar berdi",
+        "visitor": "Mehmon xabar berdi"
+      }
+    },
+    "trust": "Ishonch bahosi",
+    "gap": "Haqiqat farqi",
+    "gapBand": {
+      "match": "Reklamaga mos",
+      "some": "Baʻzi farqlar",
+      "major": "Katta farq"
+    },
+    "photo": {
+      "title": "Reklama va bugun",
+      "ad": "Reklama",
+      "today": "Bugun, mehmonlardan",
+      "note": "Mehmon suratlari namunaviy va vaqt bilan belgilangan. Haqiqiy suratlar ilova kamerasi bilan olinadi."
+    },
+    "amenities": {
+      "title": "Qulayliklar"
+    },
+    "amenity": {
+      "pool": "Hovuz",
+      "beach": "Sohil",
+      "wifi": "Wi-Fi",
+      "parking": "Parkovka",
+      "restaurant": "Restoran",
+      "breakfast": "Nonushta",
+      "playground": "Bolalar maydonchasi",
+      "sauna": "Sauna",
+      "kitchen": "Umumiy oshxona",
+      "mountain_view": "Togʻ manzarasi",
+      "bbq": "Barbekyu",
+      "transfer": "Transfer"
+    },
+    "review": {
+      "verified": "Tasdiqlangan tashrif",
+      "credibility": "AI ishonchliligi {{n}}/100"
+    },
+    "flag": {
+      "suspicious": "Shubhali deb belgilangan",
+      "burst": "Belgilangan: sharh oqimi",
+      "copied": "Belgilangan: koʻchirilgan matn"
+    },
+    "category": {
+      "room": "Xona",
+      "pool": "Hovuz",
+      "road": "Yoʻl",
+      "food": "Ovqat",
+      "service": "Xizmat",
+      "facilities": "Qulayliklar",
+      "beach": "Sohil",
+      "value": "Narx",
+      "photos": "Suratlar"
+    },
+    "weather": {
+      "title": "Hozirgi ob-havo",
+      "loading": "Ob-havo yuklanmoqda",
+      "error": "Ob-havo hozircha mavjud emas",
+      "credit": "Ob-havo: Open-Meteo (bepul, kalitsiz)",
+      "clear": "Ochiq",
+      "partly": "Qisman bulutli",
+      "cloudy": "Bulutli",
+      "fog": "Tuman",
+      "rain": "Yomgʻir",
+      "snow": "Qor",
+      "storm": "Boʻron",
+      "wind": "Shamol"
+    }
   }
 }

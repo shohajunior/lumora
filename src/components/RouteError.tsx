@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useRouteError } from 'react-router'
+import { LogoLockup } from '@/components/LogoLockup'
 import { isChunkError, recover } from '@/lib/chunk-recovery'
 
 export function RouteError() {
@@ -10,7 +11,7 @@ export function RouteError() {
   }, [chunk])
   return (
     <div style={{ minHeight: '100dvh', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 16, padding: 24, fontFamily: "'Manrope', sans-serif", textAlign: 'center' }}>
-      <img src="/logo.png" alt="Sayro" style={{ height: 64, width: 'auto' }} />
+      <LogoLockup mark={56} />
       <button
         type="button"
         onClick={() => window.location.reload()}

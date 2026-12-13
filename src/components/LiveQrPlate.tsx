@@ -1,14 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { POSTER_COPY, type PosterLang } from '@/features/admin/posters'
 import { C } from '@/features/admin/ui'
 import { WINDOW_SECONDS, demoCode, secondsLeft, windowOf } from '@/lib/liveQr'
 
 const PAPER = '#E8E7DF' 
 
 export function LiveQrPlate() {
-  const { t, i18n } = useTranslation()
-  const copy = POSTER_COPY[(i18n.language as PosterLang) in POSTER_COPY ? (i18n.language as PosterLang) : 'uz']
+  const { t } = useTranslation()
   const root = useRef<HTMLElement>(null)
   const [visible, setVisible] = useState(false)
   const [now, setNow] = useState(() => Date.now())
@@ -46,7 +44,6 @@ export function LiveQrPlate() {
     <figure ref={root} role="img" aria-label={t('w.live.alt')} style={{ margin: 0, width: '100%', maxWidth: 336, display: 'flex', flexDirection: 'column', gap: 16 }}>
       <div
         style={{
-          aspectRatio: '210 / 297',
           boxSizing: 'border-box',
           padding: 24,
           display: 'flex',
@@ -62,12 +59,6 @@ export function LiveQrPlate() {
           <img src="/logo-mark.png" alt="" width={22} height={22} style={{ width: 22, height: 22, objectFit: 'contain' }} />
           <span style={{ fontSize: 15, fontWeight: 800, color: C.ink }}>Sayro</span>
         </span>
-        <span style={{ fontSize: 26, fontWeight: 800, lineHeight: 1.06, letterSpacing: '-0.035em', textWrap: 'balance' }}>
-          {copy.title1} {copy.title2}
-        </span>
-
-        <div style={{ flex: 1 }} />
-
         <div style={{ padding: 9, borderRadius: 12, background: C.ink }}>
           <div style={{ borderRadius: 5, background: PAPER, padding: '16px 16px 12px', display: 'flex', flexDirection: 'column', gap: 12 }}>
             <div style={{ aspectRatio: '1 / 1', width: '100%', display: 'flex' }}>
@@ -83,12 +74,6 @@ export function LiveQrPlate() {
           </div>
         </div>
       </div>
-      <figcaption style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', fontSize: 14, color: C.muted }}>
-        <span>{t('w.live.caption')}</span>
-        <span aria-live="off" style={{ fontVariantNumeric: 'tabular-nums', fontWeight: 600, color: C.ink }}>
-          {t('w.live.left', { n: left })}
-        </span>
-      </figcaption>
     </figure>
   )
 }

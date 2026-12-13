@@ -3,6 +3,7 @@ import { ArrowLeft, Eye, EyeOff, Info, Loader2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router'
 import { AuthLogo, type AuthProvider } from '@/components/AuthLogo'
+import { LogoLockup } from '@/components/LogoLockup'
 import { getSupabase } from '@/lib/supabase'
 import { C, FONT, GRADIENT, glass } from '@/features/admin/ui'
 import { useTheme } from '@/features/admin/theme'
@@ -125,7 +126,7 @@ export default function Login() {
       >
         <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
           <a href="/" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
-            <img src="/logo.png" alt="Sayro" style={{ height: 52, width: 'auto', display: 'block' }} />
+            <LogoLockup mark={48} />
           </a>
           <AdminLang />
         </header>
