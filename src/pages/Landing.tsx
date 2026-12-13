@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from 'react'
-import { BadgeCheck, Building2, Camera, CameraOff, Check, CheckCircle2, DoorOpen, Lock, MapPin, Mic, Search, ShieldCheck, Sparkles, Sun, User, WifiOff } from 'lucide-react'
+import { useMemo, useState, type CSSProperties, type FormEvent } from 'react'
+import { BadgeCheck, Building2, Camera, CameraOff, Check, CheckCircle2, DoorOpen, Lock, MapPin, Mic, Search, ShieldCheck, Sparkles, Sun, User, WifiOff, Send } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
 import { localizeLabel } from '@/lib/localize'
@@ -77,7 +77,7 @@ function Laptop() {
         <span style={{ position: 'absolute', top: 5, left: '50%', transform: 'translateX(-50%)', width: 5, height: 5, borderRadius: 999, background: '#333333' }} />
         <div style={{ borderRadius: 8, overflow: 'hidden', background: '#FFFFFF' }}>
           <img src="/places/charvak-lakeview.jpg" alt="" style={{ display: 'block', width: '100%', height: 200, objectFit: 'cover' }} />
-          <div style={{ padding: '22px 24px 26px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div className="laptop-body" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <img src="/logo-mark.png" alt="" width={22} height={22} />
               <span style={{ fontSize: 14, fontWeight: 800, color: C.ink }}>Sayro</span>
@@ -177,88 +177,51 @@ function Phone() {
   )
 }
 
-function StickySteps() {
+function HowItWorks() {
   const { t } = useTranslation()
-  const pin = useRef<HTMLElement>(null)
-  const [active, setActive] = useState(0)
-  const steps = [
-    { n: '01', title: t('w.how.s1'), text: t('w.how.s1b') },
-    { n: '02', title: t('w.how.s2'), text: t('w.how.s2b') },
-    { n: '03', title: t('w.how.s3'), text: t('w.how.s3b') },
-  ]
-
-  useEffect(() => {
-    const el = pin.current
-    if (!el) return
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const onScroll = () => {
-      if (reduced.matches || window.innerWidth < 900) return
-      const total = el.offsetHeight - window.innerHeight
-      if (total <= 0) return
-      const passed = Math.min(Math.max(-el.getBoundingClientRect().top, 0), total)
-      setActive(Math.min(steps.length - 1, Math.floor((passed / total) * steps.length)))
-    }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-    }
-  }, [steps.length])
-
-  const go = (i: number) => {
-    const el = pin.current
-    if (!el || window.innerWidth < 900) {
-      setActive(i)
-      return
-    }
-    const total = el.offsetHeight - window.innerHeight
-    const top = el.getBoundingClientRect().top + window.scrollY + (total * (i + 0.2)) / steps.length
-    window.scrollTo({ top, behavior: 'smooth' })
-  }
-
+  const card: CSSProperties = { marginTop: 'auto', border: `1px solid ${C.line}`, borderRadius: 16, background: C.white, padding: '14px 16px', boxSizing: 'border-box', minHeight: 78 }
+  const chip: CSSProperties = { height: 28, padding: '0 12px', borderRadius: 999, background: C.greenLight, fontSize: 13, fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 6 }
   return (
-    <section id="how" ref={pin} className="pin-wrap" style={{ scrollMarginTop: 96 }}>
-      <div className="pin-sticky">
-        <div>
-          <Head title={t('w.how.title')} text={t('w.how.lead')} />
-          <ol className="pin-steps">
-            {steps.map((s, i) => (
-              <li key={s.n} className={i === active ? 'is-active' : ''}>
-                <button type="button" onClick={() => go(i)}>
-                  <span className="pin-n">{s.n}</span>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                </button>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div className="pin-stage" aria-live="polite">
-          <div className={active === 0 ? 'pin-panel is-on' : 'pin-panel'}>
-            <div className="product-shot pin-fact" style={shot}>
-              <DoorOpen size={28} strokeWidth={1.5} color={C.ink} aria-hidden />
-              <strong>{t('w.how.s1x')}</strong>
-              <span>{t('w.how.s1y')}</span>
-            </div>
+    <section id="how" className="reveal" style={{ display: 'flex', flexDirection: 'column', gap: 40, scrollMarginTop: 96 }}>
+      <Head title={t('w.how.title')} text={t('w.how.lead')} />
+      <ol className="how-grid">
+        <li>
+          <span className="how-n">01</span>
+          <h3>{t('w.how.s1')}</h3>
+          <p>{t('w.how.s1b')}</p>
+          <div className="product-shot" style={{ ...shot, ...card, display: 'flex', alignItems: 'center', gap: 14 }}>
+            <DoorOpen size={28} strokeWidth={1.5} color={C.ink} aria-hidden />
+            <span style={{ display: 'flex', flexDirection: 'column' }}>
+              <strong style={{ fontSize: 15 }}>{t('w.how.s1x')}</strong>
+              <span style={{ fontSize: 14, color: C.muted }}>{t('w.how.s1y')}</span>
+            </span>
           </div>
-          <div className={active === 1 ? 'pin-panel is-on' : 'pin-panel'}>
-            <div className="product-shot pin-fact" style={shot}>
-              <MapPin size={28} strokeWidth={1.5} color={C.ink} aria-hidden />
-              <strong>{t('w.how.s2x')}</strong>
-              <span>{t('w.prot.bb')}</span>
-            </div>
+        </li>
+        <li>
+          <span className="how-n">02</span>
+          <h3>{t('w.how.s2')}</h3>
+          <p>{t('w.how.s2b')}</p>
+          <div className="product-shot" style={{ ...shot, ...card, borderRadius: 999, padding: '0 14px 0 22px', display: 'flex', alignItems: 'center', gap: 14 }}>
+            <Wave color={C.ink} />
+            <span style={{ fontSize: 14, fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>0:12</span>
+            <span aria-hidden="true" style={{ width: 44, height: 44, flex: 'none', borderRadius: 999, background: C.green, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Send size={18} strokeWidth={2} color={C.onGreen} />
+            </span>
           </div>
-          <div className={active === 2 ? 'pin-panel is-on' : 'pin-panel'}>
-            <div className="product-shot pin-fact" style={shot}>
-              <BadgeCheck size={28} strokeWidth={1.5} color={C.ink} aria-hidden />
-              <strong>{t('w.how.s3')}</strong>
-              <span>{t('w.how.s3x')}</span>
-            </div>
+        </li>
+        <li>
+          <span className="how-n">03</span>
+          <h3>{t('w.how.s3')}</h3>
+          <p>{t('w.how.s3b')}</p>
+          <div className="product-shot" style={{ ...shot, ...card, display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <span style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <span style={chip}><BadgeCheck size={14} aria-hidden />{t('w.hero.toChief')}</span>
+              <span style={chip}>{t('w.how.s3tag')}</span>
+            </span>
+            <strong style={{ fontSize: 15 }}>{t('w.how.s3x')}</strong>
           </div>
-        </div>
-      </div>
+        </li>
+      </ol>
     </section>
   )
 }
@@ -416,7 +379,7 @@ export default function Landing() {
         </div>
       </section>
 
-      <StickySteps />
+      <HowItWorks />
 
       <section id="protection" className="reveal" style={{ display: 'flex', flexWrap: 'wrap', gap: '32px 64px', alignItems: 'flex-start', scrollMarginTop: 96 }}>
         <div style={{ flex: '1 1 360px', minWidth: 0 }}>
@@ -506,15 +469,6 @@ export default function Landing() {
           </div>
         </section>
       )}
-
-      <section className="reveal" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 20, padding: '72px 24px', borderRadius: 32, background: '#051F44', color: '#fff' }}>
-        <h2 style={{ margin: 0, maxWidth: 720, fontFamily: '"Inter Display", Inter, sans-serif', fontWeight: 560, fontSize: 'clamp(36px, 4.6vw, 60px)', lineHeight: 0.95, letterSpacing: '-0.032em' }}>{t('w.hero.title')}</h2>
-        <p style={{ margin: 0, maxWidth: 520, fontSize: 18, lineHeight: 1.5, color: 'rgba(255,255,255,0.76)' }}>{t('w.hero.lead')}</p>
-        <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
-          <Link to="/hospitals" style={bigGreen}><Search size={18} strokeWidth={2} aria-hidden />{t('w.nav.find')}</Link>
-          <a href="#request" style={{ ...bigWhite, background: 'transparent', color: '#fff', borderColor: 'rgba(255,255,255,0.35)' }}><Building2 size={18} strokeWidth={2} aria-hidden />{t('w.nav.connect')}</a>
-        </div>
-      </section>
 
       <section id="find" className="reveal" style={{ display: 'flex', flexWrap: 'wrap', gap: '24px 64px', alignItems: 'center', padding: '40px 0', borderTop: `1px solid ${C.line}`, borderBottom: `1px solid ${C.line}` }}>
         <div style={{ flex: '1 1 360px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>

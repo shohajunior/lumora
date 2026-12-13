@@ -664,14 +664,15 @@
       "lead": "Three checks. Then the review counts.",
       "s1": "Scan the QR",
       "s1b": "The code at reception changes every 30 seconds.",
-      "s1x": "Chimgan reception",
-      "s1y": "A photo of the screen does not work",
-      "s2": "Take a live photo with GPS",
-      "s2b": "The camera and your location show you are actually there.",
+      "s1x": "Charvak Lakeview reception",
+      "s1y": "Every place gets its own QR code",
+      "s2": "Speak or type, with a live photo",
+      "s2b": "GPS and the in-app camera show you are actually there.",
       "s2x": "Live photo · GPS on",
       "s3": "Leave a verified review",
       "s3b": "It counts toward the Trust Score. A venue cannot buy that.",
-      "s3x": "The pool was open. The room matched the photos."
+      "s3x": "The pool was open. The room matched the photos.",
+      "s3tag": "Pool"
     },
     "prot": {
       "title": "Four checks. Then it counts.",

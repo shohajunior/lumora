@@ -13,6 +13,14 @@ export function PublicLayout() {
   const { t } = useTranslation()
   const { pathname, hash } = useLocation()
   const [who, setWho] = useState('')
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     let dead = false
@@ -74,8 +82,8 @@ export function PublicLayout() {
 
   return (
     <div style={{ minHeight: '100dvh', background: '#fff', fontFamily: FONT, color: C.ink, lineHeight: 1.5, fontSize: 16, overflowX: 'clip' }}>
-      <header style={{ position: 'sticky', top: 0, zIndex: 40, background: 'rgba(255,255,255,0.9)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', borderBottom: `1px solid ${C.line}` }}>
-        <div style={{ maxWidth: 1240, margin: '0 auto', padding: '10px clamp(16px, 4vw, 48px)', display: 'flex', alignItems: 'center', gap: 16 }}>
+      <header className={scrolled ? 'site-header is-scrolled' : 'site-header'}>
+        <div className="site-header-row">
           <Link to="/" className="brand-lockup" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', flex: 'none' }}>
             <LogoLockup mark={44} />
           </Link>

@@ -664,14 +664,15 @@
       "lead": "Uchta tekshiruv. Keyin fikr hisobga olinadi.",
       "s1": "QR kodni skanerlang",
       "s1b": "Qabulxonadagi kod har 30 soniyada yangilanadi.",
-      "s1x": "Chimgan qabulxonasi",
-      "s1y": "Ekran suratidan foyda yoʻq",
-      "s2": "GPS bilan jonli foto oling",
-      "s2b": "Kamera va joylashuv siz shu yerda ekaningizni koʻrsatadi.",
+      "s1x": "Charvak Lakeview qabulxonasi",
+      "s1y": "Har bir joyning oʻz QR-kodi bor",
+      "s2": "Gapiring yoki yozing, jonli rasm bilan",
+      "s2b": "GPS va ilova kamerasi rostdan ham oʻsha yerdaligingizni koʻrsatadi.",
       "s2x": "Jonli foto · GPS yoniq",
       "s3": "Tasdiqlangan fikr qoldiring",
       "s3b": "U ishonch balliga kiradi. Joy buni sotib ololmaydi.",
-      "s3x": "Basseyn ochiq edi. Xona rasmlarga mos."
+      "s3x": "Basseyn ochiq edi. Xona rasmlarga mos.",
+      "s3tag": "Basseyn"
     },
     "prot": {
       "title": "Toʻrtta tekshiruv. Keyin hisoblanadi.",
