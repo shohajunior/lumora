@@ -708,7 +708,7 @@
       "onRequest": "Soʻrov boʻyicha",
       "perMonth": "soʻm / oy",
       "h1": "Sahifangiz va aylanuvchi QR",
-      "h2": "Sayro orqali bronning 8%",
+      "h2": "Kafolatlangan bronning 8%",
       "h3": "Fikrlarga javob",
       "h4": "Ball mustaqil qoladi",
       "network": "Tarmoq",
@@ -722,7 +722,8 @@
       "p2": "Reklama deb yoziladi",
       "p3": "Ishonch ballini oʻzgartirmaydi",
       "p4": "Haqiqat farqini oʻzgartirmaydi",
-      "from": "dan"
+      "from": "dan",
+      "note": "Sayyohlar hech qachon toʻlamaydi. Joy sahifasi ishga tushgan kundan oyiga 350 000 soʻm toʻlaydi, 8% esa faqat Sayro orqali qilingan bron tasdiqlanib, mehmon kelganda olinadi. Reklama sifatida koʻrsatilgan joy belgilanadi va ishonch balli yoki haqiqat farqini hech qachon oʻzgartirmaydi."
     },
     "lead": {
       "title": "Joyingizni qoʻshing",
