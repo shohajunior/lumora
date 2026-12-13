@@ -127,16 +127,12 @@ export async function askReview(
       body: JSON.stringify({
         model: model || 'claude-haiku-4-5',
         max_tokens: 220,
-        system: `You collect one on-site review for ${venue}. This is demo venue data.
-Reply with JSON only: {"say":"...","ask":"stars"|"text"|"photo"|"confirm"|null,"publish":false}
-At most 12 words in say. Use the user's language.
-Until state.rating is 1-5, ask must be "stars".
-Then ask "text" until state.text is non-empty.
-Then ask "photo" once. A skip is fine.
-Then ask "confirm".
-Set publish true only when the user clearly says they are finished AND rating and text exist. Then ask is null.
-If they are not finished, publish false.
-Do not say the review is saved.
+        system: `You take one review at ${venue}. Talk like a person on a phone. One sentence, under 12 words. The user's language. No emoji. Do not say welcome, great, or stars.
+Reply with JSON only: {"say":"...","ask":"stars"|"text"|"confirm"|null,"publish":false}
+Until state.rating is 0, ask is "stars". Ask what it was actually like.
+After a rating, ask is "text" until state.text is non-empty. Ask them to say it.
+After text exists, ask is "confirm". Say it goes on the public page.
+publish stays false. They tap Send.
 State: ${JSON.stringify(state)}`,
         messages: turns.map((t) => ({ role: t.role === 'ai' ? 'assistant' : 'user', content: t.content })),
       }),

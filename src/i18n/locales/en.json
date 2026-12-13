@@ -1027,7 +1027,11 @@
       "no": "Not yet",
       "swear": "Take the swearing out.",
       "far": "You are not at this place, so it was not published.",
-      "loc": "Checking you are actually there.",
+      "loc": "Checking location",
+      "locDone": "Location checked",
+      "verified": "Verified visit",
+      "today": "today",
+      "voice": "Hold to talk",
       "published": "Published.",
       "missing": "This QR does not match a place.",
       "placeholder": "A few words"

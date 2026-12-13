@@ -1027,7 +1027,11 @@
       "no": "Hali yoʻq",
       "swear": "Soʻkinishni olib tashlang.",
       "far": "Siz joyda emassiz, sharh chiqmadi.",
-      "loc": "Joyda ekaningiz tekshirilmoqda.",
+      "loc": "Joylashuv tekshirilmoqda",
+      "locDone": "Joylashuv tekshirildi",
+      "verified": "Tasdiqlangan tashrif",
+      "today": "bugun",
+      "voice": "Aytish uchun ushlab turing",
       "published": "Joylandi.",
       "missing": "Bu QR joyga tegishli emas.",
       "placeholder": "Bir necha soʻz"

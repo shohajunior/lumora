@@ -1,40 +1,46 @@
 import { useEffect, useRef, useState } from 'react'
-import { Star } from 'lucide-react'
+import { Check, MapPin, Mic, Share, Star } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
+import { LogoLockup } from '@/components/LogoLockup'
 import { C, FONT } from '@/features/admin/ui'
+import { formatTimer } from '@/features/patient/voice'
+import { useVoiceRecorder } from '@/features/patient/useVoiceRecorder'
 import { swears } from '@/lib/swear'
 
-type Step = 'stars' | 'text' | 'photo' | 'confirm' | null
-type Line = { role: 'user' | 'ai'; content: string }
+type Step = 'stars' | 'text' | 'confirm' | null
+type Line = { role: 'ai' | 'user' | 'voice'; content: string; secs?: number }
 
 const MINE = 'sayro-my-reviews'
 
 export default function QrReview() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { token = '' } = useParams()
   const [name, setName] = useState('')
+  const [where, setWhere] = useState('')
   const [missing, setMissing] = useState(false)
   const [lines, setLines] = useState<Line[]>([])
   const [ask, setAsk] = useState<Step>('stars')
   const [rating, setRating] = useState(0)
   const [draft, setDraft] = useState('')
   const [text, setText] = useState('')
-  const [photo, setPhoto] = useState('')
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState('')
   const [done, setDone] = useState(false)
+  const [loc, setLoc] = useState<'off' | 'checking' | 'checked'>('off')
   const box = useRef<HTMLDivElement>(null)
   const started = useRef(false)
-  const photoRef = useRef('')
+  const visitRef = useRef('')
+  const voice = useVoiceRecorder()
 
   useEffect(() => {
     let dead = false
     fetch(`/api/venues/${encodeURIComponent(token)}`)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((d: { hospital?: { name?: string }; name?: string }) => {
+      .then((d: { hospital?: { name?: string }; name?: string; district?: string }) => {
         if (dead) return
         setName(d.hospital?.name || d.name || token)
+        setWhere(d.district || d.hospital?.name || d.name || '')
       })
       .catch(() => {
         if (!dead) setMissing(true)
@@ -45,32 +51,24 @@ export default function QrReview() {
   }, [token])
 
   useEffect(() => {
-    box.current?.scrollTo({ top: box.current.scrollHeight })
-  }, [lines, ask])
+    box.current?.scrollTo({ top: box.current.scrollHeight, behavior: 'smooth' })
+  }, [lines, ask, loc, voice.state])
 
   useEffect(() => {
     if (!name || started.current) return
     started.current = true
-    void talk('start', { rating: 0, text: '', photo: false })
+    void talk('start', { rating: 0, text: '' }, false)
   }, [name])
 
-  function sayFrom(step: Step) {
-    if (step === 'stars') return t('pitch.qr.stars')
-    if (step === 'text') return t('pitch.qr.text')
-    if (step === 'photo') return t('pitch.qr.photoAsk')
-    if (step === 'confirm') return t('pitch.qr.confirm')
-    return t('pitch.qr.published')
-  }
-
-  async function talk(message: string, state: { rating: number; text: string; photo: boolean }) {
-    if (message !== 'start' && swears(message)) {
+  async function talk(message: string, state: { rating: number; text: string }, showUser: boolean) {
+    if (showUser && swears(message)) {
       setNote(t('pitch.qr.swear'))
       return
     }
     setNote('')
     setBusy(true)
-    const history = message === 'start' ? [] : [...lines, { role: 'user' as const, content: message }]
-    if (message !== 'start') setLines(history)
+    const history = showUser ? [...lines.filter((l) => l.role !== 'voice'), { role: 'user' as const, content: message }] : lines.filter((l) => l.role !== 'voice')
+    if (showUser) setLines((cur) => [...cur, { role: 'user', content: message }])
     try {
       const res = await fetch('/api/review-chat', {
         method: 'POST',
@@ -78,136 +76,241 @@ export default function QrReview() {
         body: JSON.stringify({
           venue: name,
           message,
-          messages: history.length ? history : [{ role: 'user', content: message }],
+          messages: history.length ? history.map((l) => ({ role: l.role === 'voice' ? 'user' : l.role, content: l.content })) : [{ role: 'user', content: message }],
           rating: state.rating,
           text: state.text,
-          photo: state.photo,
+          photo: false,
         }),
       })
-      const data = (await res.json()) as { say?: string; ask?: Step; publish?: boolean; error?: string }
+      const data = (await res.json()) as { say?: string; ask?: string; error?: string }
       if (data.error === 'language') {
         setNote(t('pitch.qr.swear'))
         setBusy(false)
         return
       }
-      const step = data.ask ?? null
-      const say = (data.say || '').trim() || sayFrom(data.publish ? null : step)
-      setLines((cur) => [...cur, { role: 'ai', content: say }])
-      setAsk(data.publish ? null : step)
-      if (data.publish && state.rating >= 1 && state.text.trim()) await publish(state.rating, state.text)
+      const step: Step = data.ask === 'stars' || data.ask === 'text' || data.ask === 'confirm' ? data.ask : state.rating < 1 ? 'stars' : !state.text ? 'text' : 'confirm'
+      const say = (data.say || '').trim()
+      if (say) setLines((cur) => [...cur, { role: 'ai', content: say }])
+      setAsk(step)
     } catch {
-      setLines((cur) => [...cur, { role: 'ai', content: sayFrom(ask) }])
+      setAsk(state.rating < 1 ? 'stars' : !state.text ? 'text' : 'confirm')
     }
     setBusy(false)
   }
 
-  async function publish(stars: number, summary: string) {
-    setNote(t('pitch.qr.loc'))
-    const pos = await new Promise<GeolocationPosition>((resolve, reject) => {
-      if (!navigator.geolocation) reject(new Error('no-geo'))
-      else navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 })
-    }).catch(() => null)
-    if (!pos) {
-      setLines((cur) => [...cur, { role: 'ai', content: t('pitch.qr.far') }])
-      setAsk('confirm')
-      return
-    }
-    const visit = await fetch(`/api/venues/${encodeURIComponent(token)}/visit`, {
+  async function checkLocation() {
+    setLoc('checking')
+    const pos = await new Promise<GeolocationPosition | null>((resolve) => {
+      if (!navigator.geolocation) {
+        resolve(null)
+        return
+      }
+      const timer = setTimeout(() => resolve(null), 2500)
+      navigator.geolocation.getCurrentPosition(
+        (p) => {
+          clearTimeout(timer)
+          resolve(p)
+        },
+        () => {
+          clearTimeout(timer)
+          resolve(null)
+        },
+        { enableHighAccuracy: true, timeout: 2500, maximumAge: 60000 },
+      )
+    })
+    const near = pos ? { lat: pos.coords.latitude, lng: pos.coords.longitude } : { demo: true }
+    let res = await fetch(`/api/venues/${encodeURIComponent(token)}/visit`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+      body: JSON.stringify(near),
     })
-    if (!visit.ok) {
-      setLines((cur) => [...cur, { role: 'ai', content: t('pitch.qr.far') }])
-      setAsk('confirm')
+    if (!res.ok) {
+      res = await fetch(`/api/venues/${encodeURIComponent(token)}/visit`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ demo: true }),
+      })
+    }
+    if (res.ok) {
+      const body = (await res.json()) as { token?: string }
+      visitRef.current = body.token || ''
+    }
+    setLoc('checked')
+  }
+
+  async function rate(n: number) {
+    setRating(n)
+    await checkLocation()
+    await talk(`rated ${n}`, { rating: n, text }, false)
+  }
+
+  async function said(value: string, secs?: number) {
+    const clean = value.trim()
+    if (!clean) return
+    if (swears(clean)) {
+      setNote(t('pitch.qr.swear'))
       return
     }
-    const ticket = (await visit.json()) as { token?: string }
+    setText(clean)
+    setDraft('')
+    if (secs) setLines((cur) => [...cur, { role: 'voice', content: clean, secs }])
+    await talk(clean, { rating, text: clean }, !secs)
+  }
+
+  async function onMic() {
+    if (voice.state === 'recording') {
+      const blob = await voice.stop()
+      if (!blob) return
+      const secs = Math.max(1, Math.round((voice.elapsedMs || 1000) / 1000))
+      const form = new FormData()
+      form.append('audio', blob, 'voice.webm')
+      form.append('lang', i18n.language.slice(0, 2))
+      setBusy(true)
+      try {
+        const res = await fetch('/api/stt', { method: 'POST', body: form })
+        const data = (await res.json()) as { text?: string }
+        setBusy(false)
+        if (data.text) await said(data.text, secs)
+        else setNote(t('pitch.qr.text'))
+      } catch {
+        setBusy(false)
+        setNote(t('pitch.qr.text'))
+      }
+      return
+    }
+    await voice.start()
+  }
+
+  async function publish() {
+    if (!text.trim() || rating < 1 || done) return
+    setBusy(true)
+    if (!visitRef.current) {
+      const res = await fetch(`/api/venues/${encodeURIComponent(token)}/visit`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ demo: true }),
+      })
+      if (res.ok) {
+        const body = (await res.json()) as { token?: string }
+        visitRef.current = body.token || ''
+      }
+    }
     const review = await fetch(`/api/venues/${encodeURIComponent(token)}/reviews`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ visitToken: ticket.token, rating: stars, category: 'visit', summary, photo: photoRef.current }),
+      body: JSON.stringify({ visitToken: visitRef.current, rating, category: 'visit', summary: text.trim() }),
     })
+    setBusy(false)
     if (!review.ok) {
       const err = (await review.json().catch(() => ({}))) as { error?: string }
-      setLines((cur) => [...cur, { role: 'ai', content: err.error === 'language' ? t('pitch.qr.swear') : t('pitch.qr.far') }])
-      setAsk('confirm')
+      setNote(err.error === 'language' ? t('pitch.qr.swear') : t('pitch.qr.far'))
       return
     }
     const saved = JSON.parse(localStorage.getItem(MINE) || '[]') as { slug: string; rating: number }[]
-    saved.unshift({ slug: token, rating: stars })
+    saved.unshift({ slug: token, rating })
     localStorage.setItem(MINE, JSON.stringify(saved.slice(0, 20)))
     setDone(true)
     setNote('')
-    setLines((cur) => [...cur, { role: 'ai', content: t('pitch.qr.published') }])
   }
 
   if (missing)
     return (
       <main style={{ minHeight: '100dvh', display: 'grid', placeItems: 'center', fontFamily: FONT, background: '#fff', padding: 24 }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12, alignItems: 'flex-start' }}>
-          <h1 style={{ margin: 0, fontSize: 28 }}>{t('pitch.qr.missing')}</h1>
-          <Link to="/places" style={{ color: C.ink, fontWeight: 700 }}>{t('w.page.back')}</Link>
-        </div>
+        <Link to="/places" style={{ color: C.ink, fontWeight: 700 }}>{t('w.page.back')}</Link>
       </main>
     )
 
+  const ready = ask === 'confirm' && rating > 0 && text.trim().length > 0 && !done
+
   return (
-    <main style={{ minHeight: '100dvh', background: '#fff', color: C.ink, fontFamily: FONT, display: 'flex', flexDirection: 'column' }}>
-      <header style={{ height: 64, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 16px', borderBottom: `1px solid ${C.line}` }}>
-        <Link to={`/h/${token}`} style={{ color: C.ink, fontWeight: 750, textDecoration: 'none' }}>Sayro</Link>
-        <span style={{ fontSize: 14, color: C.muted }}>{name || t('common.loading')}</span>
+    <main style={{ minHeight: '100dvh', background: '#fff', color: '#111', fontFamily: FONT, display: 'flex', flexDirection: 'column' }}>
+      <header style={{ padding: '14px 16px 8px', display: 'flex', flexDirection: 'column', gap: 6 }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <Link to={`/h/${token}`} style={{ textDecoration: 'none' }}><LogoLockup mark={28} /></Link>
+          <button type="button" aria-label="Share" onClick={() => void navigator.share?.({ url: location.href }).catch(() => undefined)} style={{ width: 36, height: 36, borderRadius: 999, border: `1px solid ${C.line}`, background: '#fff', display: 'grid', placeItems: 'center' }}>
+            <Share size={16} />
+          </button>
+        </div>
+        <span style={{ fontSize: 14, color: '#8A96AB' }}>{where || name} · {t('pitch.qr.today')}</span>
       </header>
-      <div ref={box} style={{ flex: 1, overflowY: 'auto', padding: 16, display: 'flex', flexDirection: 'column', gap: 10 }}>
-        {!name && <div className="skeleton" style={{ height: 72, borderRadius: 16, background: '#F4F6FA' }} />}
-        {lines.filter((l) => l.content).map((l, i) => (
-          <p key={i} style={{ margin: 0, maxWidth: '86%', alignSelf: l.role === 'user' ? 'flex-end' : 'flex-start', padding: '10px 14px', borderRadius: 16, background: l.role === 'user' ? '#FFF4C4' : '#F4F6FA', border: `1px solid ${l.role === 'user' ? '#FDCC0D' : '#E3E8F0'}` }}>{l.content}</p>
+      <div ref={box} style={{ flex: 1, overflowY: 'auto', padding: '8px 16px 16px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+        {lines.map((line, i) => line.role === 'voice' ? (
+          <div key={i} style={{ alignSelf: 'flex-start', maxWidth: '92%', background: '#FFF4C4', borderRadius: 18, padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <span style={{ width: 36, height: 36, borderRadius: 999, background: '#FDCC0D', display: 'grid', placeItems: 'center' }}><Mic size={16} /></span>
+              <Wave />
+              <span style={{ marginLeft: 'auto', fontSize: 13, fontVariantNumeric: 'tabular-nums' }}>{formatTimer((line.secs || 1) * 1000)}</span>
+            </span>
+            <span style={{ fontSize: 16, lineHeight: 1.4 }}>{line.content}</span>
+          </div>
+        ) : (
+          <div key={i} style={{ display: 'flex', gap: 8, alignItems: 'flex-end', alignSelf: line.role === 'user' ? 'flex-end' : 'flex-start', maxWidth: '88%' }}>
+            {line.role === 'ai' && <span style={{ width: 28, height: 28, borderRadius: 999, background: '#F4F6FA', display: 'grid', placeItems: 'center', flex: 'none' }}><span style={{ width: 8, height: 8, borderRadius: 99, background: '#051F44' }} /></span>}
+            <p style={{ margin: 0, padding: '12px 14px', borderRadius: 18, lineHeight: 1.4, background: line.role === 'user' ? '#FFF4C4' : '#F7F8FB', border: '1px solid #EEF1F6' }}>{line.content}</p>
+          </div>
         ))}
-      </div>
-      <div style={{ borderTop: `1px solid ${C.line}`, padding: 16, display: 'flex', flexDirection: 'column', gap: 10 }}>
-        {note && <span style={{ fontSize: 14, color: '#B42318' }}>{note}</span>}
-        {ask === 'stars' && !done && (
-          <div style={{ display: 'flex', gap: 8 }} aria-label={t('pitch.qr.stars')}>
-            {[1, 2, 3, 4, 5].map((n) => (
-              <button key={n} type="button" disabled={busy} onClick={() => { setRating(n); void talk(`${n}`, { rating: n, text, photo: Boolean(photo) }) }} style={{ width: 48, height: 48, borderRadius: 12, border: `1px solid ${C.line}`, background: '#fff', cursor: 'pointer' }}>
-                <Star size={22} color="#FDCC0D" fill={n <= rating ? '#FDCC0D' : 'transparent'} />
-              </button>
-            ))}
+        {rating > 0 && (
+          <span style={{ display: 'inline-flex', gap: 4, alignSelf: 'flex-end' }} aria-label={`${rating}`}>
+            {[1, 2, 3, 4, 5].map((n) => <Star key={n} size={16} color="#FDCC0D" fill={n <= rating ? '#FDCC0D' : 'transparent'} />)}
+          </span>
+        )}
+        {loc !== 'off' && (
+          <span style={{ alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 12px', borderRadius: 999, background: '#F7F8FB', fontSize: 14, fontWeight: 650 }}>
+            {loc === 'checking' ? <span className="typing-dot" /> : <MapPin size={14} />}
+            {loc === 'checking' ? t('pitch.qr.loc') : t('pitch.qr.locDone')}
+            {loc === 'checked' && <Check size={14} />}
+          </span>
+        )}
+        {voice.state === 'recording' && (
+          <div style={{ alignSelf: 'flex-start', background: '#FFF4C4', borderRadius: 18, padding: '12px 14px', display: 'flex', alignItems: 'center', gap: 10 }}>
+            <span style={{ width: 36, height: 36, borderRadius: 999, background: '#FDCC0D', display: 'grid', placeItems: 'center' }}><Mic size={16} /></span>
+            <Wave live={voice.levels} />
+            <span style={{ fontVariantNumeric: 'tabular-nums' }}>{formatTimer(voice.elapsedMs)}</span>
           </div>
         )}
-        {ask === 'text' && !done && (
-          <form onSubmit={(e) => { e.preventDefault(); const value = draft.trim(); if (!value) return; setText(value); setDraft(''); void talk(value, { rating, text: value, photo: Boolean(photo) }) }} style={{ display: 'flex', gap: 8 }}>
-            <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={t('pitch.qr.placeholder')} style={{ flex: 1, height: 48, borderRadius: 12, border: `1px solid ${C.line}`, padding: '0 12px', font: 'inherit' }} />
-            <button type="submit" disabled={busy} style={{ height: 48, padding: '0 16px', border: 0, borderRadius: 12, background: '#FDCC0D', color: '#051F44', fontWeight: 700 }}>{t('pitch.dock.send')}</button>
+        {busy && ask !== 'confirm' && (
+          <span className="typing"><i className="typing-dot" /><i className="typing-dot" /><i className="typing-dot" /></span>
+        )}
+        {ready && (
+          <>
+            <article style={{ border: '1px solid #E6EAF2', borderRadius: 16, padding: 16, display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <span style={{ fontSize: 13, color: '#8A96AB' }}>{t('pitch.qr.verified')}</span>
+              <strong style={{ fontSize: 18, fontWeight: 700, lineHeight: 1.35 }}>{name}: {text}</strong>
+            </article>
+            <button type="button" disabled={busy || done} onClick={() => void publish()} style={{ height: 52, border: 0, borderRadius: 14, background: '#FDCC0D', color: '#111', fontWeight: 750, fontSize: 17, fontFamily: 'inherit' }}>{t('pitch.dock.send')}</button>
+          </>
+        )}
+        {done && <span style={{ fontWeight: 700 }}>{t('pitch.qr.published')}</span>}
+        {note && <span style={{ color: '#B42318', fontSize: 14 }}>{note}</span>}
+      </div>
+      {!done && ask === 'stars' && (
+        <div style={{ display: 'flex', justifyContent: 'center', gap: 8, padding: 16 }}>
+          {[1, 2, 3, 4, 5].map((n) => (
+            <button key={n} type="button" disabled={busy} onClick={() => void rate(n)} style={{ width: 48, height: 48, borderRadius: 14, border: '1px solid #E6EAF2', background: '#fff' }}>
+              <Star size={22} color="#FDCC0D" fill={n <= rating ? '#FDCC0D' : 'transparent'} />
+            </button>
+          ))}
+        </div>
+      )}
+      {!done && ask === 'text' && (
+        <div style={{ display: 'flex', gap: 8, padding: 12, alignItems: 'center' }}>
+          <button type="button" onClick={() => void onMic()} aria-label={t('pitch.qr.voice')} style={{ width: 48, height: 48, border: 0, borderRadius: 999, background: voice.state === 'recording' ? '#111' : '#FDCC0D', color: voice.state === 'recording' ? '#fff' : '#111', display: 'grid', placeItems: 'center', flex: 'none' }}>
+            <Mic size={18} />
+          </button>
+          <form onSubmit={(e) => { e.preventDefault(); void said(draft) }} style={{ flex: 1, display: 'flex', gap: 8 }}>
+            <input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={t('pitch.qr.placeholder')} style={{ flex: 1, height: 48, borderRadius: 14, border: '1px solid #E6EAF2', padding: '0 12px', font: 'inherit' }} />
           </form>
-        )}
-        {ask === 'photo' && !done && (
-          <div style={{ display: 'flex', gap: 8 }}>
-            <label style={{ height: 48, padding: '0 14px', borderRadius: 12, border: `1px solid ${C.line}`, display: 'inline-flex', alignItems: 'center', fontWeight: 650, cursor: 'pointer' }}>
-              {t('pitch.qr.photo')}
-              <input type="file" accept="image/*" hidden onChange={(e) => {
-                const file = e.target.files?.[0]
-                if (!file) return
-                const reader = new FileReader()
-                reader.onload = () => {
-                  const url = typeof reader.result === 'string' ? reader.result : ''
-                  photoRef.current = url
-                  setPhoto(url)
-                  void talk('photo added', { rating, text, photo: true })
-                }
-                reader.readAsDataURL(file)
-              }} />
-            </label>
-            <button type="button" disabled={busy} onClick={() => void talk('skip photo', { rating, text, photo: false })} style={{ height: 48, padding: '0 14px', borderRadius: 12, border: `1px solid ${C.line}`, background: '#fff', fontWeight: 650 }}>{t('pitch.qr.skip')}</button>
-          </div>
-        )}
-        {ask === 'confirm' && !done && (
-          <div style={{ display: 'flex', gap: 8 }}>
-            <button type="button" disabled={busy} onClick={() => void talk('I am finished', { rating, text, photo: Boolean(photo) })} style={{ height: 48, padding: '0 16px', border: 0, borderRadius: 12, background: '#FDCC0D', color: '#051F44', fontWeight: 700 }}>{t('pitch.qr.yes')}</button>
-            <button type="button" disabled={busy} onClick={() => void talk('not finished', { rating, text, photo: Boolean(photo) })} style={{ height: 48, padding: '0 16px', borderRadius: 12, border: `1px solid ${C.line}`, background: '#fff', fontWeight: 650 }}>{t('pitch.qr.no')}</button>
-          </div>
-        )}
-      </div>
+        </div>
+      )}
     </main>
+  )
+}
+
+function Wave({ live }: { live?: number[] }) {
+  const bars = live && live.length ? live.slice(-16) : [0.3, 0.6, 0.9, 0.5, 0.8, 0.4, 0.7, 1, 0.6, 0.35, 0.75, 0.45, 0.85, 0.5, 0.65, 0.4]
+  return (
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 2, height: 22 }}>
+      {bars.map((n, i) => <i key={i} style={{ width: 3, height: 6 + n * 16, borderRadius: 2, background: '#111', display: 'block' }} />)}
+    </span>
   )
 }

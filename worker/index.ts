@@ -279,7 +279,7 @@ async function reviewChat(env: Env, body: unknown) {
   const history = turns.length ? turns : [{ role: 'user' as const, content: message }]
   const answer = await askReview(env.ANTHROPIC_API_KEY, env.ANTHROPIC_MODEL, venue, history, { rating, text, photo })
   if (answer) return json(answer)
-  const ask = rating < 1 ? 'stars' : !text.trim() ? 'text' : !photo && !/skip/i.test(message) ? 'photo' : 'confirm'
+  const ask = rating < 1 ? 'stars' : !text.trim() ? 'text' : 'confirm'
   const publish = /finish|done|yes|tayyor|готово|ha\b/i.test(message) && rating >= 1 && text.trim().length > 0
   return json({ say: '', ask: publish ? null : ask, publish, fallback: true })
 }
