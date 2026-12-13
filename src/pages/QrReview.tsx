@@ -248,9 +248,9 @@ export default function QrReview() {
             <span style={{ fontSize: 16, lineHeight: 1.4 }}>{line.content}</span>
           </div>
         ) : (
-          <div key={i} style={{ display: 'flex', gap: 8, alignItems: 'flex-end', alignSelf: line.role === 'user' ? 'flex-end' : 'flex-start', maxWidth: '88%' }}>
+          <div key={i} style={{ display: 'flex', gap: 8, alignItems: 'flex-end', alignSelf: line.role === 'user' ? 'flex-end' : 'flex-start', maxWidth: '88%', minWidth: 0 }}>
             {line.role === 'ai' && <span style={{ width: 28, height: 28, borderRadius: 999, background: '#F4F6FA', color: '#8A96AB', display: 'grid', placeItems: 'center', flex: 'none' }}><UserRound size={14} /></span>}
-            <p style={{ margin: 0, padding: '12px 14px', borderRadius: 18, lineHeight: 1.4, background: line.role === 'user' ? '#FFF4C4' : '#F7F8FB', border: '1px solid #EEF1F6' }}>{line.content}</p>
+            <p style={{ margin: 0, minWidth: 0, padding: '12px 14px', borderRadius: 18, lineHeight: 1.4, background: line.role === 'user' ? '#FFF4C4' : '#F7F8FB', border: '1px solid #EEF1F6' }}>{line.content}</p>
           </div>
         ))}
         {loc !== 'off' && (
@@ -283,9 +283,9 @@ export default function QrReview() {
         {note && <span style={{ color: '#B42318', fontSize: 14 }}>{note}</span>}
       </div>
       {!done && ask === 'stars' && (
-        <div style={{ display: 'flex', justifyContent: 'center', gap: 8, padding: 16 }}>
+        <div style={{ width: '100%', boxSizing: 'border-box', display: 'grid', gridTemplateColumns: 'repeat(5, minmax(0, 1fr))', gap: 8, padding: '12px 20px calc(16px + env(safe-area-inset-bottom))' }}>
           {([1, 2, 3, 4, 5] as const).map((n) => (
-            <button key={n} type="button" disabled={busy || loc === 'checking'} onClick={() => void rate(n)} aria-label={String(n)} style={{ width: 52, height: 52, borderRadius: 16, border: rating === n ? '2px solid #111' : '1px solid #E6EAF2', background: '#fff' }}>
+            <button key={n} type="button" disabled={busy || loc === 'checking'} onClick={() => void rate(n)} aria-label={String(n)} style={{ width: '100%', aspectRatio: '1', maxHeight: 64, margin: '0 auto', padding: 0, borderRadius: 16, border: rating === n ? '2px solid #111' : '1px solid #E6EAF2', background: '#fff', display: 'grid', placeItems: 'center' }}>
               <Face mood={n} />
             </button>
           ))}
