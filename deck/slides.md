@@ -95,19 +95,20 @@ Charts: `deck/charts/` (regenerate with `python deck/make_charts.py`). Draft dec
 **On slide (13 words)**
 > Search → Compare trust → Live crowd → Book with guarantee → Verified review → Next family
 
-**Visual:** 6 phone screenshots in a row, numbered 1–6 (placeholders until real screens arrive). Corner label "Demo data". Then switch to live demo (backup: `deck/backup_video_script.md`).
+**Visual:** 6 real phone screenshots in a row, numbered 1–6 (Ask Sayro, compare, venue, booking, demo visit, reviews). Corner label "Demo data". Then switch to live demo (backup: `deck/backup_video_script.md`).
 **Demo venue:** "Charvak Lakeview Resort", illustrative demo entry, not a real business; reviews and photos are seeded sample data.
 **Numbers shown in demo (demo data, not stats):** Reality Gap 12 vs 62 (as in the app); "Crowd: Low, 12 min ago, 14 visitors"; budget under UZS 1.5 M.
-**Say (0:40):** "Watch. Nodira asks…" (§13).
+**Say (0:40):** "Watch. Nodira asks…" (§13). The visit in the hall is a labelled demo (GPS is far from Charvak). **Do not post a review live:** it changes 8.6 and 12.
 
-## 8. Reality Gap AI + AI trip assistant · Task 6
+## 8. Reality Gap + trip assistant · Task 6
 
 **On slide (24 words)**
-> **Reality Gap**: AI compares the ad with this week's visitor photos.
+> **Reality Gap**: the ad vs what visitors found this week.
 > 0 = matches, 100 = totally different.
 > Major gap triggers the refund review.
 
-**Visual:** left: ad photo vs this week's visitor photo side by side, gap badge "12 · Matches" (green) and "62 · Major gap" (red); AI note "Pool: closed in 3 of 3 recent visits". Right: assistant chat bubble "quiet place near Charvak this Saturday, kids, pool must work".
+**Visual:** left: ad photo vs this week's visitor photo side by side, gap badge "12 · Matches" (green) and "62 · Major gap" (red); note "Visitors report a wide gap between the ad and this week". Right: screenshot of the Ask Sayro reply.
+**Honesty:** the assistant reads our database (no LLM, never say Gemini); gap numbers are demo data and AI photo comparison is the next step; do not claim a photo shows a closed pool.
 **Numbers:**
 - Bands 0–15 Matches, 16–35 Some differences, 36+ Major gap.
 - Category weights room 30%, pool/water 25%, facilities 20%, view 15%, food 10% (**ASSUMPTION**, tuned on pilot data).
@@ -121,7 +122,8 @@ Charts: `deck/charts/` (regenerate with `python deck/make_charts.py`). Draft dec
 > QR rotating every 30 s + GPS + live in-app photo.
 > Venues can't pay to change their Trust Score.
 
-**Visual:** 3 icons in a row: QR → location pin → camera, each with "what it stops" (no visit / fake GPS / stock or AI photos). Below: shield "Trust firewall". Screenshot placeholder: "Verified visit ✓" screen.
+**Visual:** 3 icons in a row: QR → location pin → camera, each with "what it stops" (no visit / fake GPS / stock or AI photos). Below: shield "Trust firewall". Screenshot: the "I'm here" demo visit screen.
+**Prototype today:** GPS check + phone photo + visit token. Rotating QR and Play Integrity are next.
 **Numbers:**
 - QR rotates every 30 s; GPS radius ~300 m (**ASSUMPTION**); Android Play Integrity against mock-location.
 - 2 reviews/day per phone; one review per visit; burst quarantine.
@@ -208,4 +210,4 @@ Arithmetic re-checked: revenue lines sum to 111 / 882 / 2,838; costs to 260 / 1,
 
 ## Open flags for Otabek
 - PRODUCT.md §6 notes the organizers' mock card used "Trust score 8.7/10, Reality gap 6%"; the app and the deck now use Trust Score 0–10 and Reality Gap 0–100%. PRODUCT.md still says Trust 0–100.
-- Roadmap puts the AI trip assistant in Month 10–18, but it is the hero of today's demo. If asked: "built in the prototype today, rolled out to users with booking."
+- Roadmap puts the AI trip assistant in Month 10–18, but today's Ask Sayro is a database search, not an LLM. Say so if asked.

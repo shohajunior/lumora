@@ -276,21 +276,18 @@ steps = ["1 Search", "2 Compare trust", "3 Live crowd", "4 Book with\nguarantee"
 pw, gap = 1.85, 0.2
 for i, st in enumerate(steps):
     x = 0.6 + i * (pw + gap)
-    shot = {0: "search.png", 2: "venue.png"}.get(i)  # others: screen not built yet
-    if shot:
-        picture(s, SC / shot, x + 0.02, 1.55, h=3.9)
-    else:
-        placeholder(s, x, 1.55, pw, 3.9, f"SCREENSHOT\n{st.split(' ', 1)[1]}")
+    shot = ["assistant.png", "compare.png", "venue.png", "book.png", "visit.png", "reviews.png"][i]
+    picture(s, SC / shot, x + 0.02, 1.55, h=3.9)
     text(s, x, 5.6, pw, 0.8, st, size=15, bold=True, color=DARK, align=PP_ALIGN.CENTER)
 box(s, 11.25, 0.48, 1.45, 0.4, CRIT, radius=0.3, name="Live badge")
 text(s, 11.25, 0.48, 1.45, 0.4, "LIVE DEMO", size=13, bold=True, color=WHITE, align=PP_ALIGN.CENTER,
      anchor=MSO_ANCHOR.MIDDLE)
 footnote(s, "Demo data: “Charvak Lakeview Resort” is an illustrative demo entry, not a real business; "
             "reviews and photos are seeded samples. Backup: 60-s video (deck/backup_video_script.md).")
-notes(s, "0:40. Watch. Nodira asks: 'Weekend at Charvak, two kids, no crowds, under 1.5 million.' Two places: "
-         "one has a Reality Gap of 12, one 62, with yesterday's photos. She books with a guarantee: if the place "
-         "isn't what it promised, she gets a refund. After the visit she scans the QR at the venue, location "
-         "confirmed, review posted, and the next family sees it instantly.")
+notes(s, "0:40. Watch. Nodira asks: 'Weekend at Charvak, two kids, not crowded, under 1.5 million.' Two places: "
+         "one has a Reality Gap of 12, one 62. She books with a guarantee: if the place is materially different "
+         "from its photos, she gets a refund. At the venue she taps 'I'm here'. In this hall GPS is far from "
+         "Charvak, so it shows a labelled demo visit. DO NOT post a review live: it changes 8.6 and 12.")
 
 # 8 ---------------------------------------------------------------- reality gap + assistant
 s = new()
@@ -302,19 +299,21 @@ for i, (score, lbl, col) in enumerate([("12", "Matches", GOOD), ("62", "Major ga
     box(s, 4.25, y, 2.55, 0.95, col, name=f"Gap {score}")
     text(s, 4.45, y, 2.3, 0.95, [[(score, {"bold": True, "size": 32}), (f"  {lbl}", {"size": 16})]],
          color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
-text(s, 4.25, 4.1, 2.55, 2.2, "“The Instagram pool is not what visitors found this week.”",
+text(s, 4.25, 4.1, 2.55, 2.2, "“Visitors report a wide gap between the ad and this week.”",
      size=15, color=MUTED)
 text(s, 7.1, 1.55, 5.6, 1.9, [
     "0 = matches, 100 = totally different.",
     "A major gap triggers the refund review.",
 ], size=20, bold=True, color=DARK)
-placeholder(s, 7.1, 3.5, 5.6, 2.9, "SCREENSHOT: AI trip assistant\n“quiet place near Charvak this Saturday,\nkids, pool must work”")
+picture(s, SC / "assistant_reply.png", 7.1, 3.4, h=3.0)
+text(s, 10.15, 3.5, 2.6, 2.8, "Ask Sayro reads our database and never books without a tap.", size=16, color=MUTED)
 footnote(s, "Bands 0–15 Matches · 16–35 Some differences · 36+ Major gap. Weights room 30%, pool 25%, "
             "facilities 20%, view 15%, food 10% (ASSUMPTION). Refund: major gap + ≥ 3 verified visits in 48 h "
             "+ guest claim → human review. 12 / 62 = demo data (app screen).")
-notes(s, "Our new feature: the Reality Gap, an AI that compares a venue's ads with what visitors photographed "
-         "this week. Explainable: the user sees both photos. Assistant uses our own tools: search_venues, "
-         "get_venue_status, get_reviews, book_venue; never books or pays without a tap.")
+notes(s, "Our new feature: the Reality Gap, the difference between a venue's ads and what visitors report this "
+         "week. The user sees both. In the prototype the numbers are demo data; AI photo comparison is the next step. "
+         "Ask Sayro reads our database. Do not call it an LLM or Gemini. Do not point at a photo and say the pool "
+         "is closed.")
 
 # 9 ---------------------------------------------------------------- verification
 s = new()
@@ -322,7 +321,7 @@ task_tag(s, "Task 4 / 6 · Trust")
 title(s, "No visit, no review")
 layers = [("1", "Rotating QR", "Changes every 30 s at reception", "Stops: never-there reviews"),
           ("2", "Location", "GPS ~300 m + Play Integrity", "Stops: fake-GPS apps"),
-          ("3", "Live photo", "In-app camera only, AI-checked", "Stops: stock / AI photos")]
+          ("3", "Live photo", "Taken on the spot with the phone camera", "Stops: stock photos")]
 for i, (n, name, how, stops) in enumerate(layers):
     x = 0.6 + i * 3.0
     box(s, x, 1.6, 2.75, 3.3, LIGHT, name=f"Layer {n}")
@@ -334,9 +333,10 @@ box(s, 0.6, 5.15, 8.75, 1.35, DARK, name="Trust firewall")
 text(s, 0.85, 5.15, 8.3, 1.35, [[("Trust firewall: ", {"bold": True}),
                                   ("venues can't pay to change their Trust Score.", {})]],
      size=19, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
-placeholder(s, 9.75, 1.6, 2.95, 4.9, "SCREENSHOT\n“Verified visit ✓”")
-footnote(s, "Trust Score 0–10 from verified visits only + AI credibility score per review. "
-            "2 reviews/day per phone, burst quarantine. GPS radius ~300 m is an ASSUMPTION.")
+picture(s, SC / "visit.png", 9.75, 1.6, h=4.9)
+footnote(s, "Prototype today: GPS check + phone photo + visit token. Rotating QR and Play Integrity are next. "
+            "Trust Score 0–10. "
+            "GPS radius ~300 m is an ASSUMPTION.")
 notes(s, "Q&A: a fake visitor has to physically be there; then anomaly checks (bursts, same devices, links to "
          "owners). Caught = public badge loss. Goal: fraud costs more than honesty.")
 

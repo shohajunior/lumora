@@ -108,7 +108,7 @@ const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}?auto=f
 const photos = {
   lakeMountain: unsplash('1476514525535-07fb3b4ae5f1'),
   lakeShore: unsplash('1439066615861-d1af74d74000'),
-  lakeCalm: unsplash('1540541338287-41700207dee6'),
+  lakeCalm: '/places/charvak-lakeview.jpg',
   lakeWide: unsplash('1501785888041-af3ef285b470'),
   lakeDusk: unsplash('1506905925346-21bda4d32df4'),
   room: unsplash('1571896349842-33c89424de2d'),
