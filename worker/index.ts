@@ -1,3 +1,5 @@
+import { handleAuth, type AuthEnv } from './auth'
+
 type VenueRow = {
   slug: string
   name: string
@@ -23,8 +25,7 @@ type ReviewRow = { rating: number; category: string; summary: string; day: strin
 
 type Summary = { praised: string[]; complaints: string[]; overall: string }
 
-export interface Env {
-  DB: D1Database
+export interface Env extends AuthEnv {
   ASSETS: Fetcher
 }
 
@@ -228,6 +229,8 @@ async function handle(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url)
   const path = url.pathname
   if (!path.startsWith('/api/')) return env.ASSETS.fetch(request)
+  const auth = await handleAuth(request, env, path)
+  if (auth) return auth
   if (request.method === 'GET' && path === '/api/health') {
     const row = await env.DB.prepare('SELECT COUNT(*) AS n FROM venues').first<{ n: number }>()
     return json({ ok: true, venues: row?.n ?? 0, db: 'sayro-venues' })

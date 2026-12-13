@@ -273,11 +273,16 @@
       "myid": "Sign in with MyID",
       "userTitle": "Sign in",
       "userSubtitle": "For patients",
-      "userNote": "Your identity is verified only with MyID. Your name is not stored and never shown.",
+      "userNote": "Google is how you sign in. We keep your email so you can come back. Your name is not shown on a review. MyID comes later.",
       "or": "or",
       "asStaff": "Sign in as staff",
       "asUser": "I am a patient",
-      "orPassword": "or with login and password"
+      "orPassword": "or with login and password",
+      "google": "Continue with Google",
+      "googleMissing": "Google sign-in is not set up on this server yet.",
+      "googleFail": "Google did not finish sign-in. Try again.",
+      "signedIn": "Signed in",
+      "signOut": "Sign out"
     },
     "nav": {
       "main": "Main",

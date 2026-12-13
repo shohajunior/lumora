@@ -1,50 +1,62 @@
 import { useEffect, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react'
-import { ArrowLeft, Eye, EyeOff, Info, Loader2 } from 'lucide-react'
+import { ArrowLeft, Eye, EyeOff, Loader2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useSearchParams } from 'react-router'
-import { AuthLogo, type AuthProvider } from '@/components/AuthLogo'
 import { LogoLockup } from '@/components/LogoLockup'
 import { getSupabase } from '@/lib/supabase'
-import { C, FONT, GRADIENT, glass } from '@/features/admin/ui'
-import { useTheme } from '@/features/admin/theme'
+import { FONT } from '@/features/admin/ui'
 import { AdminLang } from '@/pages/admin/AdminShell'
 
+const ink = '#111111'
+const muted = '#6B6B6B'
+const line = '#E6E6E6'
+const yellow = '#FDCC0D'
+
 const field: CSSProperties = {
-  height: 52,
-  borderRadius: 14,
-  border: `1px solid ${C.line}`,
-  background: C.white,
-  padding: '0 16px',
+  height: 48,
+  borderRadius: 12,
+  border: `1px solid ${line}`,
+  background: '#fff',
+  padding: '0 14px',
   fontFamily: 'inherit',
-  fontSize: 17,
-  color: C.ink,
+  fontSize: 16,
+  color: ink,
   boxSizing: 'border-box',
   width: '100%',
   outline: 'none',
 }
 
-const label: CSSProperties = { fontSize: 15, fontWeight: 600 }
+const label: CSSProperties = { fontSize: 14, fontWeight: 600, color: ink }
 
-const soonBadge: CSSProperties = { height: 22, padding: '0 8px', borderRadius: 999, background: C.honeyLight, color: C.ink, fontSize: 12, fontWeight: 700, display: 'inline-flex', alignItems: 'center' }
+const yellowBtn: CSSProperties = {
+  height: 48,
+  width: '100%',
+  borderRadius: 12,
+  border: 'none',
+  background: yellow,
+  color: ink,
+  fontFamily: 'inherit',
+  fontSize: 16,
+  fontWeight: 700,
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: 10,
+}
 
-function ProviderButton({ provider, text }: { provider: AuthProvider; text: string }) {
-  const { t } = useTranslation()
+function GoogleMark() {
   return (
-    <button
-      type="button"
-      disabled
-      title={t('a.login.soon')}
-      style={{ height: 56, borderRadius: 999, border: `1px solid ${C.line}`, background: C.white, color: C.muted, fontFamily: 'inherit', fontSize: 16, fontWeight: 600, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 12, cursor: 'not-allowed', padding: '0 20px' }}
-    >
-      <AuthLogo provider={provider} />
-      {text}
-      <span style={soonBadge}>{t('a.login.soon')}</span>
-    </button>
+    <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" focusable="false" style={{ flex: 'none' }}>
+      <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3.1l5.7-5.7C34.2 6.1 29.4 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z" />
+      <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16 19 12 24 12c3.1 0 5.8 1.2 8 3.1l5.7-5.7C34.2 6.1 29.4 4 24 4 16.3 4 9.6 8.3 6.3 14.7z" />
+      <path fill="#4CAF50" d="M24 44c5.2 0 10-2 13.6-5.2l-6.3-5.3C29.3 35.1 26.8 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z" />
+      <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-1.1 3.2-3.5 5.7-6.6 7.1l6.3 5.3C37.4 38.4 44 33 44 24c0-1.3-.1-2.7-.4-3.5z" />
+    </svg>
   )
 }
 
-function Card({ children, onSubmit }: { children: ReactNode; onSubmit?: (e: FormEvent) => void }) {
-  const style: CSSProperties = { ...glass, width: '100%', maxWidth: 440, boxSizing: 'border-box', padding: 'clamp(20px, 5vw, 32px)', display: 'flex', flexDirection: 'column', gap: 18 }
+function Stack({ children, onSubmit }: { children: ReactNode; onSubmit?: (e: FormEvent) => void }) {
+  const style: CSSProperties = { width: '100%', maxWidth: 380, display: 'flex', flexDirection: 'column', gap: 16 }
   return onSubmit ? (
     <form onSubmit={onSubmit} style={style}>
       {children}
@@ -56,10 +68,10 @@ function Card({ children, onSubmit }: { children: ReactNode; onSubmit?: (e: Form
 
 function Divider({ text }: { text: string }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 12, color: C.muted, fontSize: 13 }}>
-      <span style={{ flex: 1, height: 1, background: C.line }} />
+    <div style={{ display: 'flex', alignItems: 'center', gap: 12, color: muted, fontSize: 13 }}>
+      <span style={{ flex: 1, height: 1, background: line }} />
       {text}
-      <span style={{ flex: 1, height: 1, background: C.line }} />
+      <span style={{ flex: 1, height: 1, background: line }} />
     </div>
   )
 }
@@ -69,26 +81,43 @@ export default function Login() {
   const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
   const staff = params.get('role') === 'staff'
-  const [theme] = useTheme()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [show, setShow] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [hint, setHint] = useState(false)
+  const [me, setMe] = useState<{ email: string; name: string } | null>(null)
 
   useEffect(() => {
-    try {
-      void getSupabase()
-        .auth.getSession()
-        .then(({ data }) => {
-          if (data.session) navigate('/admin', { replace: true })
-        })
-        .catch(() => setError('Sign-in is not configured yet.'))
-    } catch {
-      setError('Sign-in is not configured yet.')
+    const code = params.get('error')
+    if (code === 'unconfigured') setError(t('a.login.googleMissing'))
+    else if (code === 'google') setError(t('a.login.googleFail'))
+    if (code) {
+      const next = new URLSearchParams(params)
+      next.delete('error')
+      setParams(next, { replace: true })
     }
-  }, [navigate])
+  }, [params, setParams, t])
+
+  useEffect(() => {
+    let dead = false
+    void fetch('/api/auth/me')
+      .then(async (res) => {
+        if (!res.ok) return
+        const body = (await res.json()) as { email?: string; name?: string }
+        if (!dead && body.email) setMe({ email: body.email, name: body.name || body.email })
+      })
+      .catch(() => {})
+    return () => {
+      dead = true
+    }
+  }, [])
+
+  const signOut = async () => {
+    await fetch('/api/auth/logout', { method: 'POST' })
+    setMe(null)
+  }
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
@@ -108,120 +137,116 @@ export default function Login() {
   const go = (role: 'user' | 'staff') => setParams(role === 'staff' ? { role: 'staff' } : {}, { replace: true })
 
   return (
-    <div data-theme={theme} style={{ minHeight: '100dvh', boxSizing: 'border-box', padding: 'clamp(12px, 3vw, 24px)', background: GRADIENT, fontFamily: FONT, color: C.ink, lineHeight: 1.5, fontSize: 15 }}>
-      <div
-        style={{
-          maxWidth: 1392,
-          minHeight: 'calc(100dvh - 48px)',
-          margin: '0 auto',
-          boxSizing: 'border-box',
-          borderRadius: 36,
-          background: 'var(--a-frame)',
-          border: '1px solid var(--a-glass-border)',
-          padding: '20px clamp(16px, 3vw, 24px) 32px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 24,
-        }}
-      >
-        <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
-          <a href="/" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
-            <LogoLockup mark={48} />
-          </a>
-          <AdminLang />
-        </header>
-        <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          {!staff ? (
-            <Card>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                <h1 style={{ margin: 0, fontSize: 32, fontWeight: 600, lineHeight: 1.2 }}>{t('a.login.userTitle')}</h1>
-                <span style={{ fontSize: 17, color: C.muted }}>{t('a.login.userSubtitle')}</span>
+    <div style={{ minHeight: '100dvh', background: '#fff', color: ink, fontFamily: FONT, lineHeight: 1.5, fontSize: 15, display: 'flex', flexDirection: 'column', ['--a-ink' as string]: ink, ['--a-muted' as string]: muted, ['--a-line' as string]: line, ['--a-surface' as string]: '#fff' }}>
+      <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '18px 24px' }}>
+        <a href="/" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
+          <LogoLockup mark={40} />
+        </a>
+        <AdminLang />
+      </header>
+      <main style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px 20px 72px' }}>
+        {!staff ? (
+          <Stack>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <h1 style={{ margin: 0, fontSize: 32, fontWeight: 650, lineHeight: 1.1, letterSpacing: '-0.035em', color: ink }}>{t('a.login.userTitle')}</h1>
+              <span style={{ fontSize: 15, color: muted }}>{t('a.login.userSubtitle')}</span>
+            </div>
+            {me ? (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                <span style={{ fontSize: 14, color: muted }}>{t('a.login.signedIn')}</span>
+                <strong style={{ fontSize: 18, color: ink }}>{me.name}</strong>
+                <span style={{ fontSize: 14, color: muted }}>{me.email}</span>
+                <button type="button" onClick={() => void signOut()} style={{ ...yellowBtn, cursor: 'pointer' }}>
+                  {t('a.login.signOut')}
+                </button>
               </div>
-              <ProviderButton provider="myid" text={t('a.login.myid')} />
-              <span style={{ display: 'flex', gap: 8, fontSize: 14, color: C.muted }}>
-                <Info size={18} strokeWidth={1.75} aria-hidden style={{ flex: 'none', marginTop: 2 }} />
-                {t('a.login.userNote')}
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  window.location.href = '/api/auth/google'
+                }}
+                style={{ ...yellowBtn, cursor: 'pointer' }}
+              >
+                <GoogleMark />
+                {t('a.login.google')}
+              </button>
+            )}
+            {error && (
+              <span role="alert" style={{ fontSize: 14, color: ink, fontWeight: 600 }}>
+                {error}
               </span>
-              <Divider text={t('a.login.or')} />
-              <button
-                type="button"
-                onClick={() => go('staff')}
-                style={{ height: 52, borderRadius: 999, border: `1px solid ${C.green}`, background: 'transparent', color: C.ink, fontFamily: 'inherit', fontSize: 17, fontWeight: 600, cursor: 'pointer' }}
-              >
-                {t('a.login.asStaff')}
-              </button>
-            </Card>
-          ) : (
-            <Card onSubmit={(e) => void submit(e)}>
-              <button
-                type="button"
-                onClick={() => go('user')}
-                style={{ alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: 6, border: 'none', background: 'transparent', padding: 0, fontFamily: 'inherit', fontSize: 15, fontWeight: 600, color: C.ink, cursor: 'pointer' }}
-              >
-                <ArrowLeft size={18} strokeWidth={2} aria-hidden />
-                {t('a.login.asUser')}
-              </button>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                <h1 style={{ margin: 0, fontSize: 32, fontWeight: 600, lineHeight: 1.2 }}>{t('a.login.title')}</h1>
-                <span style={{ fontSize: 17, color: C.muted }}>{t('a.login.subtitle')}</span>
-              </div>
-              <ProviderButton provider="dmed" text={t('a.login.dmed')} />
-              <ProviderButton provider="myid" text={t('a.login.myid')} />
-              <Divider text={t('a.login.orPassword')} />
-              <label style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                <span style={label}>{t('a.login.email')}</span>
-                <input type="email" required autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} style={field} />
-              </label>
-              <label style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                <span style={label}>{t('a.login.password')}</span>
-                <span style={{ position: 'relative', display: 'block' }}>
-                  <input
-                    type={show ? 'text' : 'password'}
-                    required
-                    autoComplete="current-password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    style={{ ...field, paddingRight: 56 }}
-                  />
-                  <button
-                    type="button"
-                    aria-label={show ? t('a.login.hide') : t('a.login.show')}
-                    onClick={() => setShow((v) => !v)}
-                    style={{ position: 'absolute', right: 4, top: 4, width: 44, height: 44, border: 'none', background: 'transparent', borderRadius: 999, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: C.muted }}
-                  >
-                    {show ? <EyeOff size={20} strokeWidth={1.75} aria-hidden /> : <Eye size={20} strokeWidth={1.75} aria-hidden />}
-                  </button>
-                </span>
-              </label>
-              <button
-                type="button"
-                onClick={() => setHint((v) => !v)}
-                style={{ alignSelf: 'flex-start', border: 'none', background: 'transparent', padding: 0, fontFamily: 'inherit', fontSize: 15, fontWeight: 600, color: C.ink, cursor: 'pointer' }}
-              >
-                {t('a.login.forgot')}
-              </button>
-              {hint && <span style={{ fontSize: 14, color: C.muted, marginTop: -8 }}>{t('a.login.forgotHint')}</span>}
-              {error && (
-                <span role="alert" style={{ fontSize: 15, color: C.crit, fontWeight: 600 }}>
-                  {error}
-                </span>
-              )}
-              <button
-                type="submit"
-                disabled={busy}
-                style={{ height: 52, borderRadius: 999, border: 'none', background: C.green, color: C.onGreen, fontFamily: 'inherit', fontSize: 17, fontWeight: 600, cursor: busy ? 'wait' : 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
-              >
-                {busy && <Loader2 size={20} className="animate-spin" aria-hidden />}
-                {t('a.login.submit')}
-              </button>
-              <span style={{ display: 'flex', gap: 8, fontSize: 14, color: C.muted }}>
-                <Info size={18} strokeWidth={1.75} aria-hidden style={{ flex: 'none', marginTop: 2 }} />
-                {t('a.login.note')}
+            )}
+            <span style={{ fontSize: 14, color: muted, lineHeight: 1.45 }}>{t('a.login.userNote')}</span>
+            <Divider text={t('a.login.or')} />
+            <button
+              type="button"
+              onClick={() => go('staff')}
+              style={{ height: 48, borderRadius: 12, border: `1px solid ${ink}`, background: '#fff', color: ink, fontFamily: 'inherit', fontSize: 16, fontWeight: 600, cursor: 'pointer' }}
+            >
+              {t('a.login.asStaff')}
+            </button>
+          </Stack>
+        ) : (
+          <Stack onSubmit={(e) => void submit(e)}>
+            <button
+              type="button"
+              onClick={() => go('user')}
+              style={{ alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: 6, border: 'none', background: 'transparent', padding: 0, fontFamily: 'inherit', fontSize: 15, fontWeight: 600, color: ink, cursor: 'pointer' }}
+            >
+              <ArrowLeft size={18} strokeWidth={2} aria-hidden />
+              {t('a.login.asUser')}
+            </button>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <h1 style={{ margin: 0, fontSize: 32, fontWeight: 650, lineHeight: 1.1, letterSpacing: '-0.035em', color: ink }}>{t('a.login.title')}</h1>
+              <span style={{ fontSize: 15, color: muted }}>{t('a.login.subtitle')}</span>
+            </div>
+            <label style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <span style={label}>{t('a.login.email')}</span>
+              <input type="email" required autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} style={field} />
+            </label>
+            <label style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <span style={label}>{t('a.login.password')}</span>
+              <span style={{ position: 'relative', display: 'block' }}>
+                <input
+                  type={show ? 'text' : 'password'}
+                  required
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  style={{ ...field, paddingRight: 48 }}
+                />
+                <button
+                  type="button"
+                  aria-label={show ? t('a.login.hide') : t('a.login.show')}
+                  onClick={() => setShow((v) => !v)}
+                  style={{ position: 'absolute', right: 4, top: 2, width: 44, height: 44, border: 'none', background: 'transparent', borderRadius: 10, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: muted }}
+                >
+                  {show ? <EyeOff size={18} strokeWidth={1.75} aria-hidden /> : <Eye size={18} strokeWidth={1.75} aria-hidden />}
+                </button>
               </span>
-            </Card>
-          )}
-        </div>
-      </div>
+            </label>
+            <button
+              type="button"
+              onClick={() => setHint((v) => !v)}
+              style={{ alignSelf: 'flex-start', border: 'none', background: 'transparent', padding: 0, fontFamily: 'inherit', fontSize: 14, fontWeight: 600, color: ink, cursor: 'pointer' }}
+            >
+              {t('a.login.forgot')}
+            </button>
+            {hint && <span style={{ fontSize: 14, color: muted, marginTop: -8 }}>{t('a.login.forgotHint')}</span>}
+            {error && (
+              <span role="alert" style={{ fontSize: 14, color: ink, fontWeight: 600 }}>
+                {error}
+              </span>
+            )}
+            <button type="submit" disabled={busy} style={{ ...yellowBtn, cursor: busy ? 'wait' : 'pointer' }}>
+              {busy && <Loader2 size={18} className="animate-spin" aria-hidden />}
+              {t('a.login.submit')}
+            </button>
+            <span style={{ fontSize: 13, color: muted, lineHeight: 1.45 }}>{t('a.login.note')}</span>
+          </Stack>
+        )}
+      </main>
     </div>
   )
 }

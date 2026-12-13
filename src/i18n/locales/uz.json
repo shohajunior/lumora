@@ -273,11 +273,16 @@
       "myid": "MyID orqali kirish",
       "userTitle": "Kirish",
       "userSubtitle": "Bemorlar uchun",
-      "userNote": "Shaxsni tasdiqlash faqat MyID orqali. Ismingiz saqlanmaydi va hech kimga koʻrsatilmaydi.",
+      "userNote": "Google orqali kirasiz. Emailingizni saqlaymiz, qayta kirish uchun. Ismingiz fikrda koʻrsatilmaydi. MyID keyinroq.",
       "or": "yoki",
       "asStaff": "Xodim sifatida kirish",
       "asUser": "Men bemorman",
-      "orPassword": "yoki login va parol bilan"
+      "orPassword": "yoki login va parol bilan",
+      "google": "Google orqali kirish",
+      "googleMissing": "Google kirish hali serverda yoqilmagan.",
+      "googleFail": "Google kirish tugamadi. Qayta urinib koʻring.",
+      "signedIn": "Kirdingiz",
+      "signOut": "Chiqish"
     },
     "nav": {
       "main": "Asosiy",

@@ -20,3 +20,4 @@ Log only. Not the product spec. Spec is PRODUCT.md. Extra ideas go in ROADMAP.md
 - Hero sits in one viewport. The laptop is wide, the phone is on its right, and the bottoms are cut by the fold the way Attio crops its product window. Vertical jump animations are gone. Motion is a fade.
 - The bee mark has no white box. The word Sayro next to it is type, not part of the image.
 - Hero stage is plain white, same as the page. Headline is Inter Display at weight 560 with a tighter line, the face Attio uses. How it works shows the reception, GPS, and verified-review lines. The live QR plate stays in its own section. The laptop is no longer cropped at the fold.
+- Sign-in is a white page, black type, yellow button. Same shape as a normal product login: one Google button, then staff email. DMED is gone. Sessions live in D1 (`accounts`, `sessions`). Needs Wrangler secrets `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `AUTH_SECRET`. No secret is in the repo.
