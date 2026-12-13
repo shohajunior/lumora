@@ -1,3 +1,4 @@
+import { askGemini, cleanTurns } from './chat'
 import { handleAuth, type AuthEnv } from './auth'
 
 type VenueRow = {
@@ -26,6 +27,8 @@ type ReviewRow = { rating: number; category: string; summary: string; day: strin
 type Summary = { praised: string[]; complaints: string[]; overall: string }
 
 export interface Env extends AuthEnv {
+  GEMINI_API_KEY?: string
+  GEMINI_MODEL?: string
   ASSETS: Fetcher
 }
 
@@ -227,12 +230,20 @@ async function postBook(db: D1Database, row: VenueRow, body: unknown) {
   }, 201)
 }
 
-async function assist(db: D1Database, body: unknown) {
+async function assist(env: Env, body: unknown) {
+  const db = env.DB
   const rec = asRecord(body)
   const message = rec?.message
   if (typeof message !== 'string' || message.trim().length < 1 || message.length > 500) return json({ error: 'bad_message' }, 400)
   const q = message.toLowerCase()
   const rows = (await db.prepare(`${venueSql} ORDER BY trust DESC`).all<VenueRow>()).results
+
+  const turns = cleanTurns(rec?.messages)
+  const answer = await askGemini(env.GEMINI_API_KEY, env.GEMINI_MODEL, turns.length ? turns : [{ role: 'user', content: message }], rows)
+  if (answer) {
+    const picked = answer.slugs.flatMap((slug) => rows.filter((row) => row.slug === slug))
+    return json({ reply: answer.reply, venues: picked.map(listItem), ai: true })
+  }
   const area = ['charvak', 'chimgan', 'amirsoy', 'beldersay', 'bogustan'].find((name) => q.includes(name))
   const wantsPool = /pool|basseyn|бассейн/.test(q)
   const wantsQuiet = /quiet|not crowded|tinch|тих/.test(q)
@@ -250,6 +261,7 @@ async function assist(db: D1Database, body: unknown) {
   return json({
     reply: `Checked Sayro venues. ${lines.join(' ')} This reads our database. It does not book until you tap.`,
     venues: top.map(listItem),
+    ai: false,
   })
 }
 
@@ -267,7 +279,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
     const rows = await env.DB.prepare(`${venueSql} ORDER BY review_count DESC`).all<VenueRow>()
     return json(rows.results.map(listItem))
   }
-  if (request.method === 'POST' && path === '/api/assistant') return assist(env.DB, await readJson(request))
+  if (request.method === 'POST' && path === '/api/assistant') return assist(env, await readJson(request, 20000))
 
   const booking = /^\/api\/bookings\/([^/]+)$/.exec(path)
   if (request.method === 'GET' && booking) {

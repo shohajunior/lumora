@@ -879,7 +879,8 @@
       "note": "What was it actually like?",
       "post": "Post verified review",
       "posted": "Verified visit posted. The next family can see it.",
-      "working": "Working…"
+      "working": "Working…",
+      "searchOnly": "AI is off right now, this is a plain database search."
     }
   },
   "v": {

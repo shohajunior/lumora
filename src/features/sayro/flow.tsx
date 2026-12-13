@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { C, glass } from '@/features/admin/ui'
 
 const yellow = {
@@ -27,16 +27,6 @@ const field = {
   boxSizing: 'border-box' as const,
 }
 
-type VenueCard = {
-  slug: string
-  name: string
-  photo?: string
-  trust?: number
-  realityGap?: number
-  crowd?: string
-  priceUzs?: number
-}
-
 async function shrink(file: File) {
   const url = URL.createObjectURL(file)
   try {
@@ -59,57 +49,22 @@ async function shrink(file: File) {
 
 export function AskSayro() {
   const { t } = useTranslation()
-  const [message, setMessage] = useState('Weekend at Charvak with 2 kids, not crowded, under 1.5 M')
-  const [busy, setBusy] = useState(false)
-  const [reply, setReply] = useState('')
-  const [venues, setVenues] = useState<VenueCard[]>([])
-  const [error, setError] = useState('')
+  const navigate = useNavigate()
+  const [message, setMessage] = useState('')
 
-  const send = async (e: FormEvent) => {
+  const send = (e: FormEvent) => {
     e.preventDefault()
-    setBusy(true)
-    setError('')
-    try {
-      const res = await fetch('/api/assistant', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ message }),
-      })
-      const body = (await res.json()) as { reply?: string; venues?: VenueCard[] }
-      if (!res.ok || !body.reply) throw new Error('fail')
-      setReply(body.reply)
-      setVenues(body.venues ?? [])
-    } catch {
-      setError(t('w.flow.fail'))
-    } finally {
-      setBusy(false)
-    }
+    const q = message.trim()
+    if (q) void navigate(`/chat?q=${encodeURIComponent(q)}`)
   }
 
   return (
     <section id="ask" className="reveal" style={{ ...glass, padding: 'clamp(20px, 4vw, 32px)', display: 'flex', flexDirection: 'column', gap: 16 }}>
       <h2 style={{ margin: 0, fontSize: 28, fontWeight: 650, letterSpacing: '-0.03em' }}>{t('w.flow.ask')}</h2>
-      <form onSubmit={(e) => void send(e)} style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-        <input value={message} onChange={(e) => setMessage(e.target.value)} aria-label={t('w.flow.ask')} placeholder={t('w.flow.placeholder')} style={{ ...field, flex: '1 1 240px' }} />
-        <button type="submit" disabled={busy} style={{ ...yellow, padding: '0 22px' }}>{busy ? t('w.flow.working') : t('w.flow.send')}</button>
+      <form onSubmit={send} style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+        <input required maxLength={500} value={message} onChange={(e) => setMessage(e.target.value)} aria-label={t('w.flow.ask')} placeholder={t('w.flow.placeholder')} style={{ ...field, flex: '1 1 240px' }} />
+        <button type="submit" style={{ ...yellow, padding: '0 22px' }}>{t('w.flow.send')}</button>
       </form>
-      {error && <span role="alert" style={{ fontWeight: 600 }}>{error}</span>}
-      {reply && <p style={{ margin: 0, fontSize: 16, lineHeight: 1.5 }}>{reply}</p>}
-      {venues.length > 0 && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
-          {venues.map((v) => (
-            <Link key={v.slug} to={`/h/${v.slug}`} style={{ ...glass, textDecoration: 'none', color: C.ink, overflow: 'hidden' }}>
-              {v.photo && <img src={v.photo} alt="" style={{ width: '100%', height: 120, objectFit: 'cover', display: 'block' }} />}
-              <span style={{ display: 'flex', flexDirection: 'column', gap: 4, padding: 14 }}>
-                <strong>{v.name}</strong>
-                <span style={{ fontSize: 14, color: C.muted }}>
-                  {t('w.trust')} {typeof v.trust === 'number' ? (v.trust / 10).toFixed(1) : '–'}/10 · {t('w.gap')} {v.realityGap ?? '–'}%
-                </span>
-              </span>
-            </Link>
-          ))}
-        </div>
-      )}
       <Link to="/compare" style={{ fontWeight: 700, color: C.ink }}>{t('w.flow.compare')}</Link>
     </section>
   )
