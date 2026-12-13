@@ -8,7 +8,7 @@ export interface AuthEnv {
 const COOKIE = 'sayro_session'
 const STAFF = 'sayro_staff'
 const STATE = 'sayro_oauth'
-const HASH_ROUNDS = 120000
+const HASH_ROUNDS = 10000
 const SESSION_SECONDS = 60 * 60 * 24 * 14
 
 const noStore = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }
@@ -125,7 +125,8 @@ function base64ToBytes(value: string) {
 
 async function passwordHash(password: string, salt: Uint8Array) {
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits'])
-  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: HASH_ROUNDS }, key, 256)
+  const saltBytes = new Uint8Array(salt)
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: saltBytes, iterations: HASH_ROUNDS }, key, 256)
   return bytesToBase64(new Uint8Array(bits))
 }
 

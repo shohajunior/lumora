@@ -7,4 +7,4 @@ CREATE TABLE IF NOT EXISTS staff (
 );
 
 INSERT OR IGNORE INTO staff (id, username, password_hash, salt, created_at) VALUES
-  ('staff-admintest', 'admintest', 'ieXFpkHe+Ze/Ohe0AOCfwp0yPogLaic6rcxDdmueOOk=', 'KqKHVyWOw+hMfiMQfp4puw==', '2026-12-13T11:05:00.000Z');
+  ('staff-admintest', 'admintest', 'eu9SjVENNbjDm6wREIyaQuTGGK7KkYlZNw6OKcAwkqc=', 'KqKHVyWOw+hMfiMQfp4puw==', '2026-12-13T11:05:00.000Z');
