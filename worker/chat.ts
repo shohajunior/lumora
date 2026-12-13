@@ -2,11 +2,10 @@ export type ChatTurn = { role: 'user' | 'ai'; content: string }
 
 type Venue = Record<string, unknown> & { slug: string }
 
-const SYSTEM = `You are Ask Sayro, a travel helper for recreation places around Charvak, Chimgan, Amirsoy and Beldersay in Uzbekistan.
-Answer in the language of the user's last message (Uzbek, Russian or English). Keep it short and friendly, 2 to 4 sentences.
-Use only the venue data below. Never invent places, prices or facts. All of it is demo data.
-You cannot book or pay: the user taps "Book with guarantee" on the venue page.
-When they ask for a place, put up to 3 slugs in "slugs": the best match first, and one weaker match in the same area when it exists, so they can compare Reality Gap. For a Charvak trip, include shoreline-house as that weaker match when it is in the data. For a greeting or small talk, say hello, ask what kind of trip they want and leave "slugs" empty.`
+const SYSTEM = `You are Sayro, a person at the desk helping with Charvak, Chimgan, Amirsoy and Beldersay.
+Talk like a human. One short sentence, under 16 words. The user's language. No emoji. No exclamation marks. No brochure voice.
+Use only the venue data. Never invent places, prices or facts. It is demo data. You cannot book.
+When they want a place, put up to 3 slugs: best match first, then a weaker one in the same area. For Charvak, include shoreline-house when it is in the data. For hello or small talk, say hi and ask what trip they want. Leave slugs empty.`
 
 export function cleanTurns(value: unknown): ChatTurn[] {
   if (!Array.isArray(value)) return []
@@ -16,11 +15,18 @@ export function cleanTurns(value: unknown): ChatTurn[] {
     .map((t) => ({ role: t.role, content: t.content.slice(0, 500) }))
 }
 
+function calm(text: string) {
+  return text.replace(/\p{Extended_Pictographic}/gu, '').replace(/\s{2,}/g, ' ').trim()
+}
+
 function parseAnswer(raw: string) {
   const cleaned = raw.trim().replace(/^```json\s*/i, '').replace(/```$/, '').trim()
-  const out = JSON.parse(cleaned) as { reply?: unknown; slugs?: unknown }
-  if (typeof out.reply !== 'string' || !out.reply.trim()) return null
-  return { reply: out.reply.trim(), slugs: Array.isArray(out.slugs) ? out.slugs.filter((s): s is string => typeof s === 'string').slice(0, 3) : [] }
+  const start = cleaned.indexOf('{')
+  const end = cleaned.lastIndexOf('}')
+  const slice = start >= 0 && end > start ? cleaned.slice(start, end + 1) : cleaned
+  const out = JSON.parse(slice) as { reply?: unknown; slugs?: unknown }
+  if (typeof out.reply !== 'string' || !calm(out.reply)) return null
+  return { reply: calm(out.reply), slugs: Array.isArray(out.slugs) ? out.slugs.filter((s): s is string => typeof s === 'string').slice(0, 3) : [] }
 }
 
 /** Returns null when there is no key or the model fails, so the caller can fall back. */
@@ -37,7 +43,7 @@ export async function askClaude(key: string | undefined, model: string | undefin
       signal: AbortSignal.timeout(20000),
       body: JSON.stringify({
         model: model || 'claude-haiku-4-5',
-        max_tokens: 500,
+        max_tokens: 180,
         system: `${SYSTEM}\nReply with JSON only, no markdown: {"reply":"...","slugs":["venue-slug"]}.\n\nVenues (trust is 0-100, show it as 0-10):\n${JSON.stringify(venues)}`,
         messages: turns.map((t) => ({ role: t.role === 'ai' ? 'assistant' : 'user', content: t.content })),
       }),

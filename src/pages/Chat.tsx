@@ -62,7 +62,6 @@ export default function Chat() {
         {messages.map((m, i) => (
           <div key={i} style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: m.role === 'user' ? 'flex-end' : 'flex-start' }}>
             <p style={{ margin: 0, maxWidth: '85%', padding: '12px 16px', borderRadius: 18, lineHeight: 1.5, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', background: m.role === 'user' ? '#FFF4C4' : '#fff', border: `1px solid ${m.role === 'user' ? '#FDCC0D' : '#E3E8F0'}` }}>{m.content}</p>
-            {m.ai === false && <span style={{ fontSize: 13, color: C.muted }}>{t('w.flow.searchOnly')}</span>}
             {m.venues && m.venues.length > 0 && (
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12, width: '100%' }}>
                 {m.venues.map((v) => (
@@ -80,7 +79,13 @@ export default function Chat() {
             )}
           </div>
         ))}
-        {busy && <span style={{ color: C.muted }}>{t('w.flow.working')}</span>}
+        {busy && (
+          <span className="typing" aria-label={t('w.flow.working')}>
+            <i className="typing-dot" />
+            <i className="typing-dot" />
+            <i className="typing-dot" />
+          </span>
+        )}
         {error && <span role="alert" style={{ fontWeight: 600 }}>{error}</span>}
         <div ref={end} />
       </div>

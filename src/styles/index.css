@@ -126,7 +126,8 @@
   0%, 80%, 100% { opacity: 0.25; }
   40% { opacity: 1; }
 }
-.typing-dot { animation: typing-dot 1.2s infinite; }
+.typing { display: inline-flex; gap: 5px; align-items: center; height: 28px; padding: 0 4px; }
+.typing-dot { animation: typing-dot 1.2s infinite; width: 7px; height: 7px; border-radius: 99px; background: #111; display: block; }
 .typing-dot:nth-child(2) { animation-delay: 0.15s; }
 .typing-dot:nth-child(3) { animation-delay: 0.3s; }
 @media (prefers-reduced-motion: reduce) {

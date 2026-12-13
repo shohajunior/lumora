@@ -241,7 +241,6 @@ async function assist(env: Env, body: unknown) {
   const rec = asRecord(body)
   const message = rec?.message
   if (typeof message !== 'string' || message.trim().length < 1 || message.length > 500) return json({ error: 'bad_message' }, 400)
-  const q = message.toLowerCase()
   const rows = (await db.prepare(`${venueSql} ORDER BY trust DESC`).all<VenueRow>()).results
 
   const turns = cleanTurns(rec?.messages)
@@ -263,25 +262,7 @@ async function assist(env: Env, body: unknown) {
     const picked = answer.slugs.flatMap((slug) => rows.filter((row) => row.slug === slug))
     return json({ reply: answer.reply, venues: picked.map(listItem), ai: true })
   }
-  const area = ['charvak', 'chimgan', 'amirsoy', 'beldersay', 'bogustan'].find((name) => q.includes(name))
-  const wantsPool = /pool|basseyn|бассейн/.test(q)
-  const wantsQuiet = /quiet|not crowded|tinch|тих/.test(q)
-  const matches = (row: VenueRow, inArea: boolean) => {
-    const hay = `${row.slug} ${row.district} ${row.name}`.toLowerCase()
-    if (inArea && area && !hay.includes(area)) return false
-    if (wantsPool && row.pool !== 'open') return false
-    if (wantsQuiet && row.crowd === 'high') return false
-    return true
-  }
-  const hits = rows.filter((row) => matches(row, true))
-  const fill = rows.filter((row) => !hits.includes(row) && matches(row, false))
-  const top = (hits.length ? hits.concat(fill) : rows).slice(0, 3)
-  const lines = top.map((row) => `${row.name}: Trust ${(row.trust / 10).toFixed(1)}/10, Reality Gap ${row.reality_gap}, pool ${row.pool}, crowd ${row.crowd}.`)
-  return json({
-    reply: `Checked Sayro venues. ${lines.join(' ')} This reads our database. It does not book until you tap.`,
-    venues: top.map(listItem),
-    ai: false,
-  })
+  return json({ error: 'ai_failed' }, 502)
 }
 
 async function reviewChat(env: Env, body: unknown) {

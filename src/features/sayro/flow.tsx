@@ -200,7 +200,7 @@ export function VisitBox({ slug }: { slug: string }) {
         </button>
       ) : (
         <>
-          <span style={{ fontWeight: 700 }}>{demo ? t('w.flow.locDemo') : t('w.flow.locOk')}</span>
+          {!demo && <span style={{ fontWeight: 700 }}>{t('w.flow.locOk')}</span>}
           <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
             <span style={{ fontWeight: 600 }}>{t('w.flow.photo')}</span>
             <input
