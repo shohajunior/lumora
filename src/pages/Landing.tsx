@@ -1,5 +1,5 @@
-import { useMemo, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react'
-import { BadgeCheck, Building2, Camera, CameraOff, Check, CheckCircle2, DoorOpen, Lock, MapPin, Mic, Search, ShieldCheck, Sparkles, Sun, User, WifiOff } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from 'react'
+import { BadgeCheck, Building2, Camera, CameraOff, Check, CheckCircle2, Lock, MapPin, Mic, Search, ShieldCheck, Sparkles, Sun, User, WifiOff } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
 import { localizeLabel } from '@/lib/localize'
@@ -76,7 +76,7 @@ function Laptop() {
       <div inert style={{ position: 'relative', width: '93%', boxSizing: 'border-box', padding: 'clamp(6px, 1.4vw, 14px)', borderRadius: '22px 22px 6px 6px', background: '#111111', boxShadow: '0 0 0 1px #051F44' }}>
         <span style={{ position: 'absolute', top: 5, left: '50%', transform: 'translateX(-50%)', width: 5, height: 5, borderRadius: 999, background: '#333333' }} />
         <div style={{ borderRadius: 8, overflow: 'hidden', background: '#FFFFFF' }}>
-          <img src="/places/chimgan-pine.jpg" alt="" style={{ display: 'block', width: '100%', height: 220, objectFit: 'cover' }} />
+          <img src="/places/chimgan-pine.jpg" alt="" style={{ display: 'block', width: '100%', height: 420, objectFit: 'cover' }} />
           <div style={{ padding: '22px 24px 26px', display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <img src="/logo-mark.png" alt="" width={22} height={22} />
@@ -177,14 +177,90 @@ function Phone() {
   )
 }
 
-function Step({ n, title, text, children }: { n: string; title: string; text: string; children: ReactNode }) {
+function StickySteps() {
+  const { t } = useTranslation()
+  const pin = useRef<HTMLElement>(null)
+  const [active, setActive] = useState(0)
+  const steps = [
+    { n: '01', title: t('w.how.s1'), text: t('w.how.s1b') },
+    { n: '02', title: t('w.how.s2'), text: t('w.how.s2b') },
+    { n: '03', title: t('w.how.s3'), text: t('w.how.s3b') },
+  ]
+
+  useEffect(() => {
+    const el = pin.current
+    if (!el) return
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const onScroll = () => {
+      if (reduced.matches || window.innerWidth < 900) return
+      const total = el.offsetHeight - window.innerHeight
+      if (total <= 0) return
+      const passed = Math.min(Math.max(-el.getBoundingClientRect().top, 0), total)
+      setActive(Math.min(steps.length - 1, Math.floor((passed / total) * steps.length)))
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [steps.length])
+
+  const go = (i: number) => {
+    const el = pin.current
+    if (!el || window.innerWidth < 900) {
+      setActive(i)
+      return
+    }
+    const total = el.offsetHeight - window.innerHeight
+    const top = el.getBoundingClientRect().top + window.scrollY + (total * (i + 0.2)) / steps.length
+    window.scrollTo({ top, behavior: 'smooth' })
+  }
+
   return (
-    <li style={{ flex: '1 1 300px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 12, paddingTop: 20, borderTop: `1px solid ${C.ink}` }}>
-      <span style={{ fontSize: 15, fontWeight: 600, color: C.muted, fontVariantNumeric: 'tabular-nums' }}>{n}</span>
-      <h3 style={{ margin: 0, fontSize: 22, fontWeight: 600, lineHeight: 1.25 }}>{title}</h3>
-      <p style={{ margin: 0, fontSize: 16, color: C.muted, textWrap: 'pretty' }}>{text}</p>
-      <div style={{ marginTop: 8 }}>{children}</div>
-    </li>
+    <section id="how" ref={pin} className="pin-wrap" style={{ scrollMarginTop: 96 }}>
+      <div className="pin-sticky">
+        <div>
+          <Head title={t('w.how.title')} text={t('w.how.lead')} />
+          <ol className="pin-steps">
+            {steps.map((s, i) => (
+              <li key={s.n} className={i === active ? 'is-active' : ''}>
+                <button type="button" onClick={() => go(i)}>
+                  <span className="pin-n">{s.n}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="pin-stage" aria-live="polite">
+          <div className={active === 0 ? 'pin-panel is-on' : 'pin-panel'}>
+            <div style={{ width: 250 }}>
+              <LiveQrPlate />
+            </div>
+          </div>
+          <div className={active === 1 ? 'pin-panel is-on' : 'pin-panel'}>
+            <div className="product-shot pin-photo" style={shot}>
+              <img src="/places/chimgan-pine.jpg" alt="" />
+              <span>
+                <Camera size={16} aria-hidden />
+                {t('w.how.s2x')}
+              </span>
+            </div>
+          </div>
+          <div className={active === 2 ? 'pin-panel is-on' : 'pin-panel'}>
+            <div className="product-shot pin-score" style={shot}>
+              <span>{t('w.hero.trustLabel')}</span>
+              <strong>{t('w.hero.trustValue')}</strong>
+              <span>{t('w.hero.reviewsValue')}</span>
+              <em>{t('w.how.s3x')}</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -303,7 +379,7 @@ export default function Landing() {
 
   return (
     <>
-      <section style={{ display: 'flex', flexDirection: 'column', gap: 28, paddingTop: 12 }}>
+      <section className="hero-screen">
         <div className="hero-copy">
           <h1 className="rise" style={{ margin: 0, fontWeight: 800, fontSize: 'clamp(44px, 6.4vw, 76px)', lineHeight: 1.02, letterSpacing: '-0.045em' }}>{t('w.hero.title')}</h1>
           <p className="rise" style={{ margin: 0, fontSize: 19, lineHeight: 1.55, maxWidth: 560, color: C.muted, textWrap: 'pretty', ['--d' as string]: '80ms' }}>{t('w.hero.lead')}</p>
@@ -377,34 +453,7 @@ export default function Landing() {
         </div>
       </section>
 
-      <section id="how" className="reveal" style={{ display: 'flex', flexDirection: 'column', gap: 40, scrollMarginTop: 96 }}>
-        <Head title={t('w.how.title')} text={t('w.how.lead')} />
-        <ol style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexWrap: 'wrap', gap: '32px 40px' }}>
-          <Step n="01" title={t('w.how.s1')} text={t('w.how.s1b')}>
-            <div className="product-shot" style={{ ...shot, display: 'flex', gap: 14, alignItems: 'center', padding: '14px 16px', borderRadius: 16, background: C.white, border: `1px solid ${C.line}` }}>
-              <DoorOpen size={28} strokeWidth={1.5} color={C.ink} aria-hidden />
-              <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <span style={{ fontSize: 15, fontWeight: 600 }}>{t('w.how.s1x')}</span>
-                <span style={{ fontSize: 13, color: C.muted }}>{t('w.how.s1y')}</span>
-              </div>
-            </div>
-          </Step>
-          <Step n="02" title={t('w.how.s2')} text={t('w.how.s2b')}>
-            <div className="product-shot" style={{ ...shot, display: 'flex', gap: 10, alignItems: 'center', height: 56, padding: '0 8px 0 18px', borderRadius: 999, background: C.white, border: `1px solid ${C.line}`, boxSizing: 'border-box' }}>
-              <Camera size={18} color={C.greenMid} aria-hidden />
-              <span style={{ fontSize: 14, fontWeight: 600 }}>{t('w.how.s2x')}</span>
-              <span style={{ marginLeft: 'auto', width: 40, height: 40, flex: 'none', borderRadius: 999, background: C.green, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
-                <MapPin size={16} color={C.onGreen} strokeWidth={2} aria-hidden />
-              </span>
-            </div>
-          </Step>
-          <Step n="03" title={t('w.how.s3')} text={t('w.how.s3b')}>
-            <div className="product-shot" style={{ ...shot, display: 'flex', flexDirection: 'column', gap: 8, padding: '14px 16px', borderRadius: 16, background: C.white, border: `1px solid ${C.line}` }}>
-              <span style={{ fontSize: 15, fontWeight: 600 }}>{t('w.how.s3x')}</span>
-            </div>
-          </Step>
-        </ol>
-      </section>
+      <StickySteps />
 
       <section id="protection" className="reveal" style={{ display: 'flex', flexWrap: 'wrap', gap: '32px 64px', alignItems: 'flex-start', scrollMarginTop: 96 }}>
         <div style={{ flex: '1 1 360px', minWidth: 0 }}>
