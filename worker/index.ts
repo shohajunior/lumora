@@ -246,7 +246,7 @@ async function assist(db: D1Database, body: unknown) {
   const hits = rows.filter((row) => matches(row, true))
   const fill = rows.filter((row) => !hits.includes(row) && matches(row, false))
   const top = (hits.length ? hits.concat(fill) : rows).slice(0, 3)
-  const lines = top.map((row) => `${row.name}: Trust ${row.trust}, Reality Gap ${row.reality_gap}, pool ${row.pool}, crowd ${row.crowd}.`)
+  const lines = top.map((row) => `${row.name}: Trust ${(row.trust / 10).toFixed(1)}/10, Reality Gap ${row.reality_gap}, pool ${row.pool}, crowd ${row.crowd}.`)
   return json({
     reply: `Checked Sayro venues. ${lines.join(' ')} This reads our database. It does not book until you tap.`,
     venues: top.map(listItem),

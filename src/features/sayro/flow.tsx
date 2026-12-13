@@ -59,7 +59,7 @@ async function shrink(file: File) {
 
 export function AskSayro() {
   const { t } = useTranslation()
-  const [message, setMessage] = useState('Weekend at Charvak, quiet, pool open')
+  const [message, setMessage] = useState('Weekend at Charvak with 2 kids, not crowded, under 1.5 M')
   const [busy, setBusy] = useState(false)
   const [reply, setReply] = useState('')
   const [venues, setVenues] = useState<VenueCard[]>([])
